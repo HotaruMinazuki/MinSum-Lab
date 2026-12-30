@@ -1,0 +1,7 @@
+{
+  "generator": "sim.controller_vectors",
+  "cases": 650,
+  "steps": 84292,
+  "inheritances": 2715,
+  "digest": "81f77bda6af2416b76d9406bb12b8af07c81920f9f0c471457735ec3e7b4feac"
+}

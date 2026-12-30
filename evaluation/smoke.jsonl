@@ -1,0 +1,8 @@
+{"op":"write","items":[{"k":"01","v":"abcd"},{"k":"02","del":true},{"k":"ff","v":"12"}]}
+{"op":"get","k":"01"}
+{"op":"get","k":"02"}
+{"op":"range","start":"00","end":"ff","limit":32}
+{"op":"prefix","prefix":"ff","limit":32}
+{"op":"write","items":[{"k":"01","v":"aa"},{"k":"01","del":true},{"k":"80","v":""}]}
+{"op":"prefix","prefix":"","limit":32}
+{"op":"range","start":"80","end":null,"limit":1}
