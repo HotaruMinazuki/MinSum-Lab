@@ -1,5 +1,7 @@
 # MinSum-Lab
 
+**Haibo Hu (胡海波)** · [@HotaruMinazuki](https://github.com/HotaruMinazuki) · [First verified snapshot v1.0.0](https://github.com/HotaruMinazuki/MinSum-Lab/tree/v1.0.0) · [Attribution and rights](NOTICE.md) · [CITATION.cff](CITATION.cff)
+
 [中文](README.md) · [Model and proof](research/BALANCE.md) · [Lean build](formal/README.md) · [Reproduction](REPRODUCING.md) · [Benchmarks](evaluation/RESULTS.md)
 
 **PROVED in Lean 4.19.0.** For the unrestricted fixed-weight Min-Sum Dynamization problem of [Mathieu, Rajaraman, Young and Yousefi](https://www.cs.ucr.edu/~neal/publication/Mathieu24Competitive.pdf#page=4), this repository gives a deterministic online algorithm with cost at most **3 OPT** on every finite prefix. It starts empty and has no additive term. This addresses the constant-competitiveness question in [Section 5.1](https://www.cs.ucr.edu/~neal/publication/Mathieu24Competitive.pdf#page=23). Optimal constants and priority remain unsettled. The work has not undergone external peer review.

@@ -1,5 +1,7 @@
 # MinSum-Lab
 
+**胡海波（Haibo Hu）** · [@HotaruMinazuki](https://github.com/HotaruMinazuki) · [首个核验版本 v1.0.0](https://github.com/HotaruMinazuki/MinSum-Lab/tree/v1.0.0) · [引用与权利声明](NOTICE.md) · [CITATION.cff](CITATION.cff)
+
 [English guide](README.en.md) · [主证明](research/BALANCE.md) · [结论与边界](research/STATUS.md) · [Lean 复核](formal/README.md) · [运行指南](REPRODUCING.md) · [KV 实测](evaluation/RESULTS.md)
 
 **在线算法不预知终点，仍能在每个前缀取得常数竞争比。** 对 [Mathieu、Rajaraman、Young、Yousefi 定义 1.1](https://www.cs.ucr.edu/~neal/publication/Mathieu24Competitive.pdf#page=4) 的一般 Min-Sum Dynamization，这里给出一个确定性算法和 Lean 4 证明。固定权时

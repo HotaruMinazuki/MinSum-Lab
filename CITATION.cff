@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Credit Haibo Hu (胡海波, GitHub @HotaruMinazuki). Please cite the verified v1.0.0 snapshot below. For later work also give the exact Git commit used."
+type: software
+title: "MinSum-Lab: Online Min-Sum Dynamization, Lean Proofs and KV Experiments"
+authors:
+  - family-names: "Hu"
+    given-names: "Haibo"
+    alias: "HotaruMinazuki"
+    website: "https://github.com/HotaruMinazuki"
+version: "1.0.0"
+date-released: "2026-12-31"
+commit: "0cfeb8c1e1954528ef9e0840669f9008b270359b"
+repository-code: "https://github.com/HotaruMinazuki/MinSum-Lab"
+url: "https://github.com/HotaruMinazuki/MinSum-Lab/tree/v1.0.0"
+keywords:
+  - "online algorithms"
+  - "min-sum dynamization"
+  - "Lean 4"
+  - "log-structured merge trees"
