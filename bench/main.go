@@ -28,10 +28,12 @@ func emit(path string, v any) error {
 
 func command(args []string) error {
 	if len(args) < 1 {
-		return errors.New("use generate, run, or compare")
+		return errors.New("use generate, run, compare, or settle")
 	}
 	flags := flag.NewFlagSet(args[0], flag.ContinueOnError)
 	switch args[0] {
+	case "settle":
+		return settleCommand(args[1:])
 	case "generate":
 		g := Generator{}
 		flags.StringVar(&g.Path, "trace", "", "new JSONL trace path")
