@@ -1,0 +1,70 @@
+# MinSum-Lab
+
+[English guide](README.en.md) · [主证明](research/BALANCE.md) · [结论与边界](research/STATUS.md) · [Lean 复核](formal/README.md) · [运行指南](REPRODUCING.md) · [KV 实测](evaluation/RESULTS.md)
+
+**在线算法不预知终点，仍能在每个前缀取得常数竞争比。** 对 [Mathieu、Rajaraman、Young、Yousefi 定义 1.1](https://www.cs.ucr.edu/~neal/publication/Mathieu24Competitive.pdf#page=4) 的一般 Min-Sum Dynamization，这里给出一个确定性算法和 Lean 4 证明。固定权时
+
+$$
+\operatorname{Build}_{A}(\sigma)+\operatorname{Read}_{A}(\sigma)
+\le 3\,\operatorname{OPT}(\sigma).
+$$
+
+起点为空，**没有加法项**。允许任意非负实权、任意大小的批、零权记录和任意长纯读区间。比较方能预知全部未来、拆分、重叠、保留冗余副本、同时新建多个组件，并能在纯读期间重组。该结论回答了[作者稿第 5.1 节](https://www.cs.ucr.edu/~neal/publication/Mathieu24Competitive.pdf#page=23)中的常数存在性问题。**OPEN**　最小可能的竞争常数仍未确定。项目未经外部同行评议，[检索记录](research/LITERATURE.md)不构成优先权证明。
+
+## 哪些费用计入保证
+
+| 状态 | 模型及观察条件 | 确定性上界 | 核验入口 |
+|---|---|---:|---|
+| **PROVED · Lean** | 固定权。精确分数到达时只读一次，或对实价重复给出有限精度近似 | 3 | [FractionThree](real/FractionThree.lean)、[MeterExact](real/MeterExact.lean) |
+| **PROVED · Lean** | 逐版本非增权。也适用于文件内按键只计最新版本的论文 LSM | $2+\sqrt{3}$ | [MeterStream](real/MeterStream.lean) |
+| **PROVED · Lean** | 对手只须覆盖全局最新版本。当前墓碑仍需表示，允许过期降价 | $2+\sqrt{3}$ | [MeterDisk](real/MeterDisk.lean) |
+| **PROVED · Lean** | 每件一次冷探测，整块写出，再读入选中旧文件的原始块数。离线免付合并输入读 | 9 | [MeterFast](real/MeterFast.lean) |
+| **PROVED · 手证** | 当步公布查询费，允许零查询的纯写阶段 | 5 | [变读价与分区](research/LIMITS.md) |
+
+各行是预先选定模型后的保证。固定权与允许未来变价的算法有不同的内部价格。冷探测要求载荷 $z$ 的写块数介于 $z$ 和 $z+1$。真实缓存、路由、WAL、CPU 和尾延迟没有包含在该比值内。大写 **General** 表示论文中允许非加性集合费用的另一变体，见[单独的算法与审计](decline/INDEX.md)。
+
+## 为什么一次读费不会被重复花掉
+
+把版本的重量分成单位，为每次重写安排服务时刻。若一个单位还没有到自己的服务时刻，后续合并必须保留这项预约。合并不因文件换名就让这笔钱重新可用。降价只截短服务段，不把删掉的格子立即填回去。
+
+分析把离线文件的每次连续存续看作一列。对线上发出的每张凭据，选一个覆盖它的离线列，根据列开始时间向建造位置或读取位置收费。预约顺序保证同一位置最多使用一次。两份势能账分别控制写加读和单独的写。首个非空查询留出的余额支付所有后续取整误差。完整规则、并列时的选择、前缀因果和误差求和见[阈值调度与证明](research/BALANCE.md)。
+
+## 先跑一个能检查最优值的例子
+
+从仓库根目录运行 Python 3.11 或更高版本。以下例子里 `None` 是空批次，`0` 是必须覆盖的真实记录。
+
+~~~python
+from sim import KV, run, optimum
+from sim.measured import Measured
+
+xs = [1, 4, None, None, 2, 0, None]
+algo = run(xs, Measured(fixed=True))
+print(algo.build, algo.read, algo.cost, optimum(xs).cost)  # 10 14 24 20
+
+lsm = [KV("x", 10, expires=3), KV("y", 10), KV("z", 1)]
+print(run(lsm, Measured(), lift=True).cost, optimum(lsm).cost)  # 27 26
+~~~
+
+完整 Git 克隆可直接运行以下命令。若用 ZIP，请省去 `--history`。
+
+~~~powershell
+python -B verify.py --history
+~~~
+
+该命令核对[证明档案](formal/full.json)与源文件、运行模拟器测试，并从原始结果复核实验表格。要用 Lean 内核重新检查每条声明，请按[复现指南](REPRODUCING.md)准备 Lean 4.19.0 和固定版本的 mathlib4。
+
+## 实际 KV 系统
+
+[Go 原型](engine/README.md)提供 WAL、批写、TTL、点查、范围和前缀扫描、并发访问、崩溃恢复与可取消的分块归并。[回放客户端](bench/README.md)在同一二进制内接入 RocksDB、Pebble 和 LMDB。共保留 577 次引擎运行、另 18 次补做归并，其中 222 次为共用 Go 客户端的主对照。
+
+**CONDITIONAL · 有限实测**　热点轮换时，延迟重写策略每秒约 5,412 条命令，RocksDB 约 5,138，Pebble 约 4,520。三次运行的范围重叠。原型的分配空间约为活数据的 1.59 倍，RocksDB 约为 1.03 倍。原型批写 P99.9 约 18.9 毫秒，RocksDB 约 6.8 毫秒。更长的混合回放中原型写放大更高。见[完整表格及限制](evaluation/RESULTS.md)。
+
+**OPEN**　异步、限扇入的 Go 策略没有继承上表的竞争证明。设备实验超过了单进程工作集目标，仍未超过整机内存。跨硬件的长期稳态、掉电可靠性与全外存动态最优性仍待验证。
+
+## 继续检查
+
+* [结论分级](research/STATUS.md)列出一般确定性下界 $1+1/\sqrt2$、随机算法下界、限制归并的代价与未解问题。
+* [23 条研究路线](research/ROUTES.md)记录了不变量、失败条件、反例和不同方法的适用范围。
+* [精确模拟器](sim/README.md)含重叠覆盖穷举、动态规划、已有基线、自动对抗搜索和缩减器。
+* [受限归并](bounds/README.md)解释为什么禁止空批重建会产生对数级损失。[资源界](research/CAPS.md)讨论同时在场的文件数。
+* [研究交接](HANDOFF.md)列出进一步复审与工程实验，保留早期候选的失败原因。

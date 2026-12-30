@@ -1,0 +1,126 @@
+# 如何独立复现
+
+按目的分开运行。离线审计只读已存档的资料。Lean 全量核验重新编译和逐声明重放。引擎测试创建临时库，原生对照会另外下载依赖并产生大量写入。命令在仓库根目录执行，要求 Python 3.11 或更高版本，不能启用 `-O`。历史校验需要完整 Git 历史。
+
+## 1　几秒钟内检查离线档案
+
+~~~powershell
+git -c core.autocrlf=false clone https://github.com/HotaruMinazuki/MinSum-Lab.git
+Set-Location MinSum-Lab
+python -B verify.py --history
+~~~
+
+下载 ZIP 或浅克隆时去掉 `--history`。不需网络、第三方 Python 包、数据库、Lean 或 Go。[verify.py](verify.py) 逐个核对本地证明、重放器和检查脚本的 SHA-256，重新计算声明总数，检查入口和公理白名单，运行模拟器单元测试，再从原始回放报告重建统计。校验摘要与报告全在同一仓库，离线审计可发现档案不一致，无法独立证明 Lean 曾经运行过或测量的外部环境可信。
+
+## 2　从源文件重建证明
+
+按[完整说明](formal/README.md)安装 Lean 4.19.0 和同版本 mathlib4，放到本仓库旁的 mathlib419。使用与原记录相同的样本数进行重放。所有本地 Lean 模块在空工作目录编译，mathlib 使用固定提交的预构建依赖。
+
+~~~powershell
+lean --version
+python -B formal/check.py --all-local --replay --jobs 3 --threshold 1200 --measured 1200 --heads 500 --mathlib ../mathlib419 --random 1800 --lsm 1200 --dyadic 1600 --output checked.json
+python -B verify.py --history --fresh checked.json
+~~~
+
+内存紧张可以减少 jobs。复核器分别比对源文件、记录的公理、逐模块重放计数和六组差分输出。平台字段可以不同。Lean 核心信任范围、编译器专用声明与可执行程序的区别见[形式化说明](formal/README.md)。快速验证 Std 部分不能代替带 mathlib 的实数定理。离线最优、反例搜索与大规模模拟另见[模拟器](sim/README.md)。第三方求解器只用于可选交叉检查。
+
+## 3　存储内核和三方回放
+
+~~~powershell
+Push-Location engine
+go mod verify
+go vet ./...
+go test -count=1 -timeout 2m ./...
+Pop-Location
+Push-Location bench
+$env:CGO_ENABLED = '0'
+go mod verify
+go vet ./...
+go test -count=1 -timeout 2m ./...
+Pop-Location
+~~~
+
+[内核测试](engine/README.md)还含进程异常退出、帧截断和竞态检查。Windows 上 `go test -race` 需要可用的 cgo 与 MinGW-w64 工具链。无原生库时可直接按[三方回放示例](bench/README.md)对照独立映射、Pebble 和原型。
+
+## 4　Windows amd64 原生驱动
+
+使用 Windows 11 amd64、Go 1.26.4、Python 3.13.5、LLVM-MinGW UCRT x86_64 的 clang、clang++、llvm-ar。原始环境使用 llvm-mingw-20261215。把编译器 bin 加入当前 PowerShell 会话的 PATH。在干净工作副本内运行以下命令。建议单独的 Python 虚拟环境。[下载脚本](evaluation/native_deps.py)校验固定 SHA-256，提取 conda-forge 的 RocksDB 9.8.4 和依赖，以及 PyPI lmdb 3.0.0 源包内 lib 目录的 LMDB 0.9.36。不会在仓库中分发外部引擎二进制。
+
+~~~powershell
+python -m pip install requests zstandard psutil==7.2.2
+python -B evaluation/native_deps.py tmp/native-kit
+New-Item -ItemType Directory -Force tmp/bench-data | Out-Null
+$env:CGO_ENABLED = '1'
+$env:CC = 'clang'
+$env:CXX = 'clang++'
+$env:GOWORK = 'off'
+$env:PATH = (Resolve-Path tmp/native-kit/bin).Path + ';' + $env:PATH
+Push-Location tmp/native-kit
+clang -O2 -DNDEBUG -c lmdb/mdb.c -o lib/mdb.o
+clang -O2 -DNDEBUG -c lmdb/midl.c -o lib/midl.o
+llvm-ar rcs lib/liblmdb.a lib/mdb.o lib/midl.o
+Pop-Location
+Push-Location bench
+go test -tags nativebench -run TestNativeDrivers -count=1 -v .
+go vet -tags nativebench ./...
+go build -tags nativebench -trimpath -o ../tmp/bench-data/native.exe .
+Pop-Location
+$env:MSKV_BENCH_BINARY = 'native.exe'
+~~~
+
+对照[测试日志](evaluation/native-tests.log)。设备名是 psutil 的磁盘计数器名。下面示例中 PhysicalDrive0 对应原机器的工作盘。先运行 `python -c "import psutil; print(list(psutil.disk_io_counters(perdisk=True)))"`，并用磁盘管理工具核对数据库所在卷。若无对应计数器可省去 device 参数，不能报告设备字节数。
+
+### 小规模端到端测试
+
+~~~powershell
+$engines = @('mskv.collect','mskv.isolate','mskv.churn','pebble','rocks-native','lmdb-native')
+$tag = 'repeat_' + [guid]::NewGuid().ToString('N')
+python -B evaluation/run_suite.py --plan check --name $tag --ws-mib 96 --map-mib 512 --sample-every 4096 --engines $engines
+python -B evaluation/disk_audit.py $tag
+python -B evaluation/aggregate.py $tag --out "tmp/$tag"
+~~~
+
+### 全部 222 次原生回放
+
+除汇总脚本外，运行器要求新目录。运行时间随同步写入速度而变，保留所有数据库会消耗数十 GiB 空间。下面每组都创建新目录，不覆盖原档案。
+
+~~~powershell
+$device = 'PhysicalDrive0'
+$plans = @('study','heads','index','outofcore','sustained')
+$groups = @()
+foreach ($plan in $plans) {
+    $repeat = if ($plan -eq 'sustained') { 1 } else { 3 }
+    $name = $tag + '_' + $plan
+    python -B -u -X utf8 evaluation/run_suite.py --plan $plan --name $name --device $device --ws-mib 96 --map-mib 512 --sample-every 4096 --engines $engines --repeat $repeat
+    if ($LASTEXITCODE -ne 0) { throw 'Replay failed' }
+    python -B evaluation/disk_audit.py $name
+    if ($LASTEXITCODE -ne 0) { throw 'Disk audit failed' }
+    $groups += $name
+}
+python -B evaluation/aggregate.py $groups --out "tmp/${tag}_tables"
+~~~
+
+## 5　历史组和补做归并
+
+[verify_outputs.py](evaluation/verify_outputs.py) 的 COMMITS 列出对应的源码提交。依次为初版 uniform、调度和过滤 tuned、行地址 direct、热更新 churn、补做归并 drain 及原生 native。以保留所有提交的 Git 克隆读取。旧运行结果不能用当前源码的摘要替代。原始记录见 [evaluation/logs](evaluation/logs)，每组 manifest 提供数据规模、种子、重复次数、引擎顺序和源文件标识。早期 RocksDB 和 LMDB 使用 [Python 适配器](evaluation/replay.py)，与原生组分开统计。
+
+补做实验需要已经执行的全套数据库。先构建普通 Go 回放二进制并运行原始六种策略，从这些库复制后再做检查。以下命令在新的 PowerShell 环境运行，使用同一 psutil 和本机工作盘。
+
+~~~powershell
+$env:CGO_ENABLED = '0'
+$env:MSKV_BENCH_BINARY = 'settle.exe'
+New-Item -ItemType Directory -Force tmp/bench-data | Out-Null
+Push-Location bench
+go build -trimpath -o ../tmp/bench-data/settle.exe .
+Pop-Location
+$src = 'hot_' + [guid]::NewGuid().ToString('N')
+$dest = $src + '_drain'
+python -B evaluation/run_suite.py --plan heads --name $src --repeat 3 --ws-mib 96 --sample-every 4096 --engines mskv.collect mskv.skip mskv.hold mskv.isolate mskv.churn mskv.churn-ab
+python -B evaluation/settle.py --source $src --name $dest --profile rotating
+~~~
+
+如果某次试验在快照时仍有后台合并，settle.py 会拒绝比较。保留这些运行及失败原因，不能用归并中的快照和关库后副本拼出一个账单。核验已归档的 18 份副本统计只需第一节的离线命令。
+
+## 6　如何解释复现
+
+相同输入的 oracle 与结果摘要应一致。时间、空间、并行归并数、操作分位数和设备字节会变化。读取[观测与限制](evaluation/RESULTS.md)时区分逐调用吞吐、主循环墙钟吞吐、逻辑应用请求、文件分配、系统磁盘计数和引擎内部计数。仓库不包含用户数据库、构建缓存、机器凭据或外部论文全文。
