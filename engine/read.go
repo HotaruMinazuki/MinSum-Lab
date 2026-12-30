@@ -72,16 +72,37 @@ func (d *DB) Get(key []byte) ([]byte, error) {
 	var best record
 	if node, ok := d.mem[string(key)]; ok {
 		best = node.row
+	} else if hint, ok := d.heads.current[string(key)]; ok {
+		probes++
+		d.c.headReads.Add(1)
+		v, err := hint.fetch(d, key)
+		if err != nil {
+			return nil, err
+		}
+		best = v
 	} else {
 		src := sourceIO{d: d, kind: pointIO}
 		var hash uint64
-		if d.opts.FilterBitsPerKey > 0 {
+		if d.opts.FilterBitsPerKey > 0 || d.opts.RowIndex {
 			hash = maphash.Bytes(d.seed, key)
 		}
 		for i := len(d.runs) - 1; i >= 0; i-- {
 			r := d.runs[i]
 			if r.MaxSeq <= best.seq || bytes.Compare(key, r.Lo) < 0 || bytes.Compare(key, r.Hi) > 0 {
 				continue
+			}
+			if d.opts.RowIndex {
+				hit, covered, n, err := r.readIndex(d, key, hash)
+				probes += n
+				if err != nil {
+					return nil, err
+				}
+				if covered {
+					if hit.seq > best.seq {
+						best = hit
+					}
+					continue
+				}
 			}
 			if d.opts.FilterBitsPerKey > 0 && d.rejects(r.ID, hash) {
 				continue

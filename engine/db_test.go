@@ -229,13 +229,20 @@ type referenceValue struct {
 	expires int64
 }
 
-func TestDifferential(t *testing.T) {
+func TestDifferential(t *testing.T)     { differential(t, false) }
+func TestHeadDifferential(t *testing.T) { differential(t, true) }
+func differential(t *testing.T, heads bool) {
 	const seed = 20261230
 	rng := rand.New(rand.NewSource(seed))
 	dir := t.TempDir()
 	now := time.Unix(10, 0)
 	opts := Options{NoSync: true, MemTableBytes: 8192, BlockBytes: 257, MaxRuns: 6, MaxMergeRuns: 4,
 		CacheBytes: 4096, VerifyOnOpen: true, DropTombstonesOnFullMerge: true, Clock: func() time.Time { return now }}
+	if heads {
+		opts.CacheBytes, opts.HeadBytes = 24576, 16384
+		opts.ReadOnlyMaps, opts.RetireStale, opts.RowIndex = true, true, true
+		opts.FilterBitsPerKey = 12
+	}
 	d := opened(t, dir, opts)
 	ref := map[string]referenceValue{}
 	mk := func() string {
@@ -437,9 +444,16 @@ func TestFlushDuringMerge(t *testing.T) {
 	value(t, d, "b", "unflushed")
 }
 
-func TestConcurrentSnapshotsAndBackground(t *testing.T) {
+func TestConcurrentSnapshotsAndBackground(t *testing.T) { concurrentSnapshots(t, false) }
+func TestHeadConcurrentSnapshots(t *testing.T)          { concurrentSnapshots(t, true) }
+func concurrentSnapshots(t *testing.T, heads bool) {
 	o := Options{NoSync: true, MemTableBytes: 4096, MaxRuns: 6, MaxMergeRuns: 4, MaxReaders: 4,
 		BlockBytes: 256, Policy: AdaptiveBinary{BytesPerUnit: 4096}, Background: true}
+	if heads {
+		o.HeadBytes, o.MaxWALBytes = 65536, 512
+		o.ReadOnlyMaps, o.RetireStale, o.RowIndex = true, true, true
+		o.Policy = &Deadline{BytesPerUnit: 1024, CarryBase: true}
+	}
 	dir := t.TempDir()
 	d := opened(t, dir, o)
 	errCh := make(chan error, 20)

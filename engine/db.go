@@ -37,6 +37,7 @@ type DB struct {
 	root                                          *memNode
 	memBytes                                      int
 	runs                                          []*run
+	heads                                         headDirectory
 	cache                                         cache
 	c                                             counters
 	crashHook                                     func(string) // test-only, unset outside same-package test helpers
@@ -60,7 +61,7 @@ func Open(path string, opts Options) (*DB, error) {
 	d := &DB{path: abs, opts: o, mem: make(map[string]*memNode), readers: make(chan struct{}, o.MaxReaders),
 		stop: make(chan struct{}), notify: make(chan struct{}, 1), maintenance: make(chan struct{}, 1)}
 	d.seed = maphash.MakeSeed()
-	d.cache.limit = o.CacheBytes
+	d.cache.limit = o.CacheBytes - o.HeadBytes
 	d.cache.items = make(map[cacheKey]*list.Element)
 	d.lock, err = lockFile(d.file(lockName))
 	if err != nil {
@@ -280,11 +281,26 @@ func (d *DB) flushData() error {
 			b.discard()
 			return err
 		}
+		if d.opts.HeadBytes > 0 {
+			// A flush fits a 64 MiB table. Neither ordinal can overflow.
+			d.mem[r.key].pos = rowPosition{uint32(b.meta.Blocks), uint32(len(b.offsets) - 1)}
+		}
 	}
 	out, err := b.finish()
 	if err != nil {
 		b.discard()
 		return err
+	}
+	// Never remove a run during an in-flight merge or policy decision.
+	// Readers are pinned by mu. A flush never waits for a merge here.
+	canRetire := false
+	if d.opts.RetireStale {
+		select {
+		case d.maintenance <- struct{}{}:
+			defer d.release()
+			canRetire = true
+		default:
+		}
 	}
 	d.mu.Lock()
 	defer d.mu.Unlock()
@@ -293,11 +309,22 @@ func (d *DB) flushData() error {
 		b.discard()
 		return err
 	}
-	next := append(append([]*run(nil), d.runs...), out)
+	next, retired := d.stageFlush(out, canRetire)
 	sort.Slice(next, func(i, j int) bool { return next[i].ID < next[j].ID })
 	if err = d.publish(next, d.seq); err != nil {
 		out.close()
 		return d.fatal(err)
+	}
+	if len(retired) > 0 {
+		d.hook("before-reclaim")
+		for _, r := range retired {
+			d.retireRun(r)
+			d.heads.reclaimed++
+			d.heads.reclaimedBytes += r.Bytes()
+			d.heads.reclaimedRows += r.Records
+			d.c.discarded.Add(r.Records)
+		}
+		d.hook("after-reclaim")
 	}
 	d.hook("before-wal-truncate")
 	if err = d.wal.Truncate(0); err != nil {
@@ -357,6 +384,7 @@ func (d *DB) Stats() Stats {
 	defer d.mu.RUnlock()
 	c := &d.c
 	s := Stats{
+		RowIndexes: c.rowIndexes.Load(), RowChecks: c.rowChecks.Load(), RowHits: c.rowHits.Load(), RowSkips: c.rowSkips.Load(), RowAbstains: c.rowAbstains.Load(), RowCollisions: c.rowCollisions.Load(),
 		MappedRequestBytes: c.mappedBytes.Load(), FilterTests: c.filterTests.Load(), FilterSkips: c.filterSkips.Load(), LowCostPointReads: c.lowCost.Load(),
 		Writes: c.writes.Load(), Batches: c.batches.Load(), Gets: c.gets.Load(), Scans: c.scans.Load(), Ticks: c.ticks.Load(),
 		UserBytes: c.userBytes.Load(), WALBytes: c.walBytes.Load(), FlushBytes: c.flushBytes.Load(), MergeBytes: c.mergeBytes.Load(), MetadataBytes: c.metadataBytes.Load(),
@@ -366,7 +394,10 @@ func (d *DB) Stats() Stats {
 		Merges: c.merges.Load(), ForcedMerges: c.forcedMerges.Load(), Syncs: c.syncs.Load(),
 		DiscardedVersions: c.discarded.Load(), DroppedTombstones: c.dropped.Load(),
 		RecoveryBatches: c.recoveryBatches.Load(), TruncatedTailBytes: c.truncated.Load(),
-		LastSeq: d.seq, DurableRunSeq: d.durableSeq, MemBytes: d.memBytes, CacheBytes: d.cache.size(),
+		LastSeq: d.seq, DurableRunSeq: d.durableSeq, MemBytes: d.memBytes, CacheBytes: d.cache.size() + d.heads.used,
+		HeadBytes: d.heads.used, HeadPeakBytes: d.heads.peak, HeadKeys: len(d.heads.current), HeadRuns: len(d.heads.watch),
+		HeadAdmissions: d.heads.admitted, HeadEvictions: d.heads.evicted, HeadSkips: d.heads.skipped, HeadDeferrals: d.heads.deferred,
+		HeadReads: c.headReads.Load(), ReclaimedRuns: d.heads.reclaimed, ReclaimedBytes: d.heads.reclaimedBytes, ReclaimedRows: d.heads.reclaimedRows,
 		Runs: len(d.runs), WALSize: d.walSize, ActiveMergeBytes: c.mergeTemp.Load(), PeakMergeBytes: c.peakTemp.Load(), Merging: c.merging.Load(),
 		PeakWALSize: d.peakWAL, WALTriggeredFlushes: d.walTriggered,
 	}

@@ -20,6 +20,10 @@ TRACE = ROOT/"tmp"/"bench-data"
 BASE = ROOT/"evaluation"
 BIN = TRACE/os.getenv("MSKV_BENCH_BINARY","mskvbench.exe" if os.name=="nt" else "mskvbench")
 PLANS = {
+    "heads_check": [("refresh",512,768,16,128,16),("rotating",2048,1120,16,128,16)],
+    "heads": [("refresh",4096,98304,32,256,16),("rotating",98304,65536,32,256,16)],
+    "index": [("read",98304,131072,64,256,16),("shifting",98304,131072,32,256,16)],
+    "quick_index": [("read",32768,65536,64,256,16),("refresh",2048,32768,32,256,16)],
     "check": [("smoke",0,0,0,0,0)],
     "pilot": [("phases",6144,3200,16,256,16),("hot",8192,2500,16,192,24)],
     "study": [("phases",24576,12288,16,256,16),("hot",32768,12288,16,192,24),

@@ -191,9 +191,8 @@ func (d *DB) merge(ctx context.Context, ids []uint64) error {
 	}
 	d.hook("before-retire")
 	for _, r := range inputs {
-		d.cleanupError(r.close())
-		d.remove(runName(r.ID, "sst"))
-		d.remove(runName(r.ID, "idx"))
+		d.heads.forget(r)
+		d.retireRun(r)
 	}
 	d.c.discarded.Add(inputRows - seen)
 	d.c.dropped.Add(dropped)

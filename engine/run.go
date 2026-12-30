@@ -65,10 +65,10 @@ type cached struct {
 	buf []byte
 }
 type cache struct {
-	mu          sync.Mutex
-	lru         list.List
-	items       map[cacheKey]*list.Element
-	used, limit int
+	mu                   sync.Mutex
+	lru                  list.List
+	items                map[cacheKey]*list.Element
+	used, limit, pending int
 }
 
 func (c *cache) get(key cacheKey) []byte {
@@ -91,9 +91,14 @@ func (c *cache) put(key cacheKey, p []byte) {
 	}
 	c.mu.Lock()
 	defer c.mu.Unlock()
-	if _, ok := c.items[key]; ok {
+	if _, ok := c.items[key]; ok || charge > c.limit-c.pending {
 		return
 	}
+	c.makeRoom(charge)
+	c.items[key] = c.lru.PushFront(cached{key, p})
+	c.used += charge
+}
+func (c *cache) makeRoom(charge int) {
 	for c.used+charge > c.limit {
 		tail := c.lru.Back()
 		item := tail.Value.(cached)
@@ -101,8 +106,6 @@ func (c *cache) put(key cacheKey, p []byte) {
 		c.used -= len(item.buf) + 128
 		c.lru.Remove(tail)
 	}
-	c.items[key] = c.lru.PushFront(cached{key, p})
-	c.used += charge
 }
 func (c *cache) size() int { c.mu.Lock(); defer c.mu.Unlock(); return c.used }
 
@@ -340,6 +343,7 @@ func (b dataBlock) lowerBound(key []byte) (int, error) {
 }
 
 type builder struct {
+	directory             []byte
 	filter                []byte
 	d                     *DB
 	meta                  descriptor
@@ -370,6 +374,7 @@ func (d *DB) newBuilder(id, tick uint64, pace *pacer) (*builder, error) {
 	return b, nil
 }
 func (b *builder) discard() {
+	b.finishDirectory(false)
 	if b.data != nil {
 		b.data.Close()
 		b.data = nil
@@ -400,7 +405,11 @@ func (b *builder) add(r record) error {
 	}
 	b.offsets = append(b.offsets, uint32(len(b.buf)))
 	b.mark(r.key)
+	start := len(b.buf)
 	b.buf = encodeRecord(b.buf, r)
+	if b.directory != nil {
+		b.indexRecord(r.key, b.meta.DataBytes+uint64(start), b.buf[start:])
+	}
 	if b.meta.Records == 0 {
 		b.meta.Lo = []byte(r.key)
 		b.meta.MinSeq = r.seq
@@ -502,5 +511,6 @@ func (b *builder) finish() (*run, error) {
 		b.d.cache.put(filterKey(b.meta.ID), b.filter)
 		b.filter = nil
 	}
+	b.finishDirectory(err == nil)
 	return out, err
 }

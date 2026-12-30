@@ -7,6 +7,8 @@ type memNode struct {
 	row         record
 	left, right *memNode
 	height      int
+	// Only the writer accesses pos. Scanners use row and the tree links.
+	pos rowPosition
 }
 
 func height(n *memNode) int {

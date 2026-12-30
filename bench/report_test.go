@@ -56,7 +56,7 @@ func TestProtocolGolden(t *testing.T) {
 }
 
 func TestGeneratedProfiles(t *testing.T) {
-	for _, profile := range []string{"mixed", "hot", "read", "write", "scan", "overwrite", "phases"} {
+	for _, profile := range []string{"mixed", "hot", "read", "write", "scan", "overwrite", "phases", "refresh", "rotating", "shifting"} {
 		t.Run(profile, func(t *testing.T) {
 			root := t.TempDir()
 			g := Generator{Path: filepath.Join(root, "run.jsonl"), Profile: profile, Keys: 73,

@@ -112,6 +112,15 @@ def collect(group):
                     filter_skip_fraction=div(m.get("FilterSkips"),m.get("FilterTests")),
                     low_cost_point_reads=m.get("LowCostPointReads"),
                     low_cost_get_fraction=div(m.get("LowCostPointReads"),m.get("Gets")),
+                    directory_bytes=m.get("HeadBytes"),directory_peak_bytes=m.get("HeadPeakBytes"),
+                    directory_reads=m.get("HeadReads"),tracked_keys=m.get("HeadKeys"),
+                    directory_admissions=m.get("HeadAdmissions"),directory_evictions=m.get("HeadEvictions"),
+                    directory_skips=m.get("HeadSkips"),directory_deferrals=m.get("HeadDeferrals"),
+                    reclaimed_runs=m.get("ReclaimedRuns"),reclaimed_bytes=m.get("ReclaimedBytes"),
+                    reclaimed_rows=m.get("ReclaimedRows"),merges=m.get("Merges"),flushes=m.get("Flushes"),
+                    row_indexes=m.get("RowIndexes"),row_hits=m.get("RowHits"),row_skips=m.get("RowSkips"),
+                    row_abstains=m.get("RowAbstains"),row_checks=m.get("RowChecks"),
+                    row_hit_fraction=div(m.get("RowHits"),m.get("Gets")),
                     runs_last=m.get("Runs"),merge_temp_peak_bytes=m.get("PeakMergeBytes"),
                     forced_merges=m.get("ForcedMerges"),resets=m.get("Scheduling",{}).get("Resets")))
                 prev = {}

@@ -55,6 +55,10 @@ func (c Config) options() map[string]any {
 	} else {
 		m["policy"] = c.Policy
 		mapped, filter, metered := c.readerSettings()
+		indexed, heads, retire := c.directorySettings()
+		m["row_index"] = indexed
+		m["head_budget_bytes"] = heads
+		m["retire_stale_runs"] = retire
 		m["read_only_maps"] = mapped
 		m["ephemeral_filter_bits_per_key"] = filter
 		m["meter_point_reads"] = metered
@@ -70,7 +74,7 @@ func (c Config) options() map[string]any {
 		m["merge_rate_bytes_per_second"] = c.MergeRate
 		m["drop_tombstones_on_full_merge"] = true
 		m["background"] = c.Policy != "none"
-		if c.Policy == "whole" || c.Policy == "deadline" || c.Policy == "filtered" || c.Policy == "mapped" || c.Policy == "metered" {
+		if c.Policy == "whole" || c.Policy == "deadline" || c.Policy == "filtered" || c.Policy == "mapped" || c.Policy == "metered" || c.Policy == "index" || c.Policy == "heads" || c.Policy == "collect" {
 			m["input_bytes_limit"] = uint64(c.TempBytes) / 2
 		}
 	}
@@ -81,7 +85,7 @@ func (c Config) version() string {
 		return "sorted-map/1"
 	}
 	if c.Engine == "mskv" {
-		return "local/mskv1-readviews"
+		return "local/mskv1-directories"
 	}
 	if info, ok := debug.ReadBuildInfo(); ok {
 		for _, dep := range info.Deps {
@@ -107,7 +111,9 @@ func (c Config) open() (driver, error) {
 		}
 		policy := factory(c)
 		mapped, filter, metered := c.readerSettings()
+		indexed, heads, retire := c.directorySettings()
 		d, err := kv.Open(c.Path, kv.Options{
+			RowIndex: indexed, HeadBytes: heads, RetireStale: retire,
 			MemTableBytes: c.MemBytes, BlockBytes: c.BlockBytes, CacheBytes: c.CacheBytes, MaxWALBytes: c.WALBytes,
 			MaxRuns: c.MaxRuns, MaxMergeRuns: c.FanIn, MaxTempBytes: c.TempBytes,
 			MergeBytesPerSecond: c.MergeRate, Policy: policy, Background: policy != nil,

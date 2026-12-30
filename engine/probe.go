@@ -40,6 +40,7 @@ func (v *readViews) close() error {
 // off=MaxUint64 cannot denote a real index extent.
 func filterKey(id uint64) cacheKey { return cacheKey{id, ^uint64(0), true} }
 func (b *builder) initFilter(upper uint64) {
+	b.startDirectory(upper)
 	bits := uint64(b.d.opts.FilterBitsPerKey)
 	capBytes := min(b.d.cache.limit/4, 1<<20)
 	if bits == 0 || capBytes < 64 || upper == 0 || upper > uint64(capBytes)*2 {

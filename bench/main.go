@@ -35,7 +35,7 @@ func command(args []string) error {
 	case "generate":
 		g := Generator{}
 		flags.StringVar(&g.Path, "trace", "", "new JSONL trace path")
-		flags.StringVar(&g.Profile, "profile", "mixed", "mixed, read, write, hot, phases, overwrite, scan")
+		flags.StringVar(&g.Profile, "profile", "mixed", "mixed, read, write, hot, phases, overwrite, scan, refresh, rotating, shifting")
 		flags.IntVar(&g.Keys, "keys", 1024, "prefill key count")
 		flags.IntVar(&g.Ops, "ops", 2000, "operations after prefill")
 		flags.IntVar(&g.Batch, "batch", 16, "write batch size")

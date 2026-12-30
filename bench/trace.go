@@ -121,7 +121,7 @@ func (g Generator) generate() error {
 		return errors.New("invalid generator parameters")
 	}
 	switch g.Profile {
-	case "mixed", "read", "write", "hot", "phases", "overwrite", "scan":
+	case "mixed", "read", "write", "hot", "phases", "overwrite", "scan", "refresh", "rotating", "shifting":
 	default:
 		return fmt.Errorf("unsupported profile %q", g.Profile)
 	}
@@ -156,8 +156,19 @@ func (g Generator) generate() error {
 			return err
 		}
 	}
+	updates := 0
 	for step := 0; step < g.Ops; step++ {
+		width, offset := g.Keys, 0
+		if g.Profile == "rotating" || g.Profile == "shifting" {
+			width = max(1, g.Keys/24)
+			offset = ((step / max(1, g.Ops/8)) * width) % g.Keys
+		}
 		choose := func() int {
+			if g.Profile == "rotating" || g.Profile == "shifting" {
+				if rng.Intn(10) < 9 {
+					return (offset + rng.Intn(width)) % g.Keys
+				}
+			}
 			if g.Profile == "hot" && rng.Intn(100) < 90 {
 				width := max(1, g.Keys/32)
 				return ((step/max(1, g.Ops/8))*width + rng.Intn(width)) % g.Keys
@@ -169,6 +180,20 @@ func (g Generator) generate() error {
 		switch g.Profile {
 		case "read":
 			p = 20 + rng.Intn(55)
+		case "refresh", "rotating":
+			// One fixed-size write batch per eight operations. Cycle
+			// through all hot keys and leave a mixed foreground between.
+			if step%8 == 0 {
+				p = 0
+			} else {
+				p = 20 + rng.Intn(80)
+			}
+		case "shifting":
+			if step%32 == 0 {
+				p = 0
+			} else {
+				p = 20 + rng.Intn(55)
+			}
 		case "write", "overwrite":
 			p = 0
 		case "scan":
@@ -188,6 +213,10 @@ func (g Generator) generate() error {
 			items := make([]map[string]any, 0, g.Batch)
 			for j := 0; j < g.Batch; j++ {
 				id := choose()
+				if g.Profile == "refresh" || g.Profile == "rotating" || g.Profile == "shifting" {
+					id = (offset + updates%width) % g.Keys
+					updates++
+				}
 				if g.Profile == "overwrite" {
 					id %= max(1, g.Keys/128)
 				}

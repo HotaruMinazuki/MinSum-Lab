@@ -33,6 +33,9 @@ type Options struct {
 	MaxWALBytes               int64 // default 2*MemTableBytes. A single batch frame must fit.
 	BlockBytes                int   // target data block size. A larger single record gets its own block.
 	CacheBytes                int   // default 8 MiB, negative disables the block cache
+	RowIndex                  bool  // optional volatile exact-address table for mapped immutable runs
+	HeadBytes                 int   // reserve part of CacheBytes for exact recently flushed key locations
+	RetireStale               bool  // retire tracked files once all keys are durably superseded
 	MaxRuns                   int   // foreground pressure relief at this many live immutable runs
 	MaxMergeRuns              int   // fan-in for the sole active merge
 	MaxReaders                int
@@ -77,7 +80,8 @@ func (o Options) defaults() (Options, error) {
 	if o.Clock == nil {
 		o.Clock = time.Now
 	}
-	if o.FilterBitsPerKey < 0 || o.FilterBitsPerKey > 20 || o.MemTableBytes < 512 || o.MemTableBytes > hardMemBytes || o.MaxWALBytes < frameHeader+recordHeader ||
+	if (o.RowIndex && !o.ReadOnlyMaps) || o.HeadBytes < 0 || o.HeadBytes > min(hardMemBytes, max(0, o.CacheBytes)) || (o.RetireStale && o.HeadBytes == 0) ||
+		o.FilterBitsPerKey < 0 || o.FilterBitsPerKey > 20 || o.MemTableBytes < 512 || o.MemTableBytes > hardMemBytes || o.MaxWALBytes < frameHeader+recordHeader ||
 		o.BlockBytes < 128 || o.BlockBytes > hardMemBytes || o.MaxRuns < 2 ||
 		o.MaxRuns > maxRunCount || o.MaxMergeRuns < 2 || o.MaxMergeRuns > o.MaxRuns ||
 		o.MaxReaders < 1 || o.MaxReaders > 1024 || o.MaxTempBytes < 1 || o.MergeBytesPerSecond < 0 {
@@ -142,6 +146,10 @@ func (p AdaptiveBinary) Pick(s Snapshot) []uint64 {
 // Stats holds cumulative process-local counters and a small set of gauges.
 // File bytes count application requests, not SSD physical I/O.
 type Stats struct {
+	RowIndexes, RowChecks, RowHits, RowSkips, RowAbstains, RowCollisions             uint64
+	HeadBytes, HeadPeakBytes, HeadKeys, HeadRuns                                     int
+	HeadReads, HeadAdmissions, HeadSkips, HeadEvictions, HeadDeferrals               uint64
+	ReclaimedRuns, ReclaimedBytes, ReclaimedRows                                     uint64
 	MappedRequestBytes, FilterTests, FilterSkips, LowCostPointReads                  uint64
 	Writes, Batches, Gets, Scans, Ticks                                              uint64
 	UserBytes, WALBytes, FlushBytes, MergeBytes, MetadataBytes                       uint64
@@ -158,6 +166,8 @@ type Stats struct {
 }
 
 type counters struct {
+	rowIndexes, rowChecks, rowHits, rowSkips, rowAbstains, rowCollisions             atomic.Uint64
+	headReads                                                                        atomic.Uint64
 	mappedBytes, filterTests, filterSkips, lowCost                                   atomic.Uint64
 	writes, batches, gets, scans, ticks, capacity                                    atomic.Uint64
 	userBytes, walBytes, flushBytes, mergeBytes, metadataBytes                       atomic.Uint64
