@@ -1,0 +1,17 @@
+{
+  "engines": [
+    "oracle",
+    "rocksdb"
+  ],
+  "matched": true,
+  "operations": 132608,
+  "read_rows": 117868,
+  "reads_sha256": "3413775dfc37d125cf0a33c30f4b1c1e320d80eb5f6214fc79de582d391bb1ab",
+  "schema": "mskv-bench/v1",
+  "state_bytes": 26050560,
+  "state_keys": 98304,
+  "state_sha256": "09995df1d387c346f824a54d0e89a37cc6d1bcdeddcb9d35e86b00e7db20b3e4",
+  "trace_sha256": "c0044d10ae9df88c0ca5ae5abedf4b130e60e6a73909b460776a8fa342f2d010",
+  "write_bytes": 26050560,
+  "write_items": 98304
+}

@@ -1,0 +1,456 @@
+{
+  "method": "FileStandardInfo.AllocationSize",
+  "results": {
+    "hot.0.lmdb": {
+      "allocation_bytes": 12001280,
+      "file_lengths": 536879104,
+      "observed_files": 2
+    },
+    "hot.0.mskv.metered": {
+      "allocation_bytes": 11350272,
+      "file_lengths": 11343136,
+      "observed_files": 5
+    },
+    "hot.0.mskv.metered-ab": {
+      "allocation_bytes": 11350272,
+      "file_lengths": 11343136,
+      "observed_files": 5
+    },
+    "hot.0.pebble": {
+      "allocation_bytes": 6545664,
+      "file_lengths": 6535385,
+      "observed_files": 9
+    },
+    "hot.0.rocksdb": {
+      "allocation_bytes": 6602848,
+      "file_lengths": 6594331,
+      "observed_files": 11
+    },
+    "hot.1.lmdb": {
+      "allocation_bytes": 12001280,
+      "file_lengths": 536879104,
+      "observed_files": 2
+    },
+    "hot.1.mskv.metered": {
+      "allocation_bytes": 11350272,
+      "file_lengths": 11343136,
+      "observed_files": 5
+    },
+    "hot.1.mskv.metered-ab": {
+      "allocation_bytes": 11350272,
+      "file_lengths": 11343136,
+      "observed_files": 5
+    },
+    "hot.1.pebble": {
+      "allocation_bytes": 6545664,
+      "file_lengths": 6532688,
+      "observed_files": 9
+    },
+    "hot.1.rocksdb": {
+      "allocation_bytes": 6602848,
+      "file_lengths": 6594334,
+      "observed_files": 11
+    },
+    "hot.2.lmdb": {
+      "allocation_bytes": 12001280,
+      "file_lengths": 536879104,
+      "observed_files": 2
+    },
+    "hot.2.mskv.metered": {
+      "allocation_bytes": 11350272,
+      "file_lengths": 11343136,
+      "observed_files": 5
+    },
+    "hot.2.mskv.metered-ab": {
+      "allocation_bytes": 11350272,
+      "file_lengths": 11343136,
+      "observed_files": 5
+    },
+    "hot.2.pebble": {
+      "allocation_bytes": 6553856,
+      "file_lengths": 6540602,
+      "observed_files": 9
+    },
+    "hot.2.rocksdb": {
+      "allocation_bytes": 6602848,
+      "file_lengths": 6594331,
+      "observed_files": 11
+    },
+    "overwrite.0.lmdb": {
+      "allocation_bytes": 8200192,
+      "file_lengths": 536879104,
+      "observed_files": 2
+    },
+    "overwrite.0.mskv.metered": {
+      "allocation_bytes": 6873816,
+      "file_lengths": 6863325,
+      "observed_files": 9
+    },
+    "overwrite.0.mskv.metered-ab": {
+      "allocation_bytes": 6914304,
+      "file_lengths": 6896409,
+      "observed_files": 11
+    },
+    "overwrite.0.pebble": {
+      "allocation_bytes": 4444648,
+      "file_lengths": 4430167,
+      "observed_files": 10
+    },
+    "overwrite.0.rocksdb": {
+      "allocation_bytes": 4661344,
+      "file_lengths": 4644549,
+      "observed_files": 13
+    },
+    "overwrite.1.lmdb": {
+      "allocation_bytes": 8200192,
+      "file_lengths": 536879104,
+      "observed_files": 2
+    },
+    "overwrite.1.mskv.metered": {
+      "allocation_bytes": 6873816,
+      "file_lengths": 6863325,
+      "observed_files": 9
+    },
+    "overwrite.1.mskv.metered-ab": {
+      "allocation_bytes": 6914304,
+      "file_lengths": 6896409,
+      "observed_files": 11
+    },
+    "overwrite.1.pebble": {
+      "allocation_bytes": 4440496,
+      "file_lengths": 4429339,
+      "observed_files": 9
+    },
+    "overwrite.1.rocksdb": {
+      "allocation_bytes": 4661344,
+      "file_lengths": 4644551,
+      "observed_files": 13
+    },
+    "overwrite.2.lmdb": {
+      "allocation_bytes": 8200192,
+      "file_lengths": 536879104,
+      "observed_files": 2
+    },
+    "overwrite.2.mskv.metered": {
+      "allocation_bytes": 6873816,
+      "file_lengths": 6863325,
+      "observed_files": 9
+    },
+    "overwrite.2.mskv.metered-ab": {
+      "allocation_bytes": 6914304,
+      "file_lengths": 6896409,
+      "observed_files": 11
+    },
+    "overwrite.2.pebble": {
+      "allocation_bytes": 4444648,
+      "file_lengths": 4430167,
+      "observed_files": 10
+    },
+    "overwrite.2.rocksdb": {
+      "allocation_bytes": 4661344,
+      "file_lengths": 4646864,
+      "observed_files": 13
+    },
+    "phases.0.lmdb": {
+      "allocation_bytes": 12066816,
+      "file_lengths": 536879104,
+      "observed_files": 2
+    },
+    "phases.0.mskv.metered": {
+      "allocation_bytes": 10428672,
+      "file_lengths": 10421648,
+      "observed_files": 5
+    },
+    "phases.0.mskv.metered-ab": {
+      "allocation_bytes": 10428672,
+      "file_lengths": 10421648,
+      "observed_files": 5
+    },
+    "phases.0.pebble": {
+      "allocation_bytes": 5882352,
+      "file_lengths": 5871468,
+      "observed_files": 8
+    },
+    "phases.0.rocksdb": {
+      "allocation_bytes": 10846304,
+      "file_lengths": 10826018,
+      "observed_files": 14
+    },
+    "phases.1.lmdb": {
+      "allocation_bytes": 12066816,
+      "file_lengths": 536879104,
+      "observed_files": 2
+    },
+    "phases.1.mskv.metered": {
+      "allocation_bytes": 15729248,
+      "file_lengths": 15712560,
+      "observed_files": 9
+    },
+    "phases.1.mskv.metered-ab": {
+      "allocation_bytes": 10428672,
+      "file_lengths": 10421648,
+      "observed_files": 5
+    },
+    "phases.1.pebble": {
+      "allocation_bytes": 5882352,
+      "file_lengths": 5871468,
+      "observed_files": 8
+    },
+    "phases.1.rocksdb": {
+      "allocation_bytes": 10846304,
+      "file_lengths": 10824451,
+      "observed_files": 14
+    },
+    "phases.2.lmdb": {
+      "allocation_bytes": 12066816,
+      "file_lengths": 536879104,
+      "observed_files": 2
+    },
+    "phases.2.mskv.metered": {
+      "allocation_bytes": 10428672,
+      "file_lengths": 10421648,
+      "observed_files": 5
+    },
+    "phases.2.mskv.metered-ab": {
+      "allocation_bytes": 10428672,
+      "file_lengths": 10421648,
+      "observed_files": 5
+    },
+    "phases.2.pebble": {
+      "allocation_bytes": 5882352,
+      "file_lengths": 5871468,
+      "observed_files": 8
+    },
+    "phases.2.rocksdb": {
+      "allocation_bytes": 10850400,
+      "file_lengths": 10825757,
+      "observed_files": 14
+    },
+    "read.0.lmdb": {
+      "allocation_bytes": 31727616,
+      "file_lengths": 536879104,
+      "observed_files": 2
+    },
+    "read.0.mskv.metered": {
+      "allocation_bytes": 19324928,
+      "file_lengths": 19303471,
+      "observed_files": 15
+    },
+    "read.0.mskv.metered-ab": {
+      "allocation_bytes": 19324928,
+      "file_lengths": 19303471,
+      "observed_files": 15
+    },
+    "read.0.pebble": {
+      "allocation_bytes": 17735712,
+      "file_lengths": 17713712,
+      "observed_files": 11
+    },
+    "read.0.rocksdb": {
+      "allocation_bytes": 17850464,
+      "file_lengths": 17833840,
+      "observed_files": 13
+    },
+    "read.1.lmdb": {
+      "allocation_bytes": 31727616,
+      "file_lengths": 536879104,
+      "observed_files": 2
+    },
+    "read.1.mskv.metered": {
+      "allocation_bytes": 19324928,
+      "file_lengths": 19303471,
+      "observed_files": 15
+    },
+    "read.1.mskv.metered-ab": {
+      "allocation_bytes": 19324928,
+      "file_lengths": 19303471,
+      "observed_files": 15
+    },
+    "read.1.pebble": {
+      "allocation_bytes": 17735712,
+      "file_lengths": 17713712,
+      "observed_files": 11
+    },
+    "read.1.rocksdb": {
+      "allocation_bytes": 17850464,
+      "file_lengths": 17833838,
+      "observed_files": 13
+    },
+    "read.2.lmdb": {
+      "allocation_bytes": 31727616,
+      "file_lengths": 536879104,
+      "observed_files": 2
+    },
+    "read.2.mskv.metered": {
+      "allocation_bytes": 19324928,
+      "file_lengths": 19303471,
+      "observed_files": 15
+    },
+    "read.2.mskv.metered-ab": {
+      "allocation_bytes": 19324928,
+      "file_lengths": 19303471,
+      "observed_files": 15
+    },
+    "read.2.pebble": {
+      "allocation_bytes": 17735712,
+      "file_lengths": 17713712,
+      "observed_files": 11
+    },
+    "read.2.rocksdb": {
+      "allocation_bytes": 17850464,
+      "file_lengths": 17833712,
+      "observed_files": 13
+    },
+    "scan.0.lmdb": {
+      "allocation_bytes": 15998976,
+      "file_lengths": 536879104,
+      "observed_files": 2
+    },
+    "scan.0.mskv.metered": {
+      "allocation_bytes": 9671264,
+      "file_lengths": 9652329,
+      "observed_files": 9
+    },
+    "scan.0.mskv.metered-ab": {
+      "allocation_bytes": 9671264,
+      "file_lengths": 9652329,
+      "observed_files": 9
+    },
+    "scan.0.pebble": {
+      "allocation_bytes": 8868624,
+      "file_lengths": 8857606,
+      "observed_files": 9
+    },
+    "scan.0.rocksdb": {
+      "allocation_bytes": 8970336,
+      "file_lengths": 8955272,
+      "observed_files": 12
+    },
+    "scan.1.lmdb": {
+      "allocation_bytes": 15998976,
+      "file_lengths": 536879104,
+      "observed_files": 2
+    },
+    "scan.1.mskv.metered": {
+      "allocation_bytes": 9658624,
+      "file_lengths": 9651978,
+      "observed_files": 5
+    },
+    "scan.1.mskv.metered-ab": {
+      "allocation_bytes": 9671264,
+      "file_lengths": 9652329,
+      "observed_files": 9
+    },
+    "scan.1.pebble": {
+      "allocation_bytes": 8868624,
+      "file_lengths": 8857606,
+      "observed_files": 9
+    },
+    "scan.1.rocksdb": {
+      "allocation_bytes": 8970336,
+      "file_lengths": 8955278,
+      "observed_files": 12
+    },
+    "scan.2.lmdb": {
+      "allocation_bytes": 15998976,
+      "file_lengths": 536879104,
+      "observed_files": 2
+    },
+    "scan.2.mskv.metered": {
+      "allocation_bytes": 9658624,
+      "file_lengths": 9651978,
+      "observed_files": 5
+    },
+    "scan.2.mskv.metered-ab": {
+      "allocation_bytes": 9671264,
+      "file_lengths": 9652329,
+      "observed_files": 9
+    },
+    "scan.2.pebble": {
+      "allocation_bytes": 8868624,
+      "file_lengths": 8857606,
+      "observed_files": 9
+    },
+    "scan.2.rocksdb": {
+      "allocation_bytes": 8970336,
+      "file_lengths": 8955288,
+      "observed_files": 12
+    },
+    "write.0.lmdb": {
+      "allocation_bytes": 8331264,
+      "file_lengths": 536879104,
+      "observed_files": 2
+    },
+    "write.0.mskv.metered": {
+      "allocation_bytes": 15568896,
+      "file_lengths": 15550099,
+      "observed_files": 11
+    },
+    "write.0.mskv.metered-ab": {
+      "allocation_bytes": 19873792,
+      "file_lengths": 19844115,
+      "observed_files": 15
+    },
+    "write.0.pebble": {
+      "allocation_bytes": 3907912,
+      "file_lengths": 3901160,
+      "observed_files": 7
+    },
+    "write.0.rocksdb": {
+      "allocation_bytes": 8339552,
+      "file_lengths": 8330107,
+      "observed_files": 14
+    },
+    "write.1.lmdb": {
+      "allocation_bytes": 8331264,
+      "file_lengths": 536879104,
+      "observed_files": 2
+    },
+    "write.1.mskv.metered": {
+      "allocation_bytes": 15568896,
+      "file_lengths": 15550099,
+      "observed_files": 11
+    },
+    "write.1.mskv.metered-ab": {
+      "allocation_bytes": 19873792,
+      "file_lengths": 19844115,
+      "observed_files": 15
+    },
+    "write.1.pebble": {
+      "allocation_bytes": 3907912,
+      "file_lengths": 3901160,
+      "observed_files": 7
+    },
+    "write.1.rocksdb": {
+      "allocation_bytes": 8339552,
+      "file_lengths": 8330132,
+      "observed_files": 14
+    },
+    "write.2.lmdb": {
+      "allocation_bytes": 8331264,
+      "file_lengths": 536879104,
+      "observed_files": 2
+    },
+    "write.2.mskv.metered": {
+      "allocation_bytes": 15568896,
+      "file_lengths": 15550099,
+      "observed_files": 11
+    },
+    "write.2.mskv.metered-ab": {
+      "allocation_bytes": 19873792,
+      "file_lengths": 19844115,
+      "observed_files": 15
+    },
+    "write.2.pebble": {
+      "allocation_bytes": 3907912,
+      "file_lengths": 3901160,
+      "observed_files": 7
+    },
+    "write.2.rocksdb": {
+      "allocation_bytes": 8339552,
+      "file_lengths": 8330122,
+      "observed_files": 14
+    }
+  },
+  "scope": "post-reopen database files, excluding filesystem metadata and free space"
+}

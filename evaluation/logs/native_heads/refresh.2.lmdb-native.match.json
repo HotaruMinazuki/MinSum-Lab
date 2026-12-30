@@ -1,0 +1,17 @@
+{
+  "engines": [
+    "oracle",
+    "lmdb-native"
+  ],
+  "matched": true,
+  "operations": 98432,
+  "read_rows": 441779,
+  "reads_sha256": "13d12bd29b0c534a7ae5f85dd2de99be5c6cc060d9abada6a22cbbccee244f00",
+  "schema": "mskv-bench/v1",
+  "state_bytes": 958240,
+  "state_keys": 3616,
+  "state_sha256": "ffdc1929dbf1452fd1f763635a440c55a1f8d6e4a82e0fe218c6116899fbf4c3",
+  "trace_sha256": "824b118ff341d2a58c2e89e38d3050f84edddb8a199e74eafbec8e8933b9726b",
+  "write_bytes": 92691200,
+  "write_items": 397312
+}

@@ -1,0 +1,24 @@
+=== RUN   TestNativeDrivers
+=== RUN   TestNativeDrivers/edge
+    native_test.go:38: rocks-native 9.8.4
+    native_test.go:38: lmdb-native LMDB 0.9.36: (Aug 6, 2026)
+=== RUN   TestNativeDrivers/mixed
+    native_test.go:38: rocks-native 9.8.4
+    native_test.go:38: lmdb-native LMDB 0.9.36: (Aug 6, 2026)
+=== RUN   TestNativeDrivers/rotating
+    native_test.go:38: rocks-native 9.8.4
+    native_test.go:38: lmdb-native LMDB 0.9.36: (Aug 6, 2026)
+=== RUN   TestNativeDrivers/shifting
+    native_test.go:38: rocks-native 9.8.4
+    native_test.go:38: lmdb-native LMDB 0.9.36: (Aug 6, 2026)
+=== RUN   TestNativeDrivers/scan
+    native_test.go:38: rocks-native 9.8.4
+    native_test.go:38: lmdb-native LMDB 0.9.36: (Aug 6, 2026)
+--- PASS: TestNativeDrivers (2.41s)
+    --- PASS: TestNativeDrivers/edge (0.10s)
+    --- PASS: TestNativeDrivers/mixed (0.84s)
+    --- PASS: TestNativeDrivers/rotating (0.68s)
+    --- PASS: TestNativeDrivers/shifting (0.42s)
+    --- PASS: TestNativeDrivers/scan (0.37s)
+PASS
+ok  	minsumbench	3.143s

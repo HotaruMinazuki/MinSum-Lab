@@ -1,0 +1,21 @@
+{
+  "engines": [
+    "oracle",
+    "pebble",
+    "rocksdb",
+    "lmdb",
+    "mskv",
+    "mskv"
+  ],
+  "matched": true,
+  "operations": 3584,
+  "read_rows": 0,
+  "reads_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "schema": "mskv-bench/v1",
+  "state_bytes": 4338845,
+  "state_keys": 16373,
+  "state_sha256": "1d8586f90c6c653a7b0745c3205603b2a2b35f3cb2c23b9537c23fd6d2889791",
+  "trace_sha256": "0daf6b0ff94e192e37442924785f6da09429df0aefff7f188835d5ccd1f3c307",
+  "write_bytes": 27296256,
+  "write_items": 114688
+}

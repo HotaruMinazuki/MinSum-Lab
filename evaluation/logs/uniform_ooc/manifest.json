@@ -1,0 +1,63 @@
+{
+  "cpus": 16,
+  "device": "PhysicalDrive0",
+  "engines": [
+    "mskv.whole",
+    "mskv.adaptive",
+    "pebble",
+    "rocksdb",
+    "lmdb"
+  ],
+  "executable_sha256": "14ed7318c0ffd8311d35277c0ec98f8173c8fdc74c3c8d3f95ce84c42131a39c",
+  "lmdb_map_mib": 512,
+  "plan": [
+    [
+      "read",
+      393216,
+      65536,
+      128,
+      384,
+      16
+    ],
+    [
+      "scan",
+      393216,
+      8192,
+      128,
+      384,
+      48
+    ]
+  ],
+  "platform": "Windows-11-10.0.26300-SP0",
+  "psutil": "7.2.2",
+  "python": "3.13.5",
+  "python_adapter_sha256": "5706db21f253f13496efddd32acd082dce767ac3504897fe3fd4cab4c9bda2f2",
+  "repeats": 1,
+  "sample_every": 4096,
+  "scope": "whole physical drive, child process from launch to exit, all OS workloads included",
+  "seed": 20261230,
+  "source": {
+    "bench\\drivers.go": "1dfcd9ffa7f11587f245c3bd7dfd0007de59738e1073614e12d592623d7a6ff4",
+    "bench\\main.go": "471b9836f6a26ae4447228b1e55e44bbd066b1d295febc5b1b93f031f7a684d0",
+    "bench\\policy_extra.go": "9e965506ae59d54a7d0354c04fadda11c8653f8952f6a112b9567210c5c5efca",
+    "bench\\process_unix.go": "7716f8b02136163d3a4971141d9278e55c2d2cf4a6e6657b30ab5de8c438b106",
+    "bench\\process_windows.go": "b1a0929ae9eafb396c639ebfef8705edb0736c2e96bbc02d2ca504a4c96d92ed",
+    "bench\\report.go": "d39cf408fcf44d17f533958e7e40439bcb03c45ef8a5bcf981cdbdd054f9e824",
+    "bench\\trace.go": "d292777a391cf88a2ccb74d780fcf0ad6391052921ce553034d5023896d90dc5",
+    "engine\\db.go": "639dc2f49fa327553e1761e67f5c6099015fcd0c34731044b9d5ebbc178ffe14",
+    "engine\\deadline.go": "17cd9b6f967354a44e14026efccb9278216683a87dd2533f6ee5fd66b3d2b12c",
+    "engine\\memtable.go": "4fdfa78c124e332bf74bb2191b5a11e702a7d33ac900d5cda6c64c4cba99a1aa",
+    "engine\\merge.go": "66826714c438c9781266bdadbd8fec880f6dc1c0e8d084af6e6703aed7634d72",
+    "engine\\os_unix.go": "a0a0787fd9253f5e9ca00d3e02250a3e8fd9323cc5dbffa1e5cd8331306110b1",
+    "engine\\os_windows.go": "cf73700b8c1cc273de7e60c5e971fbb1892aa948bbb6aa051d3285a1f2f3d8a5",
+    "engine\\persist.go": "090798c9676bd9e79c044cb78b84df52a63365b50ee7c3fe6995dbf7ff091387",
+    "engine\\read.go": "eed90c87c4f2535541168610cb397ef4aa603ce98ec188b91f3ba1278128ea08",
+    "engine\\run.go": "11c7ea518c72621ab8d9ea27cd8f5855c22f39535d7b086d6a2e6e5925fbe362",
+    "engine\\types.go": "8ea4e46fd945110a8f9caeff8708ed6b71a80e7537b14205caf0c97ce420b93e",
+    "engine\\whole.go": "b8b12e29e0f638b046b514f0482f2909cdaf30278dc5418e5f14c4d8926148e8"
+  },
+  "start_utc": "2026-12-30T18:15:06.862446+00:00",
+  "system_ram_bytes": 16412872704,
+  "unit": 32768,
+  "working_set_mib": 96
+}

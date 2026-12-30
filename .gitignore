@@ -1,0 +1,17 @@
+/tmp/
+/checked.json
+/.lake/
+__pycache__/
+*.py[cod]
+*.olean
+*.ilean
+*.exe
+*.test
+*.test.exe
+*.o
+*.a
+*.dll
+*.so
+*.dylib
+.venv/
+.DS_Store

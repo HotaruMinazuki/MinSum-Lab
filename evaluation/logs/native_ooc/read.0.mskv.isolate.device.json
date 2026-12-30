@@ -1,0 +1,15 @@
+{
+  "device": "PhysicalDrive0",
+  "disk": {
+    "read_bytes": 3819520,
+    "read_count": 167,
+    "read_time": 0,
+    "write_bytes": 877330432,
+    "write_count": 8739,
+    "write_time": 1
+  },
+  "post_verify_allocated_bytes": 166284220,
+  "post_verify_file_lengths": 166284220,
+  "post_verify_files": 5,
+  "process_elapsed_ns": 8644809500
+}

@@ -1,0 +1,18 @@
+goos: windows
+goarch: amd64
+pkg: minsumkv
+cpu: AMD Ryzen 7 7745HX with Radeon Graphics        
+BenchmarkMemTableShortRange/avl/1024-16         	 1406568	       248.1 ns/op	      96 B/op	       1 allocs/op
+BenchmarkMemTableShortRange/avl/1024-16         	 1664079	       280.3 ns/op	      96 B/op	       1 allocs/op
+BenchmarkMemTableShortRange/avl/1024-16         	 1498958	       218.4 ns/op	      96 B/op	       1 allocs/op
+BenchmarkMemTableShortRange/filter-sort/1024-16 	   13936	     23791 ns/op	   65672 B/op	       4 allocs/op
+BenchmarkMemTableShortRange/filter-sort/1024-16 	   14430	     28389 ns/op	   65672 B/op	       4 allocs/op
+BenchmarkMemTableShortRange/filter-sort/1024-16 	   13806	     26820 ns/op	   65672 B/op	       4 allocs/op
+BenchmarkMemTableShortRange/avl/16384-16        	 1397728	       228.6 ns/op	     128 B/op	       1 allocs/op
+BenchmarkMemTableShortRange/avl/16384-16        	 1829287	       210.5 ns/op	     128 B/op	       1 allocs/op
+BenchmarkMemTableShortRange/avl/16384-16        	 1348123	       253.5 ns/op	     128 B/op	       1 allocs/op
+BenchmarkMemTableShortRange/filter-sort/16384-16         	     704	    500751 ns/op	 1048716 B/op	       4 allocs/op
+BenchmarkMemTableShortRange/filter-sort/16384-16         	     663	    514348 ns/op	 1048713 B/op	       4 allocs/op
+BenchmarkMemTableShortRange/filter-sort/16384-16         	     706	    538415 ns/op	 1048713 B/op	       4 allocs/op
+PASS
+ok  	minsumkv	9.863s

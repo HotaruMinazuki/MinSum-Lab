@@ -1,0 +1,203 @@
+=== RUN   TestShadowedMerge
+=== RUN   TestShadowedMerge/skip=false/mapped=false
+=== RUN   TestShadowedMerge/skip=false/mapped=true
+=== RUN   TestShadowedMerge/skip=true/mapped=false
+=== RUN   TestShadowedMerge/skip=true/mapped=true
+--- PASS: TestShadowedMerge (0.28s)
+    --- PASS: TestShadowedMerge/skip=false/mapped=false (0.07s)
+    --- PASS: TestShadowedMerge/skip=false/mapped=true (0.07s)
+    --- PASS: TestShadowedMerge/skip=true/mapped=false (0.06s)
+    --- PASS: TestShadowedMerge/skip=true/mapped=true (0.07s)
+=== RUN   TestShadowConcurrency
+--- PASS: TestShadowConcurrency (0.09s)
+=== RUN   TestShadowAbstains
+--- PASS: TestShadowAbstains (0.06s)
+=== RUN   TestChurnWindows
+--- PASS: TestChurnWindows (0.13s)
+=== RUN   TestChurnPressure
+--- PASS: TestChurnPressure (0.23s)
+=== RUN   TestShadowCrashChild
+    churn_test.go:223: child only
+--- SKIP: TestShadowCrashChild (0.00s)
+=== RUN   TestShadowRecovery
+=== RUN   TestShadowRecovery/after-run-sync
+=== RUN   TestShadowRecovery/before-manifest
+=== RUN   TestShadowRecovery/after-manifest
+=== RUN   TestShadowRecovery/before-retire
+--- PASS: TestShadowRecovery (0.45s)
+    --- PASS: TestShadowRecovery/after-run-sync (0.11s)
+    --- PASS: TestShadowRecovery/before-manifest (0.12s)
+    --- PASS: TestShadowRecovery/after-manifest (0.11s)
+    --- PASS: TestShadowRecovery/before-retire (0.11s)
+=== RUN   TestBasicOwnershipAndReopen
+--- PASS: TestBasicOwnershipAndReopen (0.02s)
+=== RUN   TestBinaryKeysPrefixesAndIndex
+--- PASS: TestBinaryKeysPrefixesAndIndex (0.07s)
+=== RUN   TestNonadjacentMergeExpirationAndNoResurrection
+--- PASS: TestNonadjacentMergeExpirationAndNoResurrection (0.12s)
+=== RUN   TestDifferential
+    db_test.go:328: seed=20261230 steps=1250 final_seq=2514 live_runs=3
+--- PASS: TestDifferential (1.29s)
+=== RUN   TestHeadDifferential
+    db_test.go:328: seed=20261230 steps=1250 final_seq=2514 live_runs=3
+--- PASS: TestHeadDifferential (0.99s)
+=== RUN   TestResourceLimitsAndPressure
+--- PASS: TestResourceLimitsAndPressure (0.23s)
+=== RUN   TestCancellationAndCoalescing
+--- PASS: TestCancellationAndCoalescing (0.05s)
+=== RUN   TestFlushDuringMerge
+--- PASS: TestFlushDuringMerge (0.06s)
+=== RUN   TestConcurrentSnapshotsAndBackground
+--- PASS: TestConcurrentSnapshotsAndBackground (0.12s)
+=== RUN   TestHeadConcurrentSnapshots
+--- PASS: TestHeadConcurrentSnapshots (1.17s)
+=== RUN   TestDeadlineLanguageAgreement
+    deadline_test.go:91: cases=650 steps=84292 sha256=81f77bda6af2416b76d9406bb12b8af07c81920f9f0c471457735ec3e7b4feac
+--- PASS: TestDeadlineLanguageAgreement (9.91s)
+=== RUN   TestDeadlineReconcileAndReopen
+=== RUN   TestDeadlineReconcileAndReopen/true
+    deadline_test.go:170: before {67 96 182 9 32} reopen {1 2 2 0 0}
+=== RUN   TestDeadlineReconcileAndReopen/false
+    deadline_test.go:170: before {64 103 184 9 19} reopen {1 3 3 0 0}
+--- PASS: TestDeadlineReconcileAndReopen (3.14s)
+    --- PASS: TestDeadlineReconcileAndReopen/true (1.48s)
+    --- PASS: TestDeadlineReconcileAndReopen/false (1.66s)
+=== RUN   TestDeadlineBackgroundFlush
+--- PASS: TestDeadlineBackgroundFlush (0.49s)
+=== RUN   TestDeadlineExtremeClock
+--- PASS: TestDeadlineExtremeClock (0.00s)
+=== RUN   TestHeadReclamation
+=== RUN   TestHeadReclamation/mapped=false/retire=false
+=== RUN   TestHeadReclamation/mapped=false/retire=true
+=== RUN   TestHeadReclamation/mapped=true/retire=false
+=== RUN   TestHeadReclamation/mapped=true/retire=true
+--- PASS: TestHeadReclamation (1.06s)
+    --- PASS: TestHeadReclamation/mapped=false/retire=false (0.29s)
+    --- PASS: TestHeadReclamation/mapped=false/retire=true (0.26s)
+    --- PASS: TestHeadReclamation/mapped=true/retire=false (0.26s)
+    --- PASS: TestHeadReclamation/mapped=true/retire=true (0.25s)
+=== RUN   TestHeadAdmissionAndEviction
+--- PASS: TestHeadAdmissionAndEviction (0.09s)
+=== RUN   TestHeadPinnedAndLookupValidation
+--- PASS: TestHeadPinnedAndLookupValidation (0.06s)
+=== RUN   TestHeadRecoveryChild
+    heads_test.go:192: child only
+--- SKIP: TestHeadRecoveryChild (0.00s)
+=== RUN   TestHeadRecovery
+=== RUN   TestHeadRecovery/after-run-sync
+=== RUN   TestHeadRecovery/before-manifest
+=== RUN   TestHeadRecovery/after-manifest
+=== RUN   TestHeadRecovery/before-reclaim
+=== RUN   TestHeadRecovery/after-reclaim
+=== RUN   TestHeadRecovery/before-wal-truncate
+=== RUN   TestHeadRecovery/after-wal-truncate
+--- PASS: TestHeadRecovery (0.60s)
+    --- PASS: TestHeadRecovery/after-run-sync (0.08s)
+    --- PASS: TestHeadRecovery/before-manifest (0.08s)
+    --- PASS: TestHeadRecovery/after-manifest (0.09s)
+    --- PASS: TestHeadRecovery/before-reclaim (0.08s)
+    --- PASS: TestHeadRecovery/after-reclaim (0.09s)
+    --- PASS: TestHeadRecovery/before-wal-truncate (0.08s)
+    --- PASS: TestHeadRecovery/after-wal-truncate (0.09s)
+=== RUN   TestWALHardBound
+--- PASS: TestWALHardBound (0.29s)
+=== RUN   TestAVLInvariants
+=== RUN   TestAVLInvariants/ascending
+=== RUN   TestAVLInvariants/descending
+=== RUN   TestAVLInvariants/shuffled
+--- PASS: TestAVLInvariants (0.18s)
+    --- PASS: TestAVLInvariants/ascending (0.06s)
+    --- PASS: TestAVLInvariants/descending (0.06s)
+    --- PASS: TestAVLInvariants/shuffled (0.06s)
+=== RUN   TestReadViewsFiltersAndLifetime
+=== RUN   TestReadViewsFiltersAndLifetime/mappedfalse-cache-1
+=== RUN   TestReadViewsFiltersAndLifetime/mappedfalse-cache256
+=== RUN   TestReadViewsFiltersAndLifetime/mappedfalse-cache131072
+=== RUN   TestReadViewsFiltersAndLifetime/mappedtrue-cache-1
+=== RUN   TestReadViewsFiltersAndLifetime/mappedtrue-cache256
+=== RUN   TestReadViewsFiltersAndLifetime/mappedtrue-cache131072
+--- PASS: TestReadViewsFiltersAndLifetime (0.97s)
+    --- PASS: TestReadViewsFiltersAndLifetime/mappedfalse-cache-1 (0.26s)
+    --- PASS: TestReadViewsFiltersAndLifetime/mappedfalse-cache256 (0.24s)
+    --- PASS: TestReadViewsFiltersAndLifetime/mappedfalse-cache131072 (0.12s)
+    --- PASS: TestReadViewsFiltersAndLifetime/mappedtrue-cache-1 (0.12s)
+    --- PASS: TestReadViewsFiltersAndLifetime/mappedtrue-cache256 (0.12s)
+    --- PASS: TestReadViewsFiltersAndLifetime/mappedtrue-cache131072 (0.12s)
+=== RUN   TestMappedConcurrentRetirement
+--- PASS: TestMappedConcurrentRetirement (0.60s)
+=== RUN   TestInvalidFilterOption
+--- PASS: TestInvalidFilterOption (0.00s)
+=== RUN   TestCrashChild
+    recovery_test.go:18: only started by TestProcessRecovery
+--- SKIP: TestCrashChild (0.00s)
+=== RUN   TestProcessRecovery
+=== RUN   TestProcessRecovery/write/after-wal-append
+=== RUN   TestProcessRecovery/write/after-wal-sync
+=== RUN   TestProcessRecovery/auto/after-run-sync
+=== RUN   TestProcessRecovery/auto/before-manifest
+=== RUN   TestProcessRecovery/auto/after-manifest
+=== RUN   TestProcessRecovery/auto/before-wal-truncate
+=== RUN   TestProcessRecovery/auto/after-wal-truncate
+=== RUN   TestProcessRecovery/flush/after-run-sync
+=== RUN   TestProcessRecovery/flush/before-manifest
+=== RUN   TestProcessRecovery/flush/after-manifest
+=== RUN   TestProcessRecovery/flush/before-wal-truncate
+=== RUN   TestProcessRecovery/flush/after-wal-truncate
+=== RUN   TestProcessRecovery/merge/after-run-sync
+=== RUN   TestProcessRecovery/merge/before-manifest
+=== RUN   TestProcessRecovery/merge/after-manifest
+=== RUN   TestProcessRecovery/merge/before-retire
+--- PASS: TestProcessRecovery (1.39s)
+    --- PASS: TestProcessRecovery/write/after-wal-append (0.08s)
+    --- PASS: TestProcessRecovery/write/after-wal-sync (0.07s)
+    --- PASS: TestProcessRecovery/auto/after-run-sync (0.07s)
+    --- PASS: TestProcessRecovery/auto/before-manifest (0.07s)
+    --- PASS: TestProcessRecovery/auto/after-manifest (0.07s)
+    --- PASS: TestProcessRecovery/auto/before-wal-truncate (0.07s)
+    --- PASS: TestProcessRecovery/auto/after-wal-truncate (0.08s)
+    --- PASS: TestProcessRecovery/flush/after-run-sync (0.09s)
+    --- PASS: TestProcessRecovery/flush/before-manifest (0.09s)
+    --- PASS: TestProcessRecovery/flush/after-manifest (0.09s)
+    --- PASS: TestProcessRecovery/flush/before-wal-truncate (0.10s)
+    --- PASS: TestProcessRecovery/flush/after-wal-truncate (0.10s)
+    --- PASS: TestProcessRecovery/merge/after-run-sync (0.10s)
+    --- PASS: TestProcessRecovery/merge/before-manifest (0.10s)
+    --- PASS: TestProcessRecovery/merge/after-manifest (0.11s)
+    --- PASS: TestProcessRecovery/merge/before-retire (0.09s)
+=== RUN   TestTruncatedWALAtEveryByte
+    recovery_test.go:121: independent torn-frame cuts=72
+--- PASS: TestTruncatedWALAtEveryByte (0.18s)
+=== RUN   TestCorruptionIsNotSilentlyRolledBack
+=== RUN   TestCorruptionIsNotSilentlyRolledBack/wal
+=== RUN   TestCorruptionIsNotSilentlyRolledBack/manifest
+=== RUN   TestCorruptionIsNotSilentlyRolledBack/data
+=== RUN   TestCorruptionIsNotSilentlyRolledBack/index
+--- PASS: TestCorruptionIsNotSilentlyRolledBack (0.07s)
+    --- PASS: TestCorruptionIsNotSilentlyRolledBack/wal (0.01s)
+    --- PASS: TestCorruptionIsNotSilentlyRolledBack/manifest (0.02s)
+    --- PASS: TestCorruptionIsNotSilentlyRolledBack/data (0.02s)
+    --- PASS: TestCorruptionIsNotSilentlyRolledBack/index (0.02s)
+=== RUN   TestManifestRejectionAndUnknownFiles
+--- PASS: TestManifestRejectionAndUnknownFiles (0.00s)
+=== RUN   TestFuzzSafeDecoderBoundaries
+--- PASS: TestFuzzSafeDecoderBoundaries (0.00s)
+=== RUN   TestRowIndex
+=== RUN   TestRowIndex/heads=false/cache=256
+=== RUN   TestRowIndex/heads=false/cache=4096
+=== RUN   TestRowIndex/heads=false/cache=262144
+=== RUN   TestRowIndex/heads=true/cache=256
+=== RUN   TestRowIndex/heads=true/cache=4096
+=== RUN   TestRowIndex/heads=true/cache=262144
+--- PASS: TestRowIndex (0.76s)
+    --- PASS: TestRowIndex/heads=false/cache=256 (0.13s)
+    --- PASS: TestRowIndex/heads=false/cache=4096 (0.13s)
+    --- PASS: TestRowIndex/heads=false/cache=262144 (0.12s)
+    --- PASS: TestRowIndex/heads=true/cache=256 (0.14s)
+    --- PASS: TestRowIndex/heads=true/cache=4096 (0.13s)
+    --- PASS: TestRowIndex/heads=true/cache=262144 (0.12s)
+=== RUN   TestRowIndexHeavyCollision
+--- PASS: TestRowIndexHeavyCollision (0.07s)
+=== RUN   TestRowIndexReservation
+--- PASS: TestRowIndexReservation (0.01s)
+PASS
+ok  	minsumkv	27.210s

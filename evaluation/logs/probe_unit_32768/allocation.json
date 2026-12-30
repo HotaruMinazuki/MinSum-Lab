@@ -1,0 +1,16 @@
+{
+  "method": "FileStandardInfo.AllocationSize",
+  "results": {
+    "hot.0.mskv.metered": {
+      "allocation_bytes": 16527624,
+      "file_lengths": 16523018,
+      "observed_files": 5
+    },
+    "mixed.0.mskv.metered": {
+      "allocation_bytes": 16113928,
+      "file_lengths": 16108283,
+      "observed_files": 5
+    }
+  },
+  "scope": "post-reopen database files, excluding filesystem metadata and free space"
+}

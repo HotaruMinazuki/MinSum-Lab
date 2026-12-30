@@ -1,0 +1,9 @@
+{
+  "binary_sha256": "9301b554fe57f462bf6693cd5bd769fa8be632d2e2cb0d93dd6c0afe89e4c116",
+  "go_sha256": "9972fdcaf13481f447f025a5681a9533a61de82730c7723567b6ed9e3496fcca",
+  "original_manifest_sha256": "409beba75a311af1d49e6567a8fa4795601a97f51a0ddf6c88338f5f0d759957",
+  "profile": "rotating",
+  "script_sha256": "e07334e76225530371cb436e31a1fb7b902365e9f1f065172d7b8ea3ea31b40d",
+  "source": "churn_heads",
+  "working_set_mib": 96
+}

@@ -1,0 +1,186 @@
+{
+  "method": "FileStandardInfo.AllocationSize",
+  "results": {
+    "refresh.0.mskv.churn": {
+      "allocation_bytes": 3293448,
+      "file_lengths": 3290802,
+      "observed_files": 5
+    },
+    "refresh.0.mskv.churn-ab": {
+      "allocation_bytes": 3293448,
+      "file_lengths": 3290802,
+      "observed_files": 5
+    },
+    "refresh.0.mskv.collect": {
+      "allocation_bytes": 3293448,
+      "file_lengths": 3290802,
+      "observed_files": 5
+    },
+    "refresh.0.mskv.hold": {
+      "allocation_bytes": 3293448,
+      "file_lengths": 3290802,
+      "observed_files": 5
+    },
+    "refresh.0.mskv.isolate": {
+      "allocation_bytes": 3293448,
+      "file_lengths": 3290802,
+      "observed_files": 5
+    },
+    "refresh.0.mskv.skip": {
+      "allocation_bytes": 3293448,
+      "file_lengths": 3290802,
+      "observed_files": 5
+    },
+    "refresh.1.mskv.churn": {
+      "allocation_bytes": 3293448,
+      "file_lengths": 3290802,
+      "observed_files": 5
+    },
+    "refresh.1.mskv.churn-ab": {
+      "allocation_bytes": 3293448,
+      "file_lengths": 3290802,
+      "observed_files": 5
+    },
+    "refresh.1.mskv.collect": {
+      "allocation_bytes": 3293448,
+      "file_lengths": 3290802,
+      "observed_files": 5
+    },
+    "refresh.1.mskv.hold": {
+      "allocation_bytes": 3293448,
+      "file_lengths": 3290802,
+      "observed_files": 5
+    },
+    "refresh.1.mskv.isolate": {
+      "allocation_bytes": 3293448,
+      "file_lengths": 3290802,
+      "observed_files": 5
+    },
+    "refresh.1.mskv.skip": {
+      "allocation_bytes": 3293448,
+      "file_lengths": 3290802,
+      "observed_files": 5
+    },
+    "refresh.2.mskv.churn": {
+      "allocation_bytes": 3293448,
+      "file_lengths": 3290802,
+      "observed_files": 5
+    },
+    "refresh.2.mskv.churn-ab": {
+      "allocation_bytes": 3293448,
+      "file_lengths": 3290802,
+      "observed_files": 5
+    },
+    "refresh.2.mskv.collect": {
+      "allocation_bytes": 3293448,
+      "file_lengths": 3290802,
+      "observed_files": 5
+    },
+    "refresh.2.mskv.hold": {
+      "allocation_bytes": 3293448,
+      "file_lengths": 3290802,
+      "observed_files": 5
+    },
+    "refresh.2.mskv.isolate": {
+      "allocation_bytes": 3293448,
+      "file_lengths": 3290802,
+      "observed_files": 5
+    },
+    "refresh.2.mskv.skip": {
+      "allocation_bytes": 3293448,
+      "file_lengths": 3290802,
+      "observed_files": 5
+    },
+    "rotating.0.mskv.churn": {
+      "allocation_bytes": 39719536,
+      "file_lengths": 39704880,
+      "observed_files": 9
+    },
+    "rotating.0.mskv.churn-ab": {
+      "allocation_bytes": 39674488,
+      "file_lengths": 39662063,
+      "observed_files": 9
+    },
+    "rotating.0.mskv.collect": {
+      "allocation_bytes": 29139208,
+      "file_lengths": 29134039,
+      "observed_files": 5
+    },
+    "rotating.0.mskv.hold": {
+      "allocation_bytes": 31576512,
+      "file_lengths": 31567893,
+      "observed_files": 7
+    },
+    "rotating.0.mskv.isolate": {
+      "allocation_bytes": 38953400,
+      "file_lengths": 38945296,
+      "observed_files": 7
+    },
+    "rotating.0.mskv.skip": {
+      "allocation_bytes": 29139208,
+      "file_lengths": 29134039,
+      "observed_files": 5
+    },
+    "rotating.1.mskv.churn": {
+      "allocation_bytes": 39842416,
+      "file_lengths": 39828234,
+      "observed_files": 9
+    },
+    "rotating.1.mskv.churn-ab": {
+      "allocation_bytes": 39883384,
+      "file_lengths": 39872007,
+      "observed_files": 9
+    },
+    "rotating.1.mskv.collect": {
+      "allocation_bytes": 29139208,
+      "file_lengths": 29134039,
+      "observed_files": 5
+    },
+    "rotating.1.mskv.hold": {
+      "allocation_bytes": 31576512,
+      "file_lengths": 31567893,
+      "observed_files": 7
+    },
+    "rotating.1.mskv.isolate": {
+      "allocation_bytes": 38953400,
+      "file_lengths": 38945296,
+      "observed_files": 7
+    },
+    "rotating.1.mskv.skip": {
+      "allocation_bytes": 29139208,
+      "file_lengths": 29134039,
+      "observed_files": 5
+    },
+    "rotating.2.mskv.churn": {
+      "allocation_bytes": 39617136,
+      "file_lengths": 39604046,
+      "observed_files": 9
+    },
+    "rotating.2.mskv.churn-ab": {
+      "allocation_bytes": 39969400,
+      "file_lengths": 39956389,
+      "observed_files": 9
+    },
+    "rotating.2.mskv.collect": {
+      "allocation_bytes": 29139208,
+      "file_lengths": 29134039,
+      "observed_files": 5
+    },
+    "rotating.2.mskv.hold": {
+      "allocation_bytes": 31576512,
+      "file_lengths": 31567893,
+      "observed_files": 7
+    },
+    "rotating.2.mskv.isolate": {
+      "allocation_bytes": 38953400,
+      "file_lengths": 38945296,
+      "observed_files": 7
+    },
+    "rotating.2.mskv.skip": {
+      "allocation_bytes": 29139208,
+      "file_lengths": 29134039,
+      "observed_files": 5
+    }
+  },
+  "scope": "post-reopen database files, excluding filesystem metadata and free space"
+}

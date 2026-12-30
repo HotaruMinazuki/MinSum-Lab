@@ -1,0 +1,31 @@
+{
+  "method": "FileStandardInfo.AllocationSize",
+  "results": {
+    "read.0.mskv.filtered": {
+      "allocation_bytes": 166305792,
+      "file_lengths": 166284924,
+      "observed_files": 11
+    },
+    "read.0.mskv.mapped": {
+      "allocation_bytes": 166289672,
+      "file_lengths": 166284221,
+      "observed_files": 5
+    },
+    "read.0.mskv.metered": {
+      "allocation_bytes": 166305792,
+      "file_lengths": 166284922,
+      "observed_files": 11
+    },
+    "read.0.mskv.metered-ab": {
+      "allocation_bytes": 166302336,
+      "file_lengths": 166284742,
+      "observed_files": 9
+    },
+    "read.0.mskv.whole": {
+      "allocation_bytes": 166289672,
+      "file_lengths": 166284220,
+      "observed_files": 5
+    }
+  },
+  "scope": "post-reopen database files, excluding filesystem metadata and free space"
+}

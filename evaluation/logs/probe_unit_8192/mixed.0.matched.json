@@ -1,0 +1,17 @@
+{
+  "engines": [
+    "oracle",
+    "mskv"
+  ],
+  "matched": true,
+  "operations": 40960,
+  "read_rows": 158220,
+  "reads_sha256": "b79a7b04fd3162890ca60c849bcd95a3d1fa63eb88dd90b6e7837c226ac515e3",
+  "schema": "mskv-bench/v1",
+  "state_bytes": 11809353,
+  "state_keys": 58753,
+  "state_sha256": "b3e9fc66098e4bc5bba8c94816e62553d2ea00931ef91d9800a18f9cc16bbb9b",
+  "trace_sha256": "f8d276b353509eb2fc83f49088d8a3f5dfff0a5ed4fab553debf62ec57ddef42",
+  "write_bytes": 34104432,
+  "write_items": 183664
+}

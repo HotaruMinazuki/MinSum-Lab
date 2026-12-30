@@ -1,0 +1,31 @@
+{
+  "method": "FileStandardInfo.AllocationSize",
+  "results": {
+    "mixed.0.lmdb": {
+      "allocation_bytes": 35463168,
+      "file_lengths": 536879104,
+      "observed_files": 2
+    },
+    "mixed.0.mskv.metered": {
+      "allocation_bytes": 39690896,
+      "file_lengths": 39671805,
+      "observed_files": 9
+    },
+    "mixed.0.mskv.metered-ab": {
+      "allocation_bytes": 27029968,
+      "file_lengths": 27017773,
+      "observed_files": 7
+    },
+    "mixed.0.pebble": {
+      "allocation_bytes": 18964904,
+      "file_lengths": 18940588,
+      "observed_files": 12
+    },
+    "mixed.0.rocksdb": {
+      "allocation_bytes": 21651552,
+      "file_lengths": 21633912,
+      "observed_files": 13
+    }
+  },
+  "scope": "post-reopen database files, excluding filesystem metadata and free space"
+}
