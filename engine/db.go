@@ -38,6 +38,7 @@ type DB struct {
 	memBytes                                      int
 	runs                                          []*run
 	heads                                         headDirectory
+	churn                                         churnWindow
 	cache                                         cache
 	c                                             counters
 	crashHook                                     func(string) // test-only, unset outside same-package test helpers
@@ -310,6 +311,7 @@ func (d *DB) flushData() error {
 		return err
 	}
 	next, retired := d.stageFlush(out, canRetire)
+	d.onFlush(next, out)
 	sort.Slice(next, func(i, j int) bool { return next[i].ID < next[j].ID })
 	if err = d.publish(next, d.seq); err != nil {
 		out.close()
@@ -384,6 +386,9 @@ func (d *DB) Stats() Stats {
 	defer d.mu.RUnlock()
 	c := &d.c
 	s := Stats{
+		ShadowedRows: c.shadowedRows.Load(), ShadowedBytes: c.shadowedBytes.Load(), ShadowLockMisses: c.shadowLockMisses.Load(),
+		HeldRun: d.churn.recent, GuardedRun: d.churn.base, GuardBytesLeft: d.churn.left,
+		RecentHolds: d.churn.recentHolds, BaseHolds: d.churn.holds, BaseReleases: d.churn.releases,
 		RowIndexes: c.rowIndexes.Load(), RowChecks: c.rowChecks.Load(), RowHits: c.rowHits.Load(), RowSkips: c.rowSkips.Load(), RowAbstains: c.rowAbstains.Load(), RowCollisions: c.rowCollisions.Load(),
 		MappedRequestBytes: c.mappedBytes.Load(), FilterTests: c.filterTests.Load(), FilterSkips: c.filterSkips.Load(), LowCostPointReads: c.lowCost.Load(),
 		Writes: c.writes.Load(), Batches: c.batches.Load(), Gets: c.gets.Load(), Scans: c.scans.Load(), Ticks: c.ticks.Load(),

@@ -36,6 +36,9 @@ type Options struct {
 	RowIndex                  bool  // optional volatile exact-address table for mapped immutable runs
 	HeadBytes                 int   // reserve part of CacheBytes for exact recently flushed key locations
 	RetireStale               bool  // retire tracked files once all keys are durably superseded
+	SkipShadowed              bool  // omit rows proven obsolete by a newer unselected flush
+	HoldRecent                bool  // exclude one hot flush from automatic policy until the next flush
+	ProtectBase               bool  // delay automatic rewriting of one large run during hot updates
 	MaxRuns                   int   // foreground pressure relief at this many live immutable runs
 	MaxMergeRuns              int   // fan-in for the sole active merge
 	MaxReaders                int
@@ -80,7 +83,7 @@ func (o Options) defaults() (Options, error) {
 	if o.Clock == nil {
 		o.Clock = time.Now
 	}
-	if (o.RowIndex && !o.ReadOnlyMaps) || o.HeadBytes < 0 || o.HeadBytes > min(hardMemBytes, max(0, o.CacheBytes)) || (o.RetireStale && o.HeadBytes == 0) ||
+	if (o.RowIndex && !o.ReadOnlyMaps) || o.HeadBytes < 0 || o.HeadBytes > min(hardMemBytes, max(0, o.CacheBytes)) || ((o.RetireStale || o.SkipShadowed || o.HoldRecent) && o.HeadBytes == 0) ||
 		o.FilterBitsPerKey < 0 || o.FilterBitsPerKey > 20 || o.MemTableBytes < 512 || o.MemTableBytes > hardMemBytes || o.MaxWALBytes < frameHeader+recordHeader ||
 		o.BlockBytes < 128 || o.BlockBytes > hardMemBytes || o.MaxRuns < 2 ||
 		o.MaxRuns > maxRunCount || o.MaxMergeRuns < 2 || o.MaxMergeRuns > o.MaxRuns ||
@@ -146,6 +149,9 @@ func (p AdaptiveBinary) Pick(s Snapshot) []uint64 {
 // Stats holds cumulative process-local counters and a small set of gauges.
 // File bytes count application requests, not SSD physical I/O.
 type Stats struct {
+	ShadowedRows, ShadowedBytes, ShadowLockMisses                                    uint64
+	HeldRun, GuardedRun, GuardBytesLeft                                              uint64
+	RecentHolds, BaseHolds, BaseReleases                                             uint64
 	RowIndexes, RowChecks, RowHits, RowSkips, RowAbstains, RowCollisions             uint64
 	HeadBytes, HeadPeakBytes, HeadKeys, HeadRuns                                     int
 	HeadReads, HeadAdmissions, HeadSkips, HeadEvictions, HeadDeferrals               uint64
@@ -166,6 +172,7 @@ type Stats struct {
 }
 
 type counters struct {
+	shadowedRows, shadowedBytes, shadowLockMisses                                    atomic.Uint64
 	rowIndexes, rowChecks, rowHits, rowSkips, rowAbstains, rowCollisions             atomic.Uint64
 	headReads                                                                        atomic.Uint64
 	mappedBytes, filterTests, filterSkips, lowCost                                   atomic.Uint64

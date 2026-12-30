@@ -134,12 +134,17 @@ func (d *DB) merge(ctx context.Context, ids []uint64) error {
 		}
 		streams = append(streams, it)
 	}
-	var seen, dropped uint64
+	var seen, dropped, shadowed, skippedBytes uint64
 	err = walk(streams, func(r record) (bool, error) {
 		if err := pace.check(); err != nil {
 			return false, err
 		}
 		seen++
+		if d.opts.SkipShadowed && d.obsolete(r, selected) {
+			shadowed++
+			skippedBytes += uint64(len(r.key) + len(r.val))
+			return true, nil
+		}
 		if r.invisible(now) {
 			if drop {
 				dropped++
@@ -194,7 +199,10 @@ func (d *DB) merge(ctx context.Context, ids []uint64) error {
 		d.heads.forget(r)
 		d.retireRun(r)
 	}
-	d.c.discarded.Add(inputRows - seen)
+	d.churn.merged(selected)
+	d.c.shadowedRows.Add(shadowed)
+	d.c.shadowedBytes.Add(skippedBytes)
+	d.c.discarded.Add(inputRows - seen + shadowed)
 	d.c.dropped.Add(dropped)
 	d.c.merges.Add(1)
 	if schedule, ok := d.opts.Policy.(interface {
@@ -252,6 +260,7 @@ func (d *DB) CompactOnce(ctx context.Context) (bool, error) {
 		return false, err
 	}
 	s := d.snapshot()
+	d.churn.filter(&s)
 	d.c.capacity.Store(0)
 	d.mu.Unlock()
 	if d.opts.Policy == nil {
