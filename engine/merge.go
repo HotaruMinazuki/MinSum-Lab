@@ -124,6 +124,7 @@ func (d *DB) merge(ctx context.Context, ids []uint64) error {
 	if err != nil {
 		return err
 	}
+	b.initFilter(inputRows)
 	streams := make([]*iterator, 0, len(inputs))
 	for _, r := range inputs {
 		it, err := diskIterator(sourceIO{d, mergeIO, pace}, r, nil, nil)

@@ -40,6 +40,9 @@ type Options struct {
 	MergeBytesPerSecond       int64 // combined streaming input and output rate, zero disables pacing
 	NoSync                    bool  // only explicit Sync, Flush and Close guarantee a durability barrier
 	VerifyOnOpen              bool
+	ReadOnlyMaps              bool // mapped, read-only foreground access to immutable file pairs
+	FilterBitsPerKey          int  // 0 disables, otherwise a target of 1..20 bits per input record, capped
+	MeterPointReads           bool // heuristic read credits based on actual data probes
 	Policy                    Policy
 	Background                bool             // coalesce notifications and run Policy on one background worker
 	DropTombstonesOnFullMerge bool             // safe only when every active on-disk run is selected
@@ -74,7 +77,7 @@ func (o Options) defaults() (Options, error) {
 	if o.Clock == nil {
 		o.Clock = time.Now
 	}
-	if o.MemTableBytes < 512 || o.MemTableBytes > hardMemBytes || o.MaxWALBytes < frameHeader+recordHeader ||
+	if o.FilterBitsPerKey < 0 || o.FilterBitsPerKey > 20 || o.MemTableBytes < 512 || o.MemTableBytes > hardMemBytes || o.MaxWALBytes < frameHeader+recordHeader ||
 		o.BlockBytes < 128 || o.BlockBytes > hardMemBytes || o.MaxRuns < 2 ||
 		o.MaxRuns > maxRunCount || o.MaxMergeRuns < 2 || o.MaxMergeRuns > o.MaxRuns ||
 		o.MaxReaders < 1 || o.MaxReaders > 1024 || o.MaxTempBytes < 1 || o.MergeBytesPerSecond < 0 {
@@ -139,6 +142,7 @@ func (p AdaptiveBinary) Pick(s Snapshot) []uint64 {
 // Stats holds cumulative process-local counters and a small set of gauges.
 // File bytes count application requests, not SSD physical I/O.
 type Stats struct {
+	MappedRequestBytes, FilterTests, FilterSkips, LowCostPointReads                  uint64
 	Writes, Batches, Gets, Scans, Ticks                                              uint64
 	UserBytes, WALBytes, FlushBytes, MergeBytes, MetadataBytes                       uint64
 	PointProbes, PointBlocks, ScanBlocks, ReadBytes, MergeReadBytes, VerifyReadBytes uint64
@@ -154,6 +158,7 @@ type Stats struct {
 }
 
 type counters struct {
+	mappedBytes, filterTests, filterSkips, lowCost                                   atomic.Uint64
 	writes, batches, gets, scans, ticks, capacity                                    atomic.Uint64
 	userBytes, walBytes, flushBytes, mergeBytes, metadataBytes                       atomic.Uint64
 	pointProbes, pointBlocks, scanBlocks, readBytes, mergeReadBytes, verifyReadBytes atomic.Uint64

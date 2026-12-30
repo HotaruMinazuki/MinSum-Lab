@@ -47,8 +47,18 @@ func encodeRecord(dst []byte, r record) []byte {
 
 // Values alias p until explicitly cloned by the caller. Keys own their bytes.
 func decodeRecord(p []byte) (record, []byte, error) {
+	r, k, tail, err := recordView(p)
+	if err == nil {
+		r.key = string(k)
+	}
+	return r, tail, err
+}
+
+// Borrow the key only while the data buffer is pinned. Search comparisons
+// avoid allocating a string for every binary-search pivot.
+func recordView(p []byte) (record, []byte, []byte, error) {
 	if len(p) < recordHeader {
-		return record{}, nil, damage("short record")
+		return record{}, nil, nil, damage("short record")
 	}
 	seq := order.Uint64(p)
 	expires := int64(order.Uint64(p[8:]))
@@ -56,10 +66,10 @@ func decodeRecord(p []byte) (record, []byte, error) {
 	vl := int(order.Uint32(p[20:]))
 	if seq == 0 || expires < 0 || kl < 0 || vl < 0 || kl > maxKeyBytes || kl > len(p)-recordHeader ||
 		vl > len(p)-recordHeader-kl || p[24] > 1 || (p[24] == 1 && (vl != 0 || expires != 0)) {
-		return record{}, nil, damage("invalid record")
+		return record{}, nil, nil, damage("invalid record")
 	}
 	k := recordHeader + kl
-	return record{string(p[recordHeader:k]), p[k : k+vl], seq, expires, p[24] == 1}, p[k+vl:], nil
+	return record{"", p[k : k+vl], seq, expires, p[24] == 1}, p[recordHeader:k], p[k+vl:], nil
 }
 
 func sealFrame(frame []byte, magic string) {

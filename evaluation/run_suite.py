@@ -18,7 +18,7 @@ import psutil
 ROOT = Path(__file__).resolve().parents[1]
 TRACE = ROOT/"tmp"/"bench-data"
 BASE = ROOT/"evaluation"
-BIN = TRACE/("mskvbench.exe" if os.name=="nt" else "mskvbench")
+BIN = TRACE/os.getenv("MSKV_BENCH_BINARY","mskvbench.exe" if os.name=="nt" else "mskvbench")
 PLANS = {
     "check": [("smoke",0,0,0,0,0)],
     "pilot": [("phases",6144,3200,16,256,16),("hot",8192,2500,16,192,24)],
@@ -28,6 +28,9 @@ PLANS = {
     "extended": [("phases",65536,49152,32,256,32)],
     "outofcore": [("read",393216,65536,128,384,16),("scan",393216,8192,128,384,48)],
     "steady": [("mixed",65536,147456,16,192,16)],
+    "sustained": [("mixed",98304,524288,16,192,24)],
+    "locality": [("hot",65536,40960,16,192,24),("mixed",65536,36864,16,192,16)],
+    "memory": [("read",393216,65536,128,384,16)],
     "moving": [("hot",131072,65536,16,224,32)],
     "sweep": [("phases",32768,12288,32,256,16),("read",65536,24576,64,256,16)],
 }
@@ -114,7 +117,8 @@ def main():
          source={str(p.relative_to(ROOT)):checksum(p) for sub in ["engine","bench"]
                   for p in sorted((ROOT/sub).glob("*.go")) if not p.stem.endswith("_test")},
          repeats=args.repeat,engines=args.engines,working_set_mib=args.ws_mib,
-         sample_every=args.sample_every,lmdb_map_mib=args.map_mib,unit=args.unit))
+         sample_every=args.sample_every,lmdb_map_mib=args.map_mib,unit=args.unit,
+         runner_sha256=checksum(Path(__file__))))
     for name,keys,ops,batch,value,limit in plans:
         if shutil.disk_usage(target).free < 4<<30:
             raise RuntimeError("insufficient spare space")

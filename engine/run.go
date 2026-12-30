@@ -20,9 +20,10 @@ const (
 type run struct {
 	descriptor
 	data, index *os.File
+	view        readViews
 }
 
-func (r *run) close() error { return errors.Join(r.data.Close(), r.index.Close()) }
+func (r *run) close() error { return errors.Join(r.view.close(), r.data.Close(), r.index.Close()) }
 
 func (d *DB) openRun(meta descriptor) (*run, error) {
 	data, err := os.Open(d.file(runName(meta.ID, "sst")))
@@ -34,7 +35,7 @@ func (d *DB) openRun(meta descriptor) (*run, error) {
 		data.Close()
 		return nil, err
 	}
-	r := &run{meta, data, index}
+	r := &run{descriptor: meta, data: data, index: index}
 	for file, n := range map[*os.File]uint64{data: r.DataBytes, index: r.IndexBytes} {
 		st, e := file.Stat()
 		if e != nil {
@@ -44,6 +45,12 @@ func (d *DB) openRun(meta descriptor) (*run, error) {
 		if uint64(st.Size()) != n {
 			r.close()
 			return nil, damage("length of %s", file.Name())
+		}
+	}
+	if d.opts.ReadOnlyMaps {
+		if err := r.mapReadOnly(); err != nil {
+			r.close()
+			return nil, err
 		}
 	}
 	return r, nil
@@ -135,6 +142,14 @@ func (src sourceIO) read(r *run, index bool, off uint64, n int) ([]byte, error) 
 		}
 	}
 	cacheable := src.kind == pointIO || src.kind == scanIO
+	if cacheable && r.view.data != nil {
+		p := r.view.data
+		if index {
+			p = r.view.index
+		}
+		c.mappedBytes.Add(uint64(n))
+		return p[off : off+uint64(n) : off+uint64(n)], nil
+	}
 	if cacheable && src.d.cache.limit > 0 {
 		if p := src.d.cache.get(key); p != nil {
 			if len(p) != n {
@@ -223,9 +238,9 @@ type dataBlock struct {
 	count            int
 }
 
-func (b dataBlock) at(i int) (record, error) {
+func (b dataBlock) encoded(i int) ([]byte, error) {
 	if i < 0 || i >= b.count {
-		return record{}, damage("record index")
+		return nil, damage("record index")
 	}
 	start := int(order.Uint32(b.offsets[i*4:]))
 	end := len(b.payload)
@@ -233,9 +248,16 @@ func (b dataBlock) at(i int) (record, error) {
 		end = int(order.Uint32(b.offsets[(i+1)*4:]))
 	}
 	if start < 0 || start >= end || end > len(b.payload) {
-		return record{}, damage("record offsets")
+		return nil, damage("record offsets")
 	}
-	r, tail, err := decodeRecord(b.payload[start:end])
+	return b.payload[start:end], nil
+}
+func (b dataBlock) at(i int) (record, error) {
+	row, e := b.encoded(i)
+	if e != nil {
+		return record{}, e
+	}
+	r, tail, err := decodeRecord(row)
 	if err != nil {
 		return record{}, err
 	}
@@ -293,15 +315,22 @@ func (ic *indexCursor) lowerBound(key []byte) (uint64, error) {
 	}
 	return lo, nil
 }
-func (b dataBlock) lowerBound(key string) (int, error) {
+func (b dataBlock) lowerBound(key []byte) (int, error) {
 	lo, hi := 0, b.count
 	for lo < hi {
 		mid := lo + (hi-lo)/2
-		r, err := b.at(mid)
+		row, err := b.encoded(mid)
 		if err != nil {
 			return 0, err
 		}
-		if r.key < key {
+		_, k, tail, err := recordView(row)
+		if err != nil {
+			return 0, err
+		}
+		if len(tail) != 0 {
+			return 0, damage("record size")
+		}
+		if bytes.Compare(k, key) < 0 {
 			lo = mid + 1
 		} else {
 			hi = mid
@@ -311,6 +340,7 @@ func (b dataBlock) lowerBound(key string) (int, error) {
 }
 
 type builder struct {
+	filter                []byte
 	d                     *DB
 	meta                  descriptor
 	data, index           *os.File
@@ -369,6 +399,7 @@ func (b *builder) add(r record) error {
 		}
 	}
 	b.offsets = append(b.offsets, uint32(len(b.buf)))
+	b.mark(r.key)
 	b.buf = encodeRecord(b.buf, r)
 	if b.meta.Records == 0 {
 		b.meta.Lo = []byte(r.key)
@@ -466,5 +497,10 @@ func (b *builder) finish() (*run, error) {
 		return nil, err
 	}
 	b.d.hook("after-run-sync")
-	return b.d.openRun(b.meta)
+	out, err := b.d.openRun(b.meta)
+	if err == nil && len(b.filter) > 0 {
+		b.d.cache.put(filterKey(b.meta.ID), b.filter)
+		b.filter = nil
+	}
+	return out, err
 }

@@ -3,6 +3,7 @@ package kv
 import (
 	"bytes"
 	"container/heap"
+	"hash/maphash"
 )
 
 func (d *DB) enterRead() error {
@@ -37,7 +38,7 @@ func (r *run) lookup(src sourceIO, key []byte) (record, error) {
 	if err != nil {
 		return record{}, err
 	}
-	idx, err := b.lowerBound(string(key))
+	idx, err := b.lowerBound(key)
 	if err != nil {
 		return record{}, err
 	}
@@ -64,7 +65,8 @@ func (d *DB) Get(key []byte) ([]byte, error) {
 		return nil, err
 	}
 	defer d.exitRead()
-	defer d.tick()
+	var probes int
+	defer func() { d.pointTick(probes) }()
 	d.c.gets.Add(1)
 	now := d.opts.Clock().UnixNano()
 	var best record
@@ -72,11 +74,19 @@ func (d *DB) Get(key []byte) ([]byte, error) {
 		best = node.row
 	} else {
 		src := sourceIO{d: d, kind: pointIO}
+		var hash uint64
+		if d.opts.FilterBitsPerKey > 0 {
+			hash = maphash.Bytes(d.seed, key)
+		}
 		for i := len(d.runs) - 1; i >= 0; i-- {
 			r := d.runs[i]
 			if r.MaxSeq <= best.seq || bytes.Compare(key, r.Lo) < 0 || bytes.Compare(key, r.Hi) > 0 {
 				continue
 			}
+			if d.opts.FilterBitsPerKey > 0 && d.rejects(r.ID, hash) {
+				continue
+			}
+			probes++
 			d.c.pointProbes.Add(1)
 			v, err := r.lookup(src, key)
 			if err != nil {
@@ -146,7 +156,7 @@ func (it *iterator) advance() (bool, error) {
 		}
 		it.pos = 0
 		if it.start != nil {
-			it.pos, err = it.page.lowerBound(string(it.start))
+			it.pos, err = it.page.lowerBound(it.start)
 			if err != nil {
 				return false, err
 			}

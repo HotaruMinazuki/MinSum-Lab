@@ -54,6 +54,10 @@ func (c Config) options() map[string]any {
 		m["memtable_stop_writes_threshold"] = 2
 	} else {
 		m["policy"] = c.Policy
+		mapped, filter, metered := c.readerSettings()
+		m["read_only_maps"] = mapped
+		m["ephemeral_filter_bits_per_key"] = filter
+		m["meter_point_reads"] = metered
 		m["unit_bytes"] = c.UnitBytes
 		m["max_runs"] = c.MaxRuns
 		m["max_merge_runs"] = c.FanIn
@@ -66,7 +70,7 @@ func (c Config) options() map[string]any {
 		m["merge_rate_bytes_per_second"] = c.MergeRate
 		m["drop_tombstones_on_full_merge"] = true
 		m["background"] = c.Policy != "none"
-		if c.Policy == "whole" || c.Policy == "deadline" {
+		if c.Policy == "whole" || c.Policy == "deadline" || c.Policy == "filtered" || c.Policy == "mapped" || c.Policy == "metered" {
 			m["input_bytes_limit"] = uint64(c.TempBytes) / 2
 		}
 	}
@@ -77,7 +81,7 @@ func (c Config) version() string {
 		return "sorted-map/1"
 	}
 	if c.Engine == "mskv" {
-		return "local/mskv1"
+		return "local/mskv1-readviews"
 	}
 	if info, ok := debug.ReadBuildInfo(); ok {
 		for _, dep := range info.Deps {
@@ -102,11 +106,12 @@ func (c Config) open() (driver, error) {
 			return nil, fmt.Errorf("unknown policy %q", c.Policy)
 		}
 		policy := factory(c)
+		mapped, filter, metered := c.readerSettings()
 		d, err := kv.Open(c.Path, kv.Options{
 			MemTableBytes: c.MemBytes, BlockBytes: c.BlockBytes, CacheBytes: c.CacheBytes, MaxWALBytes: c.WALBytes,
 			MaxRuns: c.MaxRuns, MaxMergeRuns: c.FanIn, MaxTempBytes: c.TempBytes,
 			MergeBytesPerSecond: c.MergeRate, Policy: policy, Background: policy != nil,
-			DropTombstonesOnFullMerge: true,
+			DropTombstonesOnFullMerge: true, ReadOnlyMaps: mapped, FilterBitsPerKey: filter, MeterPointReads: metered,
 		})
 		if err != nil {
 			return nil, err
@@ -258,6 +263,7 @@ func (p *peb) metrics() any {
 // independent of both disk implementations and is not a speed baseline.
 type oracle struct {
 	values map[string][]byte
+	known  map[string]struct{}
 	keys   []string
 	sorted bool
 }
@@ -265,15 +271,22 @@ type oracle struct {
 func (o *oracle) write(ops []kv.Op) error {
 	for _, op := range ops {
 		k := string(op.Key)
-		_, had := o.values[k]
+		if o.known == nil {
+			o.known = make(map[string]struct{})
+		}
+		// Keep deleted names in the sorted search space. Re-insertion
+		// changes the reference value but never duplicates a key.
+		if _, known := o.known[k]; !known {
+			o.known[k] = struct{}{}
+			o.keys = append(o.keys, k)
+			o.sorted = false
+		}
 		if op.Delete {
 			delete(o.values, k)
 		} else {
 			o.values[k] = bytes.Clone(op.Value)
 		}
-		if had == op.Delete {
-			o.sorted = false
-		}
+
 	}
 	return nil
 }
@@ -285,10 +298,6 @@ func (o *oracle) get(k []byte) ([]pair, error) {
 }
 func (o *oracle) scan(a, b []byte, n int, visit func([]byte, []byte)) error {
 	if !o.sorted {
-		o.keys = o.keys[:0]
-		for k := range o.values {
-			o.keys = append(o.keys, k)
-		}
 		sort.Strings(o.keys)
 		o.sorted = true
 	}
@@ -298,7 +307,11 @@ func (o *oracle) scan(a, b []byte, n int, visit func([]byte, []byte)) error {
 		if b != nil && k >= string(b) {
 			break
 		}
-		visit([]byte(k), bytes.Clone(o.values[k]))
+		v, alive := o.values[k]
+		if !alive {
+			continue
+		}
+		visit([]byte(k), bytes.Clone(v))
 		count++
 		if n >= 0 && count >= n {
 			break

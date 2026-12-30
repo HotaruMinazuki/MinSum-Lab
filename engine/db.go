@@ -5,6 +5,7 @@ import (
 	"container/list"
 	"errors"
 	"fmt"
+	"hash/maphash"
 	"io"
 	"math"
 	"os"
@@ -17,6 +18,7 @@ import (
 // DB serializes writers. A merge streams from immutable files without holding
 // the state lock. The lock order is writer -> maintenance -> mu -> cache.mu.
 type DB struct {
+	seed                                          maphash.Seed
 	path                                          string
 	opts                                          Options
 	writer                                        sync.Mutex
@@ -57,6 +59,7 @@ func Open(path string, opts Options) (*DB, error) {
 	}
 	d := &DB{path: abs, opts: o, mem: make(map[string]*memNode), readers: make(chan struct{}, o.MaxReaders),
 		stop: make(chan struct{}), notify: make(chan struct{}, 1), maintenance: make(chan struct{}, 1)}
+	d.seed = maphash.MakeSeed()
 	d.cache.limit = o.CacheBytes
 	d.cache.items = make(map[cacheKey]*list.Element)
 	d.lock, err = lockFile(d.file(lockName))
@@ -270,6 +273,7 @@ func (d *DB) flushData() error {
 	if err != nil {
 		return err
 	}
+	b.initFilter(uint64(len(d.mem)))
 	it := seek(d.root, nil, nil)
 	for r, ok := it.next(); ok; r, ok = it.next() {
 		if err = b.add(r); err != nil {
@@ -353,6 +357,7 @@ func (d *DB) Stats() Stats {
 	defer d.mu.RUnlock()
 	c := &d.c
 	s := Stats{
+		MappedRequestBytes: c.mappedBytes.Load(), FilterTests: c.filterTests.Load(), FilterSkips: c.filterSkips.Load(), LowCostPointReads: c.lowCost.Load(),
 		Writes: c.writes.Load(), Batches: c.batches.Load(), Gets: c.gets.Load(), Scans: c.scans.Load(), Ticks: c.ticks.Load(),
 		UserBytes: c.userBytes.Load(), WALBytes: c.walBytes.Load(), FlushBytes: c.flushBytes.Load(), MergeBytes: c.mergeBytes.Load(), MetadataBytes: c.metadataBytes.Load(),
 		PointProbes: c.pointProbes.Load(), PointBlocks: c.pointBlocks.Load(), ScanBlocks: c.scanBlocks.Load(),

@@ -18,7 +18,7 @@ func TestCrashChild(t *testing.T) {
 		t.Skip("only started by TestProcessRecovery")
 	}
 	dir, stage := os.Getenv("MSKV_TEST_DIRECTORY"), os.Getenv("MSKV_TEST_STAGE")
-	d, err := Open(dir, Options{MaxWALBytes: 100})
+	d, err := Open(dir, Options{MaxWALBytes: 100, ReadOnlyMaps: os.Getenv("MSKV_TEST_VIEWS") == "1", FilterBitsPerKey: 12})
 	must(t, err)
 	must(t, d.Write([]Op{{Key: []byte("a"), Value: []byte("old")}, {Key: []byte("keep"), Value: []byte("ok")}}))
 	choice := strings.SplitN(stage, "/", 2)
