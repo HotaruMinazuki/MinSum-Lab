@@ -1,0 +1,21 @@
+{
+  "seed": 43579,
+  "checks": {
+    "literal_full": 480,
+    "literal_resident": 480,
+    "interval": 600,
+    "frames": 2669,
+    "states": 15719,
+    "projections": 20655,
+    "overlapping_witnesses": 240
+  },
+  "lanes": {
+    "queries": 1024,
+    "heads": 6,
+    "states": 161749,
+    "projections": 347888,
+    "cohort_versions": 1085,
+    "physical_versions": 309504,
+    "optimum": 7987
+  }
+}

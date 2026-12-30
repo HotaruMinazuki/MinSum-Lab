@@ -1,0 +1,56 @@
+[
+  {
+    "Compact": false,
+    "WorstPrefix": 6,
+    "AtWorst": 91,
+    "AtWorstOpt": 48,
+    "Cost": 10165,
+    "Opt": 7987,
+    "Stats": {
+      "Queries": 1024,
+      "Batches": 650,
+      "Fresh": 309504,
+      "Replaced": 307456,
+      "Writes": 5805,
+      "Scans": 1259,
+      "Probes": 3101,
+      "Extra": 0,
+      "Cleanings": 0,
+      "Born": 706,
+      "Wakes": 71,
+      "Live": 2048,
+      "Files": 4,
+      "Pages": 40,
+      "PeakPages": 100,
+      "PeakBuffers": 5,
+      "Jobs": 2048
+    }
+  },
+  {
+    "Compact": true,
+    "WorstPrefix": 6,
+    "AtWorst": 91,
+    "AtWorstOpt": 48,
+    "Cost": 11544,
+    "Opt": 7987,
+    "Stats": {
+      "Queries": 1024,
+      "Batches": 650,
+      "Fresh": 309504,
+      "Replaced": 307456,
+      "Writes": 5981,
+      "Scans": 2462,
+      "Probes": 3101,
+      "Extra": 176,
+      "Cleanings": 69,
+      "Born": 706,
+      "Wakes": 71,
+      "Live": 2048,
+      "Files": 4,
+      "Pages": 40,
+      "PeakPages": 87,
+      "PeakBuffers": 5,
+      "Jobs": 2048
+    }
+  }
+]

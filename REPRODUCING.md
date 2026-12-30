@@ -22,7 +22,7 @@ python -B formal/check.py --all-local --replay --jobs 3 --threshold 1200 --measu
 python -B verify.py --history --fresh checked.json
 ~~~
 
-内存紧张可以减少 jobs。复核器分别比对源文件、记录的公理、逐模块重放计数和六组差分输出。平台字段可以不同。Lean 核心信任范围、编译器专用声明与可执行程序的区别见[形式化说明](formal/README.md)。快速验证 Std 部分不能代替带 mathlib 的实数定理。离线最优、反例搜索与大规模模拟另见[模拟器](sim/README.md)。第三方求解器只用于可选交叉检查。
+内存紧张可以减少 jobs。复核器分别比对源文件、记录的公理、逐模块重放计数和八组差分输出。平台字段可以不同。Lean 核心信任范围、编译器专用声明与可执行程序的区别见[形式化说明](formal/README.md)。快速验证 Std 部分不能代替带 mathlib 的实数定理。离线最优、反例搜索与大规模模拟另见[模拟器](sim/README.md)。第三方求解器只用于可选交叉检查。
 
 ## 3　存储内核和三方回放
 
@@ -125,3 +125,17 @@ python -B evaluation/settle.py --source $src --name $dest --profile rotating
 ## 6　如何解释复现
 
 相同输入的 oracle 与结果摘要应一致。时间、空间、并行归并数、操作分位数和设备字节会变化。读取[观测与限制](evaluation/RESULTS.md)时区分逐调用吞吐、主循环墙钟吞吐、逻辑应用请求、文件分配、系统磁盘计数和引擎内部计数。仓库不包含用户数据库、构建缓存、机器凭据或外部论文全文。
+
+## 整页实验与当前键离线最优
+
+下面的检查均为独立命令。测试会建立临时文件，正常运行不更新已存档的结果。使用 Go 1.22 以上。
+
+~~~sh
+python -B -m sim.check_owners
+go -C paged vet ./...
+go -C paged test -count=1 -timeout 5m ./...
+go -C layout vet ./...
+go -C layout test -count=1 -timeout 10m ./...
+~~~
+
+固定槽位的范围和核验见 [paged](paged/README.md)，自由布局对照见 [layout](layout/README.md)。两者分别提供竞态检测命令。八套 Lean 差分中，heads、cold、packed 分别核对旧参数、宽泛块费和标准块费。后者同时比较两套整页账单。

@@ -1,0 +1,222 @@
+[
+  {
+    "Slots": 16,
+    "PageBytes": 512,
+    "Augmentation": 1,
+    "Put": 32768,
+    "Get": 16384,
+    "OfflinePages": 128,
+    "DirectPages": 128,
+    "Ingest": {
+      "Reads": 0,
+      "Writes": 2048
+    },
+    "Advice": {
+      "Reads": 0,
+      "Writes": 1024
+    },
+    "SortKeys": {
+      "Reads": 1024,
+      "Writes": 1024
+    },
+    "Join": {
+      "Reads": 3072,
+      "Writes": 1024
+    },
+    "SortOrder": {
+      "Reads": 1024,
+      "Writes": 1024
+    },
+    "Pack": {
+      "Reads": 1024,
+      "Writes": 1024
+    },
+    "Serve": {
+      "Reads": 1024,
+      "Writes": 0
+    },
+    "Lookup": {
+      "Reads": 15581,
+      "Writes": 0
+    },
+    "Offline": 14336,
+    "Direct": 17629,
+    "MeanLower": 4096
+  },
+  {
+    "Slots": 32,
+    "PageBytes": 1024,
+    "Augmentation": 1,
+    "Put": 131072,
+    "Get": 65536,
+    "OfflinePages": 256,
+    "DirectPages": 256,
+    "Ingest": {
+      "Reads": 0,
+      "Writes": 4096
+    },
+    "Advice": {
+      "Reads": 0,
+      "Writes": 2048
+    },
+    "SortKeys": {
+      "Reads": 2048,
+      "Writes": 2048
+    },
+    "Join": {
+      "Reads": 6144,
+      "Writes": 2048
+    },
+    "SortOrder": {
+      "Reads": 2048,
+      "Writes": 2048
+    },
+    "Pack": {
+      "Reads": 2048,
+      "Writes": 2048
+    },
+    "Serve": {
+      "Reads": 2048,
+      "Writes": 0
+    },
+    "Lookup": {
+      "Reads": 62121,
+      "Writes": 0
+    },
+    "Offline": 28672,
+    "Direct": 66217,
+    "MeanLower": 16384
+  },
+  {
+    "Slots": 64,
+    "PageBytes": 2048,
+    "Augmentation": 1,
+    "Put": 524288,
+    "Get": 262144,
+    "OfflinePages": 512,
+    "DirectPages": 512,
+    "Ingest": {
+      "Reads": 0,
+      "Writes": 8192
+    },
+    "Advice": {
+      "Reads": 0,
+      "Writes": 4096
+    },
+    "SortKeys": {
+      "Reads": 4096,
+      "Writes": 4096
+    },
+    "Join": {
+      "Reads": 12288,
+      "Writes": 4096
+    },
+    "SortOrder": {
+      "Reads": 4096,
+      "Writes": 4096
+    },
+    "Pack": {
+      "Reads": 4096,
+      "Writes": 4096
+    },
+    "Serve": {
+      "Reads": 4096,
+      "Writes": 0
+    },
+    "Lookup": {
+      "Reads": 248030,
+      "Writes": 0
+    },
+    "Offline": 57344,
+    "Direct": 256222,
+    "MeanLower": 65536
+  },
+  {
+    "Slots": 64,
+    "PageBytes": 2048,
+    "Augmentation": 2,
+    "Put": 1048576,
+    "Get": 524288,
+    "OfflinePages": 512,
+    "DirectPages": 1024,
+    "Ingest": {
+      "Reads": 0,
+      "Writes": 16384
+    },
+    "Advice": {
+      "Reads": 0,
+      "Writes": 8192
+    },
+    "SortKeys": {
+      "Reads": 8192,
+      "Writes": 8192
+    },
+    "Join": {
+      "Reads": 24576,
+      "Writes": 8192
+    },
+    "SortOrder": {
+      "Reads": 8192,
+      "Writes": 8192
+    },
+    "Pack": {
+      "Reads": 8192,
+      "Writes": 8192
+    },
+    "Serve": {
+      "Reads": 8192,
+      "Writes": 0
+    },
+    "Lookup": {
+      "Reads": 495877,
+      "Writes": 0
+    },
+    "Offline": 114688,
+    "Direct": 512261,
+    "MeanLower": 131072
+  },
+  {
+    "Slots": 128,
+    "PageBytes": 4096,
+    "Augmentation": 1,
+    "Put": 2097152,
+    "Get": 1048576,
+    "OfflinePages": 1024,
+    "DirectPages": 1024,
+    "Ingest": {
+      "Reads": 0,
+      "Writes": 16384
+    },
+    "Advice": {
+      "Reads": 0,
+      "Writes": 8192
+    },
+    "SortKeys": {
+      "Reads": 8192,
+      "Writes": 8192
+    },
+    "Join": {
+      "Reads": 24576,
+      "Writes": 8192
+    },
+    "SortOrder": {
+      "Reads": 8192,
+      "Writes": 8192
+    },
+    "Pack": {
+      "Reads": 8192,
+      "Writes": 8192
+    },
+    "Serve": {
+      "Reads": 8192,
+      "Writes": 0
+    },
+    "Lookup": {
+      "Reads": 991681,
+      "Writes": 0
+    },
+    "Offline": 114688,
+    "Direct": 1008065,
+    "MeanLower": 262144
+  }
+]

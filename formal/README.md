@@ -1,6 +1,8 @@
 # 在 Lean 4 中复核竞争界
 
-**PROVED**　[阈值算法与推导](../research/BALANCE.md)给出原始固定权 **3**、降权与文件内去重 LSM **$2+\sqrt3$**、计入取整及合并输入的冷探测模型 **9**。这三项都有只处理有限精度报价的确定性实现。各模式采用不同的内部写费乘数，统一按未缩放的真实成本比较。这里的数字是上界，最优常数仍为 **OPEN**。
+**PROVED**　[阈值算法与推导](../research/BALANCE.md)给出原始固定权 **3**、降权与文件内去重 LSM **$2+\sqrt3$**、计入取整及合并输入的标准取整冷探测模型 **7**。这三项都有只处理有限精度报价的确定性实现。各模式采用不同的内部写费乘数，统一按未缩放的真实成本比较。这里的数字是上界，最优常数仍为 **OPEN**。
+
+[BatchDisk.billed](../real/BatchDisk.lean) 用同一计划给出写出 3、写出加探测 4、再加合并输入 7。证明见[单批取整](../research/FILE_COUNT.md)。[FilePhysical](../real/FilePhysical.lean) 处理宽泛整数块费。[PrunePool.transition](PrunePool.lean) 验证只保留正价格版本时的清理与根升格。[FreeTrace.permutation](../real/FreeTrace.lean) 核对自由布局模型在固定随机币下的无放回计数。外存算法与机器模型的对应、离线排序构造和 Go 文件系统实现没有做端到端形式化。
 
 **PROVED**　原始固定权问题的确定性上界已经降到 **3**。任意非负实数的存在定理为 [Ticket.Threshold.RealPrice.deterministic](../real/ThresholdReal.lean)。对任意非负有理数，[Ticket.Threshold.FractionThree.stream](../real/FractionThree.lean) 直接比较单遍可执行程序的真实费用。对只有有限精度近似的实数，出生时只询价一次可得 $3+3/d$ 倍，$d$ 为任意正整数。请先看[四种输入接口](../research/THREE.md)。
 
@@ -21,7 +23,7 @@
 | [Trim](Trim.lean)、[TrimPack](TrimPack.lean)、[TrimWrite](TrimWrite.lean)、[TrimSlack](TrimSlack.lean)、[TrimRounded](TrimRounded.lean) | 降权时截短服务、分别控制总费与写费、首个非空查询保留一单位余量，允许任意重叠对手 |
 | [TrimQuote](TrimQuote.lean)、[MeterExact](../real/MeterExact.lean)、[MeterResident](../real/MeterResident.lean) | 有限报价，真实费用，固定权 3 倍、降权与 LSM $2+\sqrt3$ 倍，允许对手只保留当前版本 |
 | [TrimStream](TrimStream.lean)、[TrimDevice](TrimDevice.lean)、[MeterStream](../real/MeterStream.lean) | 用连续段跳跃、先升格再截短、逐行更新的可执行单步程序。入口 Pieces.causal、fixed_three、effective、resident |
-| [TrimRoute](TrimRoute.lean)、[TrimPhysical](TrimPhysical.lean)、[TrimCausal](TrimCausal.lean)、[MeterDisk](../real/MeterDisk.lean)、[MeterFast](../real/MeterFast.lean) | 整件传递、清除全旧件，按实际合并任务核算。Heads.causal、verified、nine、headed 证明只读当前报价的动作因果、有合法来源、冷探测 9 倍 |
+| [TrimRoute](TrimRoute.lean)、[TrimPhysical](TrimPhysical.lean)、[TrimCausal](TrimCausal.lean)、[MeterDisk](../real/MeterDisk.lean)、[MeterFast](../real/MeterFast.lean) | 整件传递、清除全旧件，按实际合并任务核算。Heads.causal、verified、nine、headed 证明只读当前报价的动作因果、有合法来源、冷探测 原参数 9 倍 |
 | [TSCDriver](../scheduling/TSCDriver.lean)、[FractionThree](../real/FractionThree.lean) | [压缩的截止扫描](../scheduling/threshold_full.md)支持任意逐项分母、零权、升格和空白事件跳跃，固定权 3 倍 |
 | [QuoteGrid](QuoteGrid.lean)、[OneQuote](../real/OneQuote.lean) | 每条版本出生时一次有误差的整数报价，$d A\le 3(d\,\mathrm{cost}(C)+R_C)$ |
 | [IntactScan](IntactScan.lean)、[IntactPath](IntactPath.lean)、[Nine](../real/Nine.lean) | 固定权，整件至少 1 块。单遍调度保持整件，按实际选择的旧件原写入块数计合并读，单次观测 9 倍。另证按所有退出件计费的上界 |

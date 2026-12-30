@@ -1,6 +1,6 @@
 # 只要求保存当前键版本的比较模型
 
-**PROVED · Lean 4**　[阈值版](BALANCE.md)在相同的当前版本比较模型中把未取整上界降到 [$2+\sqrt3$](../real/MeterDisk.lean)。若 $z\le b(z)\le z+1$，计入合并输入的上界降到 [9](../real/MeterFast.lean)。[Heads.step](../formal/TrimHeads.lean) 使用当前键目录和报价表，[Heads.causal](../formal/TrimCausal.lean) 证明动作前缀因果。下表保留有独立工作量及全刷新保证的另一实现，两个算法的参数不可混用。
+**PROVED · Lean 4**　[阈值版](BALANCE.md)在相同的当前版本比较模型中把未取整上界降到 [$2+\sqrt3$](../real/MeterDisk.lean)。计入合并输入，标准取整的上界为 [7](../real/BatchDisk.lean)。若只知 $z\le b(z)\le z+1$，上界为 [$(11+\sqrt{17})/2$](FILE_COUNT.md)。[Heads.step](../formal/TrimHeads.lean) 使用当前键目录和报价表，[Heads.causal](../formal/TrimCausal.lean) 证明动作前缀因果。下表保留有独立工作量及全刷新保证的另一实现，两个算法的参数不可混用。
 
 **PROVED · Lean 4**　[Current.run](../credit/CurrentStream.lean) 在每步给出物理文件标识、可沿用的旧件、新件的读源及是否需要本批。它只需要新记录的键和版本顺序，以及每个当前版本在本步的一份近似报价。比较方可以提前得知全部未来，允许重叠、拆分、多件同时写入和空批期间重建，也可以不保存已经被覆盖的版本。
 

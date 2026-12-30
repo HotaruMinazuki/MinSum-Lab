@@ -6,7 +6,7 @@ d_1=1,\qquad d_j=\frac{d_{j-1}}{1-\exp(-d_{j-1})}\quad(j>1).
 $$
 因此 $d_2=e/(e-1)$，且 $d_k=\ln k+\ln\ln k+o(1)$。这不是 Min-Sum 的下界。两者的费用和可行集合不同。
 
-[用户所指固定版本的研究手稿，第 5 节](https://github.com/OleSpjeldnas/scidis-discoveries/blob/8c189fd0b65ea12c058050cc675c7ad297bac36b/discoveries/randomized-k-component-dynamization-k-over-log-k/paper.md#5-limitations-and-open-questions)提出一般随机算法的下界问题，特别区分了一类策略的递推与对所有策略的下界。这里的论证从输入分布和单条不可拆的记录出发，不假定在线解具有树形或栈形结构。文中只陈述本项目推导，不主张文献优先权。
+[SciDis 固定版本的研究手稿，第 5 节](https://github.com/OleSpjeldnas/scidis-discoveries/blob/8c189fd0b65ea12c058050cc675c7ad297bac36b/discoveries/randomized-k-component-dynamization-k-over-log-k/paper.md#5-limitations-and-open-questions)提出一般随机算法的下界问题，特别区分了一类策略的递推与对所有策略的下界。这里的论证从输入分布和单条不可拆的记录出发，不假定在线解具有树形或栈形结构。文中只陈述本项目推导，不主张文献优先权。
 
 ## 1　可以反复使用的输入分布
 

@@ -1,5 +1,7 @@
 # Min-Sum 数学模拟器
 
+[当前键责任划分 DP](../research/OWNERS.md)允许不可变文件重叠，支持整数块费。运行 python -B -m sim.check_owners 核对固定样本和页实验全部前缀。[Cold](cold.py) 是[标准 7 倍和宽泛块费模式](../research/FILE_COUNT.md)的参考实现。
+
 这是独立的 Python 3.11+ 研究模拟器。除可选 SciPy 交叉检查外只用标准库。工作目录为上一级 MinSum-Lab。公式、适用范围和反例见 [PROOFS.md](PROOFS.md)，因果下界与离线取整见 [DUAL.md](DUAL.md)。
 
 ## 首次复现

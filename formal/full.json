@@ -125,6 +125,7 @@
     "EscrowAudit",
     "Examples",
     "Fast",
+    "FileCount",
     "FilterAudit",
     "FractionalDemo",
     "Laminar",
@@ -211,9 +212,11 @@
     "TSRescale",
     "TrimTick",
     "GuardGrid",
+    "PruneJobs",
     "TSRefine",
     "TrimStep",
     "GuardProject",
+    "PrunePool",
     "TSScale",
     "TrimRun",
     "GuardTotal",
@@ -261,7 +264,9 @@
     "TrimRunner",
     "TrimWhole",
     "TrimRoute",
+    "FileSurface",
     "TrimPhysical",
+    "OnlyBatch",
     "TrimHeads",
     "TrimSync",
     "TrimCausal",
@@ -298,9 +303,20 @@
     "MeterStream",
     "MeterIO",
     "MeterDisk",
-    "MeterFast"
+    "MeterFast",
+    "FilePadding",
+    "FileIO",
+    "FilePhysical",
+    "BatchPad",
+    "BatchStream",
+    "BatchBound",
+    "BatchLift",
+    "BatchDisk",
+    "FreeAnswers",
+    "FreeMiss",
+    "FreeTrace"
   ],
-  "source_sha256": "690db09bc9c5b21742dbbaa4156d551d9cbab1781c0382b3c23be1709cf1b812",
+  "source_sha256": "0b6260cc6ff26d4976526c899a3908f584dd309935bcae51702a044d78ea00a7",
   "manifest": {
     "formal/Column.lean": "dfc6accf5ac1adb3f5bd0230bfb441972665a8709c4190871c42b6dfe00f56b3",
     "formal/Tickets.lean": "d921af12b6b4523f2e30f7e3545ac56aaf5ea2e558f23ff5a66d6315ed9a7b35",
@@ -425,6 +441,7 @@
     "scheduling/EscrowAudit.lean": "643bf73c243f294d4ed4f85246bab619ea85405932413a48fc6158888973d4e3",
     "credit/Examples.lean": "b5993706f3eaff6f2b75ed6f3b7fbe0f94b5a3e3bae8f0e2c4fb9983eb15b891",
     "decline/general/Fast.lean": "86d4edfa87232ec2d03508767ee4d7c577b08e6f6425fc3c2e0f119d8d2037d5",
+    "formal/FileCount.lean": "a231fe67a09bbcf3ba0b7594c46e8aa01c13164df3bf096f80143dd64bd28241",
     "credit/FilterAudit.lean": "214b5560c84fd4663068cfb5a8c0e3f163429397b4a51490c91afbcb1c025e00",
     "credit/FractionalDemo.lean": "8f04e986a7c773b571172b34e76d5358d1c085dc73eaf6575b49fd5013b14f7b",
     "bounds/Laminar.lean": "31afae1ab7e4b446b3a1135ed6ab02ff1cfa43f8f0d24add765d23dc0bf91938",
@@ -511,9 +528,11 @@
     "scheduling/TSRescale.lean": "f8ec686a4c8af42a66da29adfd25d4b6cf6bf443de4a1d27ea96f0796f63575d",
     "formal/TrimTick.lean": "19905eb4ff6ddb24dca4518d0194c95b8da80bfff2cf8364c7fd3ad9290e7e94",
     "credit/GuardGrid.lean": "8901b7018eeeab491ad6d0a139beef3e46be43a10f9a67010ffca681cb148d52",
+    "formal/PruneJobs.lean": "20515f74f971c0f1101eefe81d7223f15b4e879dadfc035e20b95fd253fda2fc",
     "scheduling/TSRefine.lean": "4439de1de9439560b48cba19ba622cbc0a814f28d621c4891275ba8e40354da7",
     "formal/TrimStep.lean": "5f29963949a8d6665a43794afc55baa5a8f59238a85737b5e9adf93406fec3ab",
     "credit/GuardProject.lean": "9673ba4296215012902f975a06bd7a79639bfcd356514de433091b65fac09657",
+    "formal/PrunePool.lean": "12a17f039e27ed5fe63f3b72b773d43e13082b5e7cc86b300dcf33c55f9f52b1",
     "scheduling/TSScale.lean": "6f70dd654d51a8a3292883e4256905553c0690e971548ca8f43fb2ca8bbff391",
     "formal/TrimRun.lean": "ef3d6f516d2ad2c57657261cb789fd4bd894a2b3325baaa8ba9858d28b049006",
     "credit/GuardTotal.lean": "ae648d4bdab8519074ed68e64e73f3b58a84e139801ad86e321580a97f173dfe",
@@ -561,7 +580,9 @@
     "formal/TrimRunner.lean": "fed4946f766293f3a4824403c34484071f152633137b8aa3b9cfc6f1ef878404",
     "formal/TrimWhole.lean": "bd6253fc74c59ff0750b5833541874a1bec368c2e09cace2c6d72c2ee0cf6340",
     "formal/TrimRoute.lean": "e763bc64f28d488767936a23512df6edd3423e4b6bb43666fd8c75457e58e331",
+    "formal/FileSurface.lean": "03435091e580693ee16df20ff2d75dc35c1fc8911c1df3d8e3a952399073ad0c",
     "formal/TrimPhysical.lean": "85b4864f747fee68ab26905fc5acdb8b58fdc46943e9972d67a9ab00c9ceb258",
+    "formal/OnlyBatch.lean": "a4a1d1521f67da6f1b65e3a9ce0ae9ef684ec4ffcc936424c8d810b756abf17c",
     "formal/TrimHeads.lean": "7ed6beaafa1146331a4f2b6d667282975bdd115979142b99f6b62b84a93e0fa3",
     "formal/TrimSync.lean": "cea2d620d31d13c72e016b01cd3d461819879857c4842df795ca8962124a08f0",
     "formal/TrimCausal.lean": "644e154210baba5f1e2dae7b2a78152f20067e5ca1f367907024901646ac3792",
@@ -598,18 +619,30 @@
     "real/MeterStream.lean": "f82ca7a9d5850c065ed4b68b512035c4005781eb8177762f4bc7deaba17ed99e",
     "real/MeterIO.lean": "6b95438364411b05e54aac3e894f4ea1082e6ec2b239bd2c169fb5cafd0312cc",
     "real/MeterDisk.lean": "922edcbe88439454c775dde30ee5098436e9ff97a8beffdcf455a58691e31943",
-    "real/MeterFast.lean": "f8e930eabcf9ddaf34fc14d8ae4f56f8b4516f936866769777411492561b563b"
+    "real/MeterFast.lean": "f8e930eabcf9ddaf34fc14d8ae4f56f8b4516f936866769777411492561b563b",
+    "real/FilePadding.lean": "1ee323e3fb4634788a9ccd38a8d0b0262d4923217ed794a1ee600df583ede301",
+    "real/FileIO.lean": "2fc1496fe1667f7fc9df78f0b2e3cc127b6577ece309c69a66686373de1c0ff2",
+    "real/FilePhysical.lean": "12c91efd696aa41e02d15d3878310fd01ec89a4d90b883b786f80e787592238c",
+    "real/BatchPad.lean": "73b956480f80af20359a1fa387a405405a6c37aa5d2e3114a7482c57cb6a018e",
+    "real/BatchStream.lean": "82ac92da89c45d34b32f86de8d31cf8edc997ea2fca0e2d3645d6271f79b92a8",
+    "real/BatchBound.lean": "458316406420b177a29147acdd82ceb06cc0626361725192a4ebdded3064ec06",
+    "real/BatchLift.lean": "e6aa4df2b425f9191d12d231ed422810c92e38aca481be0edd12c93c1ecf9584",
+    "real/BatchDisk.lean": "b2d94d46fec9c2363fd4a377d1c7f7e904a5d224752e4c8c221f49dd19d7d189",
+    "real/FreeAnswers.lean": "7e15d778ad2dba985ce12f14b1c51adc2e2236e06e9cb2452b7ce98b0c2e570f",
+    "real/FreeMiss.lean": "f771249b29645566783663cacbfbb4c891df8b894081d4a164f1d633ee61fc71",
+    "real/FreeTrace.lean": "31813d03311086f2d44915695e902223086ae74c8ff473c5ed53e2fb938cb9b9"
   },
   "check_sha256": {
-    "formal/check.py": "c317bd1b239a1ee82fb0247aa1d285d1959755d2fb574ee1d96c5e21047af6d2",
+    "formal/check.py": "f6778ff86b71760f56fee64f28b744ffe222cdf89baea9454d621f4eb3ebad33",
     "formal/check_lsm.py": "f2fae624a0e22c1bb540edeb767c90bf281b0de9292bc5e3e00452e79ba73636",
     "formal/check_dyadic.py": "20c2e293ac8f0a064bf3c9b2654aec558814a2ad5cdc06410d1acf4f3cba5f4f",
     "formal/check_three.py": "a2f50721026e2baf835d9f6e33ff590fb85f3bfe5f90a9aed525a9d06c5572db",
     "formal/check_measured.py": "81d9b839b36212664b000ff936462ccdec396a89bbbbec649f08d4f87f08c355",
-    "formal/check_heads.py": "3aede21a5fe709e126a820852544a9cdaf4f02f6689767ef59d7603b5e70744d",
+    "formal/check_heads.py": "2202352707cdd550f531d4226b98078ca0444713cf5bf01dbe2d43cb8d37e6a2",
     "sim/__init__.py": "0184271944b9c74ebd88f5beca881c6556649228e7f29a5b78627b337d2d3435",
     "sim/algorithms.py": "b3c1dd39e4d3fa33a454a48998ba1cfc1876ef4a09c185e110f8fa2d620c4ac0",
     "sim/capped.py": "624e51921c44e8758701d177254d527dd98ac4f06ae8f015e33db36be6fd4faa",
+    "sim/cold.py": "3f25655c1a765d9d53f3017e23555d13f4d2f826bf5e8dbe883ac757e21cf9b5",
     "sim/controller_vectors.py": "df845dd48cc29faf0c20a6fd0a42763e949e492c2d0387ea68e22ad965e532d4",
     "sim/deadline.py": "08c22675573f6b6cd4ffa2221d1016b02e3351150216f456eb719f011fd4cf31",
     "sim/declining.py": "8663cd1b56c38c914414698ba6c38a58c8489c59c7950f561dabde0468b9bd3d",
@@ -621,6 +654,7 @@
     "sim/measured.py": "2fe7cf3cdf9c5c6fc63449531d6172c5b39009b9546e3e9c41b229255edf16ee",
     "sim/model.py": "06b9ca2d4c44f53d1e40d97dd4d12b154551c644f75c2130cea9ac00ea593f00",
     "sim/oracle12.py": "041c40c7aa44ff17fa0827853fbd0042677ec3a80976c2bfdea3656e9516a4e9",
+    "sim/owners.py": "f6fe7bdd74dc90e11e0f849f7a0f24e8d6f42116a09819c20cdb9c7cb95175cd",
     "sim/resident.py": "d1dc1748d457a71812c2e9090309869aa681654279bbacf69b61637bed1d3a27",
     "sim/scalar.py": "4e0e858394567408bfe67be77d44e36d1c32ac7d18f71e7257fed5bd1f516a08",
     "sim/setopt.py": "2a276b5f1cf15476400979fdf4a0462363fe070f1b2e26e6b34d189d0883919a",
@@ -2289,6 +2323,11 @@
       "propext",
       "Quot.sound"
     ],
+    "Ticket.Blocks.count_padding": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Ticket.Blocks.padded": [
       "propext",
       "Classical.choice",
@@ -2842,6 +2881,31 @@
     ],
     "Ticket.Dyadic.sized": [
       "propext"
+    ],
+    "Ticket.External.compress": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.External.many": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.External.permutation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.External.quarter": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.External.unlikely": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ],
     "Ticket.Fuse.rounded": [
       "propext",
@@ -4525,6 +4589,23 @@
       "propext",
       "Quot.sound"
     ],
+    "Ticket.Machine.Whole.Count.comparison": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Whole.Count.count": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Whole.Count.lean_step": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Whole.Count.projected": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Ticket.Machine.Whole.Reaches.assembled": [
       "propext",
       "Quot.sound"
@@ -4999,6 +5080,11 @@
       "propext",
       "Quot.sound"
     ],
+    "Ticket.Threshold.Changing.deposit_grid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Ticket.Threshold.Changing.down": [
       "propext",
       "Classical.choice",
@@ -5230,6 +5316,21 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Ticket.Threshold.Cold.account": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Threshold.Cold.budget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Threshold.Cold.headed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Ticket.Threshold.Cold.nine": [
       "propext",
       "Classical.choice",
@@ -5240,7 +5341,27 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Ticket.Threshold.Cold.parameters": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Ticket.Threshold.Cold.payment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Threshold.Cold.physical": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Threshold.Cold.retirement": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Threshold.Cold.rounded": [
       "propext",
       "Classical.choice",
       "Quot.sound"
@@ -5251,6 +5372,11 @@
       "Quot.sound"
     ],
     "Ticket.Threshold.Cold.sandwich": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Threshold.Cold.transfer": [
       "propext",
       "Classical.choice",
       "Quot.sound"
@@ -5607,7 +5733,72 @@
     "Ticket.Threshold.Once.size": [
       "propext"
     ],
+    "Ticket.Threshold.Packing.billed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Threshold.Packing.budget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Threshold.Packing.charge_from": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Threshold.Packing.current": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Threshold.Packing.freeze_path": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Threshold.Packing.headed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Threshold.Packing.identical_path": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Threshold.Packing.local_bill": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Threshold.Packing.paid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Threshold.Packing.rounded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Threshold.Packing.rounded_cost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Threshold.Packing.seven": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Ticket.Threshold.Pieces.aligned": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Threshold.Pieces.block_five": [
       "propext",
       "Classical.choice",
       "Quot.sound"
@@ -5648,6 +5839,11 @@
       "Quot.sound"
     ],
     "Ticket.Threshold.Pieces.effective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Threshold.Pieces.few": [
       "propext",
       "Classical.choice",
       "Quot.sound"
@@ -5698,6 +5894,11 @@
       "Quot.sound"
     ],
     "Ticket.Threshold.Pieces.nine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Threshold.Pieces.padding": [
       "propext",
       "Classical.choice",
       "Quot.sound"
@@ -5768,6 +5969,38 @@
       "Quot.sound"
     ],
     "Ticket.Threshold.Pieces.view_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Threshold.Prune.after_cut": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Threshold.Prune.ids_survive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Threshold.Prune.preserved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Threshold.Prune.safe": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Ticket.Threshold.Prune.savings": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Ticket.Threshold.Prune.selected": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Ticket.Threshold.Prune.transition": [
       "propext",
       "Classical.choice",
       "Quot.sound"
@@ -6303,10 +6536,10 @@
   "replay": {
     "driver_sha256": "7986303f1d457487d1efe4da9b01759ff458cd1551bb6b0dcc5e11ea03747a2b",
     "total": {
-      "declarations": 11271,
-      "theorems": 6993,
+      "declarations": 11483,
+      "theorems": 7157,
       "duplicates": 0,
-      "compiler_only": 5454
+      "compiler_only": 5578
     },
     "modules": {
       "Column": {
@@ -7047,6 +7280,12 @@
         "duplicates": 0,
         "compiler_only": 0
       },
+      "FileCount": {
+        "declarations": 53,
+        "theorems": 39,
+        "duplicates": 0,
+        "compiler_only": 25
+      },
       "FilterAudit": {
         "declarations": 87,
         "theorems": 41,
@@ -7563,6 +7802,12 @@
         "duplicates": 0,
         "compiler_only": 2
       },
+      "PruneJobs": {
+        "declarations": 27,
+        "theorems": 16,
+        "duplicates": 0,
+        "compiler_only": 12
+      },
       "TSRefine": {
         "declarations": 35,
         "theorems": 30,
@@ -7580,6 +7825,12 @@
         "theorems": 7,
         "duplicates": 0,
         "compiler_only": 2
+      },
+      "PrunePool": {
+        "declarations": 18,
+        "theorems": 13,
+        "duplicates": 0,
+        "compiler_only": 13
       },
       "TSScale": {
         "declarations": 20,
@@ -7863,11 +8114,23 @@
         "duplicates": 0,
         "compiler_only": 2
       },
+      "FileSurface": {
+        "declarations": 13,
+        "theorems": 13,
+        "duplicates": 0,
+        "compiler_only": 0
+      },
       "TrimPhysical": {
         "declarations": 36,
         "theorems": 16,
         "duplicates": 0,
         "compiler_only": 15
+      },
+      "OnlyBatch": {
+        "declarations": 7,
+        "theorems": 7,
+        "duplicates": 0,
+        "compiler_only": 0
       },
       "TrimHeads": {
         "declarations": 49,
@@ -8090,6 +8353,72 @@
         "theorems": 3,
         "duplicates": 0,
         "compiler_only": 0
+      },
+      "FilePadding": {
+        "declarations": 5,
+        "theorems": 5,
+        "duplicates": 0,
+        "compiler_only": 0
+      },
+      "FileIO": {
+        "declarations": 11,
+        "theorems": 9,
+        "duplicates": 0,
+        "compiler_only": 0
+      },
+      "FilePhysical": {
+        "declarations": 5,
+        "theorems": 5,
+        "duplicates": 0,
+        "compiler_only": 0
+      },
+      "BatchPad": {
+        "declarations": 8,
+        "theorems": 6,
+        "duplicates": 0,
+        "compiler_only": 2
+      },
+      "BatchStream": {
+        "declarations": 16,
+        "theorems": 12,
+        "duplicates": 0,
+        "compiler_only": 7
+      },
+      "BatchBound": {
+        "declarations": 4,
+        "theorems": 4,
+        "duplicates": 0,
+        "compiler_only": 0
+      },
+      "BatchLift": {
+        "declarations": 8,
+        "theorems": 8,
+        "duplicates": 0,
+        "compiler_only": 0
+      },
+      "BatchDisk": {
+        "declarations": 6,
+        "theorems": 6,
+        "duplicates": 0,
+        "compiler_only": 0
+      },
+      "FreeAnswers": {
+        "declarations": 7,
+        "theorems": 4,
+        "duplicates": 0,
+        "compiler_only": 33
+      },
+      "FreeMiss": {
+        "declarations": 9,
+        "theorems": 8,
+        "duplicates": 0,
+        "compiler_only": 16
+      },
+      "FreeTrace": {
+        "declarations": 15,
+        "theorems": 9,
+        "duplicates": 0,
+        "compiler_only": 16
       }
     }
   },
@@ -8196,6 +8525,7 @@
     "counts": {
       "probes": 2979,
       "frames": 2143,
+      "owner_dp": 566,
       "resident_dp": 276,
       "traces": 566,
       "new_files": 1650,
@@ -8207,10 +8537,57 @@
     "actions_sha256": "e2dd56bd510bc072ccaf706bfd687a4eebfd0877fc58f53d34da4bc7bc7aa698",
     "seed": 963834,
     "largest_observed_vs_headed_resident": {
-      "index": 368,
-      "ratio": "19/13",
-      "online": 19,
-      "offline": 13
+      "index": 138,
+      "ratio": "29/16",
+      "online": 29,
+      "offline": 16
+    }
+  },
+  "cold": {
+    "counts": {
+      "current_quotes": 3963,
+      "probes": 3136,
+      "frames": 2190,
+      "owner_dp": 566,
+      "resident_dp": 290,
+      "traces": 566,
+      "new_files": 1665,
+      "output_blocks": 15699,
+      "reuse": 1471,
+      "source_blocks": 476,
+      "scans": 158
+    },
+    "actions_sha256": "e9811127ad9f3817ef418508c07bff8c56ca5f1aeb7a6e12660800ada35367d2",
+    "seed": 963835,
+    "largest_observed_vs_headed_resident": {
+      "index": 240,
+      "ratio": "7/4",
+      "online": 21,
+      "offline": 12
+    }
+  },
+  "packed": {
+    "counts": {
+      "current_quotes": 3872,
+      "probes": 3063,
+      "frames": 2169,
+      "rounded_dp": 566,
+      "owner_dp": 566,
+      "resident_dp": 275,
+      "traces": 566,
+      "new_files": 1634,
+      "output_blocks": 16271,
+      "reuse": 1429,
+      "source_blocks": 473,
+      "scans": 144
+    },
+    "actions_sha256": "6f634bb8c4eb5a0d2d7405032f6124dc3f2697f8d80dcaea7bb9d340fd5480de",
+    "seed": 963836,
+    "largest_observed_vs_headed_resident": {
+      "index": 347,
+      "ratio": "16/9",
+      "online": 16,
+      "offline": 9
     }
   }
 }

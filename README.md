@@ -2,7 +2,7 @@
 
 **胡海波（Haibo Hu）** · [@HotaruMinazuki](https://github.com/HotaruMinazuki) · [首个核验版本 v1.0.0](https://github.com/HotaruMinazuki/MinSum-Lab/releases/tag/v1.0.0) · [引用与权利声明](NOTICE.md) · [CITATION.cff](CITATION.cff)
 
-[English guide](README.en.md) · [主证明](research/BALANCE.md) · [结论与边界](research/STATUS.md) · [Lean 复核](formal/README.md) · [运行指南](REPRODUCING.md) · [KV 实测](evaluation/RESULTS.md)
+[四个 OPEN 的进度与缺口](research/PROGRESS.md) · [English guide](README.en.md) · [主证明](research/BALANCE.md) · [结论与边界](research/STATUS.md) · [Lean 复核](formal/README.md) · [运行指南](REPRODUCING.md) · [KV 实测](evaluation/RESULTS.md)
 
 **在线算法不预知终点，仍能在每个前缀取得常数竞争比。** 对 [Mathieu、Rajaraman、Young、Yousefi 定义 1.1](https://www.cs.ucr.edu/~neal/publication/Mathieu24Competitive.pdf#page=4) 的一般 Min-Sum Dynamization，这里给出一个确定性算法和 Lean 4 证明。固定权时
 
@@ -20,14 +20,21 @@ $$
 | **PROVED · Lean** | 固定权。精确分数到达时只读一次，或对实价重复给出有限精度近似 | 3 | [FractionThree](real/FractionThree.lean)、[MeterExact](real/MeterExact.lean) |
 | **PROVED · Lean** | 逐版本非增权。也适用于文件内按键只计最新版本的论文 LSM | $2+\sqrt{3}$ | [MeterStream](real/MeterStream.lean) |
 | **PROVED · Lean** | 对手只须覆盖全局最新版本。当前墓碑仍需表示，允许过期降价 | $2+\sqrt{3}$ | [MeterDisk](real/MeterDisk.lean) |
-| **PROVED · Lean** | 每件一次冷探测，整块写出，再读入选中旧文件的原始块数。离线免付合并输入读 | 9 | [MeterFast](real/MeterFast.lean) |
+| **PROVED · Lean** | 每件一次冷探测，载荷向上取整，可设最低一块。离线免付合并源读取 | 输出与探测 4，含合并源 7 | [取整证明](research/FILE_COUNT.md)、[文件任务](real/BatchDisk.lean) |
+| **PROVED · Lean** | 对任意整数块费 $z\le b(z)\le z+1$，另选参数 | 输出与探测 5，含合并源 $(11+\sqrt{17})/2$ | [宽泛块费](real/FilePhysical.lean) |
 | **PROVED · 手证** | 当步公布查询费，允许零查询的纯写阶段 | 5 | [变读价与分区](research/LIMITS.md) |
 
 各行是预先选定模型后的保证。固定权与允许未来变价的算法有不同的内部价格。冷探测要求载荷 $z$ 的写块数介于 $z$ 和 $z+1$。真实缓存、路由、WAL、CPU 和尾延迟没有包含在该比值内。大写 **General** 表示论文中允许非加性集合费用的另一变体，见[单独的算法与审计](decline/INDEX.md)。
 
+## 页存储、离线最优和外存下界
+
+[每键一个任务的 Go 原型](paged/README.md)直接读写 4 KiB 页。[离线求解器](research/OWNERS.md)按当前键的责任划分求精确最优，允许文件重叠。在六组同步更新的 1,024 次查询中，普通模式用了 10,165 页，打开稀疏回收后为 11,544 页，离线最优为 7,987 页。回收把峰值从 100 页降至 87 页。该原型只验证同步数据路径。
+
+**PROVED · 计数部分有 Lean 证明**　若内存命中免费且离线可付费按未来访问顺序重排，对于每页 $b$ 个四字槽、给在线方常数倍额外内存的一族字典实例，随机化的最坏期望竞争比至少为 $b/56$。见[模型与下界](research/LAYOUT.md)和[排序与连接的逐阶段计费](layout/README.md)。该模型和每件一探测不同。
+
 ## 最多保留 k 件，只计建造费用时
 
-**PROVED · 手证**　在 [v1.0.0](https://github.com/HotaruMinazuki/MinSum-Lab/releases/tag/v1.0.0) 之后的研究中，固定权、输入预先确定的随机算法在 $k=2$ 时有精确最优比 $e/(e-1)$。允许离线和在线双方使用任意重叠覆盖。一般 $k$ 的[下界](research/K_LOWER.md)为 $\ln k+\ln\ln k+o(1)$，[上界](research/K_UPPER.md)可取 $k/(\ln k+1-o(1))$，另有每个 $k>1$ 都优于 $k$ 的有限参数。这一问题不收读取费，与上表分开。推导沿用[相关手稿](research/LITERATURE.md)的非负点对分解和随机平移。[精确期望检查](sim/check_hard_random.py)可复现，未作端到端形式化。
+**PROVED · 手证**　在 [v1.0.0](https://github.com/HotaruMinazuki/MinSum-Lab/releases/tag/v1.0.0) 之后的研究中，固定权、输入预先确定的随机算法在 $k=2$ 时有精确最优比 $e/(e-1)$。允许离线和在线双方使用任意重叠覆盖。一般 $k$ 的[下界](research/K_LOWER.md)为 $\ln k+\ln\ln k+o(1)$，[上界](research/K_UPPER.md)可取 $k/(\ln k+1-o(1))$，另有每个 $k>1$ 都优于 $k$ 的有限参数。这一问题不收读取费，与上表分开。推导沿用[SciDis 手稿](research/LITERATURE.md)的非负点对分解和随机平移。[精确期望检查](sim/check_hard_random.py)可复现，未作端到端形式化。
 
 回到读写总费，对手若在在线全并前最多给两批，则最优确定性常数恰为 $1+1/\sqrt2$。这个[受限对手的结果](scheduling/two_arrivals.md)说明提高一般下界需要什么样的到达序列。
 

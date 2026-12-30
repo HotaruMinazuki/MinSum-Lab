@@ -79,4 +79,3 @@ python -B pilot.py
 python -B repeat.py
 lean -j1 Cold.lean
 ~~~
-

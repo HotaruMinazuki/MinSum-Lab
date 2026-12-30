@@ -117,4 +117,3 @@ assert controller.stats.probes == 3
 * [GuardMetadata](GuardMetadata.lean) 给出 `Ticket.LSM.Guarded.memory`。对与上条完全相同的虚拟路径，令 $K$ 为有效 [Current.Directory](CurrentHeadMap.lean) 的表项数。在任意步内格点按本步报价修剪后，虚拟件数至多 $3K$，池数至多 $K$，有价行编号数至多 $K$。实际逐格执行只在每步左端修剪，步内每个输出含至多 $3K+1$ 个虚拟件。`Guard.actual` 把该状态落实到查询末帧。
 
 Lean 为集合覆盖推理仍显式携带历史编号列表，采用统一网格、最小版本编号破平。Python 只保留当前头编号，用递增件号破平，另含逐步增精、堆、续约跳跃与末次修剪。因此 Lean 验证针对固定整数网格的修剪调度、费用和上述计数。省掉历史编号的具体存储布局、Python 与参考实现的一致性、自适应实价误差吸收、外存块费和控制器 CPU 界由前文的手工论证或对应测试支撑。未建立 Python 到 Lean 的程序等价定理。
-

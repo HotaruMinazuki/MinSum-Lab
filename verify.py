@@ -16,9 +16,21 @@ ENTRY = {
     "Ticket.Threshold.Pieces.resident",
     "Ticket.Threshold.Heads.causal",
     "Ticket.Threshold.Heads.nine",
+    "Ticket.Machine.Whole.Count.count",
+    "Ticket.Threshold.Pieces.block_five",
+    "Ticket.Threshold.Cold.physical",
+    "Ticket.Threshold.Cold.headed",
+    "Ticket.Threshold.Cold.rounded",
+    "Ticket.Threshold.Packing.rounded_cost",
+    "Ticket.Threshold.Packing.seven",
+    "Ticket.Threshold.Packing.billed",
+    "Ticket.Threshold.Packing.headed",
+    "Ticket.Threshold.Packing.rounded",
+    "Ticket.Threshold.Prune.transition",
+    "Ticket.External.permutation",
     "Ticket.LSM.Resident.measured",
 }
-SUITES = ("execution", "lsm", "dyadic", "threshold", "measured", "heads")
+SUITES = ("execution", "lsm", "dyadic", "threshold", "measured", "heads", "cold", "packed")
 
 
 def source(name, expected):
@@ -64,7 +76,7 @@ def audit(path):
     assert all(n > 0 for n in frames)
     for key in SUITES:
         suite = data[key]
-        stamp = suite["actions_sha256" if key == "heads" else "frames_sha256"]
+        stamp = suite["actions_sha256" if key in ("heads", "cold", "packed") else "frames_sha256"]
         assert len(bytes.fromhex(stamp)) == 32
     print("Archived differential checks:", sum(frames), "frames", dict(zip(SUITES, frames)))
     return data

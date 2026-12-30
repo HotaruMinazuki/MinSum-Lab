@@ -43,11 +43,16 @@ ORDER = ("Column Tickets Five Machine Order Funds Assembly Handoff "
          "WholeRouting Discard Reclaim Latest WholeRouted Width Batches Refresh Charged "
          "Retirement PhysicalInput WholeRepresentative RepresentativeInput ShadowController OracleScreen OracleLedger "
          "Runner LSMRunner PrecisionRunner HeapRunner").split()
-STD_ROOTS = ("DescriptorRunner CurrentCausal Resident QuoteGrid TrimRunner HeadsRunner TSCDriver IntactPath GuardMetadata ThresholdRunner CurrentPrefix").split()
+STD_ROOTS = ("PrunePool OnlyBatch FileSurface DescriptorRunner CurrentCausal Resident QuoteGrid TrimRunner HeadsRunner TSCDriver IntactPath GuardMetadata ThresholdRunner CurrentPrefix").split()
 REAL = ("Approx RealFive Precision Effective Algorithm MainResult Heaped Coordinate Blocks "
         "QuickResult Reclaimed Optimal InputIO IoOptimal RouteIO DescriptorIO PhysicalPrice CurrentIO "
-        "PhysicalPayload ThresholdReal OneQuote FractionThree Nine BalanceGrid Balance BalancePhysical MeterPrice MeterExact MeterResident MeterStream MeterIO MeterDisk MeterFast").split()
-REQUIRED = {"Ticket.Machine.Raw.five_fixed", "Ticket.Machine.Raw.five_decreasing",
+        "PhysicalPayload ThresholdReal OneQuote FractionThree Nine BalanceGrid Balance BalancePhysical MeterPrice MeterExact MeterResident MeterStream MeterIO MeterDisk MeterFast FilePadding FileIO FilePhysical "
+        "BatchPad BatchStream BatchBound BatchLift BatchDisk FreeAnswers FreeMiss FreeTrace").split()
+REQUIRED = {"Ticket.Threshold.Prune.transition", "Ticket.Threshold.Prune.safe",
+            "Ticket.Threshold.Prune.after_cut", "Ticket.Threshold.Prune.savings",
+            "Ticket.Machine.Whole.Count.lean_step", "Ticket.Threshold.Changing.deposit_grid",
+            "Ticket.Machine.Whole.Count.count", "Ticket.Machine.Whole.Count.comparison",
+            "Ticket.Machine.Whole.Count.projected", "Ticket.Machine.Raw.five_fixed", "Ticket.Machine.Raw.five_decreasing",
             "Ticket.Machine.one_tick","Ticket.Machine.causal","Ticket.Machine.five_grid",
             "Ticket.LSM.projection","Ticket.LSM.comparison","Ticket.LSM.causal",
             "Ticket.LSM.five","Ticket.Machine.Raw.rational_endpoint",
@@ -99,7 +104,20 @@ REQUIRED = {"Ticket.Machine.Raw.five_fixed", "Ticket.Machine.Raw.five_decreasing
             "Ticket.Threshold.Cursor.causal", "Ticket.Threshold.Once.grid", "Ticket.Threshold.Once.causal",
             "Ticket.Threshold.Once.reserve", "Ticket.LSM.Resident.covers", "Ticket.LSM.Resident.same_heads",
             "Ticket.LSM.Descriptor.exact_cost", "Ticket.LSM.Current.run_eq", "Ticket.LSM.Current.agree", "Ticket.LSM.Current.causal"}
-REAL_REQUIRED = {"Ticket.Continuum.five_fixed","Ticket.Continuum.five_lsm",
+REAL_REQUIRED = {"Ticket.External.compress", "Ticket.External.many",
+                 "Ticket.External.quarter", "Ticket.External.permutation",
+                 "Ticket.Threshold.Packing.local_bill", "Ticket.Threshold.Packing.paid",
+                 "Ticket.Threshold.Packing.charge_from", "Ticket.Threshold.Packing.budget",
+                 "Ticket.Threshold.Packing.rounded_cost", "Ticket.Threshold.Packing.seven",
+                 "Ticket.Threshold.Packing.identical_path", "Ticket.Threshold.Packing.freeze_path",
+                 "Ticket.Threshold.Packing.current", "Ticket.Threshold.Packing.billed",
+                 "Ticket.Threshold.Packing.headed", "Ticket.Threshold.Packing.rounded",
+                 "Ticket.Threshold.Pieces.few", "Ticket.Threshold.Pieces.padding",
+                 "Ticket.Threshold.Pieces.block_five", "Ticket.Blocks.count_padding",
+                 "Ticket.Threshold.Cold.account", "Ticket.Threshold.Cold.budget",
+                 "Ticket.Threshold.Cold.retirement", "Ticket.Threshold.Cold.physical",
+                 "Ticket.Threshold.Cold.transfer", "Ticket.Threshold.Cold.rounded",
+                 "Ticket.Threshold.Cold.headed", "Ticket.Continuum.five_fixed","Ticket.Continuum.five_lsm",
                  "Ticket.Continuum.five_decreasing","Ticket.Continuum.causal",
                  "Ticket.Dyadic.possible", "Ticket.Dyadic.compare",
                  "Ticket.Dyadic.five_fixed", "Ticket.Dyadic.five_decreasing",
@@ -427,6 +445,8 @@ def main():
         threshold=check_three(work,lean,env,args.threshold,args.seed+3)
         measured=check_measured(work,lean,env,args.measured,args.seed+4)
         heads=check_heads(work,lean,env,args.heads,args.seed+5)
+        cold=check_heads(work,lean,env,args.heads,args.seed+6,mode="broad")
+        packed=check_heads(work,lean,env,args.heads,args.seed+7,mode="packed")
     checks = ["formal/check.py","formal/check_lsm.py","formal/check_dyadic.py","formal/check_three.py","formal/check_measured.py","formal/check_heads.py"]
     loaded={Path(module.__file__).resolve() for key,module in tuple(sys.modules.items())
             if (key=="sim" or key.startswith("sim.")) and getattr(module,"__file__",None)}
@@ -436,13 +456,15 @@ def main():
     report=dict(version=version,mathlib_commit=rev,modules=modules,source_sha256=digest.hexdigest(),
                 manifest=manifest,check_sha256=sources,
                 axioms=dict(sorted(proofs.items())),replay=kernel,execution=result,lsm=physical,dyadic=finite,
-                threshold=threshold,measured=measured,heads=heads)
+                threshold=threshold,measured=measured,heads=heads,cold=cold,packed=packed)
     print(json.dumps(result,indent=2))
     print(json.dumps(physical,indent=2))
     print(json.dumps(finite,indent=2))
     print(json.dumps(threshold,indent=2))
     print(json.dumps(measured,indent=2))
     print(json.dumps(heads,indent=2))
+    print(json.dumps(cold,indent=2))
+    print(json.dumps(packed,indent=2))
     if args.output:
         args.output.write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
 

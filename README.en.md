@@ -2,7 +2,7 @@
 
 **Haibo Hu (胡海波)** · [@HotaruMinazuki](https://github.com/HotaruMinazuki) · [First verified snapshot v1.0.0](https://github.com/HotaruMinazuki/MinSum-Lab/releases/tag/v1.0.0) · [Attribution and rights](NOTICE.md) · [CITATION.cff](CITATION.cff)
 
-[中文](README.md) · [Model and proof](research/BALANCE.md) · [Lean build](formal/README.md) · [Reproduction](REPRODUCING.md) · [Benchmarks](evaluation/RESULTS.md)
+[中文](README.md) · [Model and proof](research/BALANCE.md) · [Lean build](formal/README.md) · [Reproduction](REPRODUCING.md) · [Benchmarks](evaluation/RESULTS.md) · [Milestones](research/PROGRESS.md)
 
 **PROVED in Lean 4.19.0.** For the unrestricted fixed-weight Min-Sum Dynamization problem of [Mathieu, Rajaraman, Young and Yousefi](https://www.cs.ucr.edu/~neal/publication/Mathieu24Competitive.pdf#page=4), this repository gives a deterministic online algorithm with cost at most **3 OPT** on every finite prefix. It starts empty and has no additive term. This addresses the constant-competitiveness question in [Section 5.1](https://www.cs.ucr.edu/~neal/publication/Mathieu24Competitive.pdf#page=23). Optimal constants and priority remain unsettled. The work has not undergone external peer review.
 
@@ -16,7 +16,8 @@ At step $t$ an arbitrary finite batch of fresh IDs arrives. Maintain a family of
 | Exact rational weights, one observation at birth | 3 | [FractionThree.stream](real/FractionThree.lean) |
 | Nonincreasing weights or the paper's LSM cost | $2+\sqrt3$ | [Measured.deterministic](real/MeterExact.lean) and [Pieces.effective](real/MeterStream.lean) |
 | Comparator need only cover current heads, including deletion markers | $2+\sqrt3$ | [Pieces.live_real](real/MeterDisk.lean) |
-| Cold probes, block writes and full input reads for selected old files | 9 | [Heads.nine](real/MeterFast.lean) and [Heads.causal](formal/TrimCausal.lean) |
+| Cold probes with ceiling rounding and an optional one-block minimum | 4 with probes and outputs, 7 including scans | [Packing.billed](real/BatchDisk.lean) |
+| Any integer tariff $z\le b(z)\le z+1$ | 5 without scans, $(11+\sqrt{17})/2$ with scans, using different settings | [Proof](research/FILE_COUNT.md) |
 
 The mode is selected before execution. In the last row a file with payload $z$ costs an integer between $z$ and $z+1$ to write, and each visible file costs one probe per query. The algorithm pays for selected old inputs at their original block counts. The comparator gets input reads for free. These charges exclude routing, cache effects, WAL, CPU and temporary space.
 
@@ -33,6 +34,10 @@ $$
 The coefficients agree at $a=\sqrt3-1$. At fixed prices a final potential cancels the birth charge. The general implementation uses repeated finite approximations to current prices. The integer scheduler never needs a comparison of two arbitrary real numbers. See the [construction](research/BALANCE.md) and [finite-precision controller](formal/TrimDevice.lean).
 
 **OPEN.** The best deterministic factor is between $1+1/\sqrt2$ and 3 for fixed prices. See the [hand proof of the lower bound](scheduling/general_lower.md) and [randomized certificate](scheduling/affine_lower.md). [Restricted merge bounds](bounds/README.md) depend on the exact rules for empty batches.
+
+## Page transfers and offline comparison
+
+The [synchronous Go experiment](paged/README.md) reads and writes 4 KiB pages. An [exact solver](research/OWNERS.md) partitions responsibility for current keys while allowing overlapping immutable files. A separate [lower bound](research/LAYOUT.md) gives a worst-case expected ratio of at least $b/56$ for a family with $b$ four-word slots per page. It allows free cache hits and an offline dictionary that pays to rearrange values in future query order. [File tests](layout/README.md) count both sort passes. This result does not apply to restricted buffered trees.
 
 ## Separate result for a hard limit of k components
 
@@ -53,6 +58,6 @@ python -B formal/check.py --all-local --replay --jobs 3 --threshold 1200 --measu
 python -B verify.py --history --fresh checked.json
 ~~~
 
-The [archived run](formal/full.json) covers 297 modules and 11,271 replayed safe declarations, including 6,993 theorems. It records 1,250 axiom reports and 199,312 differential test frames. Replay uses the Lean kernel with each module's imports. Differential tests are finite checks of the implementations.
+The [archived run](formal/full.json) covers 313 modules and 11,483 replayed safe declarations, including 7,157 theorems. It records 1,291 axiom reports and 203,671 differential test frames. Replay uses the Lean kernel with each module's imports. Differential tests are finite checks of the implementations.
 
 **CONDITIONAL.** The [Go KV prototype](engine/README.md) has separate engineering policies and no transferred competitive guarantee. Among 577 recorded engine trials, 222 use one Go client with Pebble, RocksDB and LMDB. The rotating workload shows lower write volume with delayed rewriting, but higher space use and a longer write tail. The sustained mixed run shows greater write amplification than RocksDB. The [report](evaluation/RESULTS.md) includes all configurations, repeat counts and 18 additional compaction-debt measurements. The large working set exceeds the process limit and fits in host memory.
