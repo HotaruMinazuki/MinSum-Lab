@@ -1,0 +1,20 @@
+{
+  "seed": 1003,
+  "differential": {
+    "events": 2251,
+    "steps": 2097,
+    "jumped_events": 100175,
+    "solo_jumps": 186,
+    "runs": 211,
+    "structural": 242,
+    "pair_jumps": 90
+  },
+  "tiny_weight_example": {
+    "events": 351,
+    "jumped_events": 1451641221690317743,
+    "solo_jumps": 59,
+    "steps": 60,
+    "structural": 60,
+    "pair_jumps": 59
+  }
+}

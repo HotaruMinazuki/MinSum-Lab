@@ -1,0 +1,25 @@
+{
+  "seed": 1214,
+  "bound_positive": "129907/28175",
+  "bound_nonnegative": "83/18",
+  "peak_test_only": "17/11",
+  "events": {
+    "columns": 8768,
+    "prefixes": 1548,
+    "runs": 224,
+    "unrestricted_dp": 129,
+    "activations": 1785,
+    "batched_runs": 208,
+    "batched_events": 4871608,
+    "solo": 283,
+    "zero_followers": 21,
+    "captured": 650,
+    "extended": 421,
+    "reuse": 382,
+    "overflow": 168,
+    "simultaneous": 69,
+    "repeat": 211,
+    "packed": 241,
+    "joined": 14
+  }
+}

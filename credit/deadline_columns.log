@@ -1,0 +1,5 @@
+arguments {'seed': 783317, 'depth': 5, 'random': 2000}
+fixed enumeration {'archive_absorbed': 4708, 'archive_start': 5712, 'columns': 116695, 'declining': 1, 'fixed': 7776, 'issue': 49387, 'prefixes': 38890, 'prepack': 8549, 'same_instant_repeat': 225, 'zero_issue': 6481, 'zero_remnant': 1}
+totals {'archive_absorbed': 5664, 'archive_start': 6779, 'columns': 307907, 'declining': 1501, 'fixed': 8276, 'issue': 73978, 'prefixes': 64043, 'prepack': 14689, 'same_instant_repeat': 302, 'zero_issue': 7602, 'zero_remnant': 46}
+max normalized positive-part column 1 1.0
+PASSED

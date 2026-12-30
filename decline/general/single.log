@@ -1,0 +1,3 @@
+A, D, buy, rent, smoothed rent 17/7 18/7 1257/98 51/4 321129/25088
+{'real_episodes': 23530, 'two_contacts': 1519, 'old_contacts': 5204, 'old_price_tight': 0, 'retired_normal': 77398, 'rents': 20771, 'archive_guard': 0, 'archive_spare': 0, 'paths': 3821, 'groups': 4877, 'joint_groups': 5, 'strict_subadditive_groups': 5, 'reuses': 6712, 'early': 3955, 'prefix_alarm': 1691, 'cases': 283, 'events': 8317, 'steps': 2372, 'empty_steps': 969, 'zero_raw_frames': 10, 'raw_nonmonotone': 1675, 'next_heavier': 300, 'packs': 144, 'canceled_atoms': 381, 'replaced': 1, 'ghost': 202, 'immediate': 19, 'prefix_heavier': 85, 'both_small': 139}
+PASS

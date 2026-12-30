@@ -1,0 +1,4 @@
+A, beta, delta, gamma 799/260 12807/2600 31253/10400 23/4160
+buy, rent 2992549/187200 799/50 max 15.985838675213675
+{'real_episodes': 25183, 'two_contacts': 1778, 'old_contacts': 5679, 'old_price_tight': 0, 'retired_normal': 65231, 'rents': 17445, 'archive_guard': 56, 'archive_spare': 124, 'paths': 3996, 'groups': 1146, 'joint_groups': 1, 'strict_subadditive_groups': 1, 'cases': 367, 'canceled': 968, 'paid_inputs_to_packet': 316, 'packs': 34, 'empty_packs': 2830, 'advanced_trigger': 199, 'zero_repack': 318, 'replaced': 2, 'immediate': 1, 'partial_life': 1184, 'non_xos': 91, 'relaxed_frames': 2363}
+PASS

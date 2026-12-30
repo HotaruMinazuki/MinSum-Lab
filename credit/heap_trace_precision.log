@@ -1,0 +1,5 @@
+'Ticket.Dyadic.Trace.exact_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Dyadic.Trace.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Dyadic.Trace.paid_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Dyadic.Trace.key_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Dyadic.Trace.call_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

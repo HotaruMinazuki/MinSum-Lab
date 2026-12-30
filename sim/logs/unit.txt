@@ -1,0 +1,25 @@
+test_ab_exact_tick (sim.test_sim.Accounting.test_ab_exact_tick) ... ok
+test_causal_read (sim.test_sim.Accounting.test_causal_read) ... ok
+test_dual (sim.test_sim.Accounting.test_dual) ... ok
+test_empty_and_zero (sim.test_sim.Accounting.test_empty_and_zero) ... ok
+test_exact_numbers (sim.test_sim.Accounting.test_exact_numbers) ... ok
+test_greedy_dual_ties_and_drops (sim.test_sim.Accounting.test_greedy_dual_ties_and_drops) ... ok
+test_invalid_inputs (sim.test_sim.Accounting.test_invalid_inputs) ... ok
+test_no_fictitious_rebuild (sim.test_sim.Accounting.test_no_fictitious_rebuild) ... ok
+test_only_final_cover_billed (sim.test_sim.Accounting.test_only_final_cover_billed) ... ok
+test_prefix_independence (sim.test_sim.Accounting.test_prefix_independence) ... ok
+test_collision_and_drop (sim.test_sim.Extended.test_collision_and_drop) ... ok
+test_exhaust_small (sim.test_sim.Extended.test_exhaust_small) ... ok
+test_expiring_newest_counterexample (sim.test_sim.Extended.test_expiring_newest_counterexample) ... ok
+test_explicit_tombstone_and_own_expiry (sim.test_sim.Extended.test_explicit_tombstone_and_own_expiry) ... ok
+test_freezing_and_rebirth (sim.test_sim.Extended.test_freezing_and_rebirth) ... ok
+test_full_dp_four_records (sim.test_sim.Extended.test_full_dp_four_records) ... ok
+test_idle_decrease (sim.test_sim.Extended.test_idle_decrease) ... ok
+test_tree_monge (sim.test_sim.Extended.test_tree_monge) ... ok
+test_unrestricted_cover_count (sim.test_sim.Extended.test_unrestricted_cover_count) ... ok
+test_weight_switches (sim.test_sim.Extended.test_weight_switches) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.828s
+
+OK

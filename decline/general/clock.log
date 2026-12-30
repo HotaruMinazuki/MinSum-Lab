@@ -1,0 +1,13 @@
+'Residual.alarm' depends on axioms: [propext, Quot.sound]
+'Residual.first_skipped' depends on axioms: [propext, Quot.sound]
+'Residual.segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residual.joint_screen' depends on axioms: [propext, Quot.sound]
+'Residual.virtual_drop' depends on axioms: [propext, Quot.sound]
+'Residual.spare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residual.group' depends on axioms: [propext, Quot.sound]
+'Residual.two_marks' depends on axioms: [propext, Quot.sound]
+'Residual.conservation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residual.compare' depends on axioms: [propext, Quot.sound]
+'Residual.cost' depends on axioms: [propext, Quot.sound]
+'Residual.strong' depends on axioms: [propext, Quot.sound]
+'Residual.rounded' does not depend on any axioms

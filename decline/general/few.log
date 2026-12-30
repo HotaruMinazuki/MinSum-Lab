@@ -1,0 +1,9 @@
+C_B 544025744948735117531372969/45480322117431701885474375 11.961783022205573
+C_R 971269109913781368062828973983/81500737234437609778770080000 11.9173045897722
+measured C_B 3754416618037231640038676171/315325745340860462864314373 11.906470288300712
+measured C_R 1693189950605184653042621325197/141265933912705487363212839104 11.985833411553292
+odd multiples and threshold grids 2800
+dense exact comparison {'paths': 180, 'invoices': 153, 'gone': 0, 'low_residual': 2, 'calls': 284, 'empty_calls': 5, 'issued': 42534, 'pairs': 5, 'skipped': 30014, 'hits': 18, 'twin': 0, 'ghosts': 23, 'drops': 47, 'stale': 23, 'rounds': 148, 'expansions': 68, 'handoffs': 62, 'singleton': 11, 'steps': 225, 'inputs': 113, 'cases': 45, 'peak_calls': 7, 'ordinary': 147, 'expensive': 145, 'cheap': 2} max observed 12/5
+combined {'paths': 291, 'invoices': 890, 'gone': 1, 'low_residual': 2, 'calls': 21707, 'empty_calls': 513, 'issued': 51932, 'pairs': 101, 'skipped': 36057, 'hits': 565, 'twin': 74, 'ghosts': 210, 'drops': 347, 'stale': 183, 'rounds': 3323, 'expansions': 2405, 'handoffs': 353, 'singleton': 197, 'steps': 4300, 'inputs': 2507, 'cases': 102, 'peak_calls': 187, 'ordinary': 871, 'expensive': 869, 'cheap': 2, 'terminal': 1, 'giant': 1}
+adversarial measurement endpoints {'ordinary': 276, 'expensive': 274, 'paths': 108, 'invoices': 292, 'gone': 0, 'low_residual': 0, 'calls': 5242, 'empty_calls': 56, 'issued': 17498, 'pairs': 541, 'skipped': 10000, 'hits': 134, 'twin': 8, 'ghosts': 52, 'drops': 130, 'stale': 53, 'rounds': 895, 'expansions': 607, 'handoffs': 154, 'singleton': 44, 'steps': 858, 'inputs': 655, 'cases': 48, 'peak_calls': 43, 'cheap': 2}
+PASS

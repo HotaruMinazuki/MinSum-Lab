@@ -1,0 +1,4 @@
+C, A, D, buy, rent, smoothed rent 1468/1023 93789/42625 2491/1023 6532014/554125 281367/23870 281367/23870
+{'real_episodes': 28411, 'two_contacts': 2167, 'old_contacts': 6502, 'old_price_tight': 1, 'retired_normal': 76301, 'rents': 24834, 'archive_guard': 0, 'archive_spare': 59, 'paths': 4334, 'groups': 5485, 'joint_groups': 5, 'strict_subadditive_groups': 5, 'reuses': 3673, 'early': 2679, 'prefix_alarm': 847, 'cases': 546, 'events': 6923, 'steps': 5493, 'empty_steps': 2733, 'zero_raw_frames': 1374, 'raw_nonmonotone': 3381, 'zero_actions': 156, 'next_heavier': 473, 'single_at_crossing': 230, 'pairs': 190, 'pairs_absorb': 33, 'pairs_ghost_first': 32, 'pairs_ghost_second': 23, 'both_small': 219, 'packs': 221, 'canceled_atoms': 687, 'replaced': 1, 'ghost': 388, 'immediate': 33, 'prefix_heavier': 128}
+10000 free steps: total events 1 writes 0 idle 10000
+PASS

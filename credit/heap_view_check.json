@@ -1,0 +1,27 @@
+{
+  "seed": 20261231,
+  "random": 180,
+  "counts": {
+    "R_traces": 186,
+    "checked_frames": 5119,
+    "reordered_frames": 2,
+    "L_traces": 186,
+    "independent_frames": 4006,
+    "arbitrary_quotes_traces": 60
+  },
+  "samples": [
+    {
+      "mode": "R",
+      "step": 4,
+      "ordered": "2048|16,3,8,4",
+      "direct": "2048|16,3,4,8"
+    },
+    {
+      "mode": "L",
+      "step": 4,
+      "ordered": "2048|16,3,8,4",
+      "direct": "2048|16,3,4,8"
+    }
+  ],
+  "sha256": "1511d472b8c34a7a0bc7677c3320bada72e3cb08f669a480f39aeae3397045c7"
+}

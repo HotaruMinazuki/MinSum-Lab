@@ -1,0 +1,38 @@
+{
+  "differential": {
+    "states": 4996,
+    "prefixes": 1236,
+    "archive_growth": 42,
+    "zero_rounds": 122,
+    "explicit_events": 1525,
+    "runs": 155,
+    "bundle_only_files": 142,
+    "cancellations": 142,
+    "canceled_births": 138,
+    "canceled_atoms": 197,
+    "canceled_while_live": 186,
+    "early_pools": 717,
+    "ghost_releases": 80,
+    "replaced_packet": 1,
+    "jumped_events": 674,
+    "jump_1": 125,
+    "zero_resets": 77,
+    "packs": 16,
+    "packed_bundle": 1,
+    "jump_2": 6,
+    "jump_3": 7,
+    "jump_4": 3,
+    "immediate": 1
+  },
+  "stress": {
+    "states": 87,
+    "explicit_events": 41,
+    "jumped_events": 27577882390195779631,
+    "jump_1": 1,
+    "prefixes": 5,
+    "early_pools": 35,
+    "jump_2": 1,
+    "jump_3": 2,
+    "jump_4": 1
+  }
+}

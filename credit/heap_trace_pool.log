@@ -1,0 +1,4 @@
+'Ticket.Machine.Leftist.Trace.fuse_bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Leftist.Trace.wake_bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Leftist.Trace.gather_bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Leftist.Trace.emit_bill' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,4 @@
+'Ticket.Machine.Leftist.Trace.final_grid' depends on axioms: [propext, Quot.sound]
+'Ticket.Machine.Leftist.Trace.resizing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Leftist.Trace.scale_work' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Leftist.Trace.scale_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

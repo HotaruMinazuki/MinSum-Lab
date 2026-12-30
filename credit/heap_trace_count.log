@@ -1,0 +1,4 @@
+'Ticket.Machine.Leftist.Trace.update_length' depends on axioms: [propext, Quot.sound]
+'Ticket.Machine.Leftist.Trace.skip_length' depends on axioms: [propext, Quot.sound]
+'Ticket.Machine.Leftist.Trace.length' depends on axioms: [propext, Quot.sound]
+'Ticket.Machine.Leftist.Trace.all_calls' depends on axioms: [propext, Classical.choice, Quot.sound]

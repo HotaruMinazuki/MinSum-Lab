@@ -1,0 +1,32 @@
+{
+  "seeds": [
+    228,
+    877
+  ],
+  "ratio": 4,
+  "test_peak": "11681/7860",
+  "counts": {
+    "leaves": 599,
+    "general_dp": 108,
+    "offline": 182,
+    "fixed": 138,
+    "columns": 7453,
+    "prefixes": 1650,
+    "with_free_after": 115,
+    "events": 1739,
+    "archive": 194,
+    "files_checked": 4104,
+    "direct": 1132,
+    "captured": 700,
+    "with_owner_credit": 162,
+    "packs": 447,
+    "with_busy": 14,
+    "splits": 167,
+    "dynamic": 99,
+    "with_service_deficit": 60,
+    "with_service_surplus": 58,
+    "zero_reset": 44,
+    "with_bridge": 16,
+    "with_write_discount": 51
+  }
+}

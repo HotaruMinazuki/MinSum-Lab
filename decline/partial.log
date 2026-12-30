@@ -1,0 +1,20 @@
+Settings {'depth': 4, 'random': 4000, 'kv': 500, 'seed': 230817, 'partial': True}
+zero cost 7 activations 1 skipped 0
+boundary cost 37/5 activations 2 skipped 0
+repair cost 137 activations 4 skipped 0
+synchronous cost 107 activations 4 skipped 0
+chained cost 149 activations 4 skipped 0
+zero-guard cost 32 activations 1 skipped 0
+many-drops cost 96 activations 9 skipped 0
+tiny cost 350000000000000000000000000000000000000000000000001/50000000000000000000000000000000000000000000000000 activations 350000000000000000000000000000000000000000000000001 skipped 349999999999999999999999999999999999999999999999998
+tiny-foreign cost 900000000000000000000000000000000001/50000000000000000000000000000000000 activations 100000000000000000000000000000000003 skipped 99999999999999999999999999999999999
+huge cost 5000000000000000000000500000000000000000000000000000000000134/5 activations 7 skipped 0
+empty-prefix cost 13 activations 2 skipped 0
+exact-threshold cost 121 activations 3 skipped 0
+equal-deadline cost 96 activations 3 skipped 0
+After exhaustive {'sequences': 2241, 'intervals': 25676, 'positive_drops': 1097, 'vanished': 504, 'overflow': 1330, 'synchronous': 1, 'chained': 62, 'merges': 1908, 'repairs_count': 311, 'overlap_steps': 212, 'zero_attachments': 311, 'rising_steps': 0, 'saved_reads': 0, 'literal_replay': 143, 'external_dual': 2241, 'interval_opt': 2228, 'all_covers_dp': 118}
+Checks {'sequences': 6241, 'intervals': 453744, 'positive_drops': 3719, 'vanished': 671, 'overflow': 4617, 'synchronous': 58, 'chained': 460, 'merges': 19980, 'repairs_count': 405, 'overlap_steps': 19619, 'zero_attachments': 405, 'rising_steps': 22, 'saved_reads': 13, 'literal_replay': 543, 'external_dual': 3492, 'interval_opt': 3246, 'all_covers_dp': 118, 'kv_key_checks': 13109, 'kv_traces': 500, 'kv_interval_opt': 17}
+Maximum observed ALG / OPT among exactly solved additive inputs 246/157
+Example [(Fraction(9, 1), Fraction(14, 5)), (Fraction(9, 1), Fraction(14, 5), Fraction(15, 1)), (Fraction(9, 1), Fraction(14, 5), Fraction(15, 1), Fraction(30, 1))]
+Maximum observed ALG / certified dual among additive inputs 5
+PASS

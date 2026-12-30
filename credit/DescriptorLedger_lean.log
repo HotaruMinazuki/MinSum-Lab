@@ -1,0 +1,5 @@
+'Ticket.LSM.Descriptor.post_length' depends on axioms: [propext]
+'Ticket.LSM.Descriptor.price_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.LSM.Descriptor.Ready.scanned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.LSM.Descriptor.Ready.written' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.LSM.Descriptor.Ready.tracks' depends on axioms: [propext, Classical.choice, Quot.sound]

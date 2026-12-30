@@ -1,0 +1,4 @@
+'Ticket.LSM.Descriptor.keeper_none' depends on axioms: [propext, Quot.sound]
+'Ticket.LSM.Descriptor.Ready.reused' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.LSM.Descriptor.Ready.current' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.LSM.Descriptor.Ready.kept' depends on axioms: [propext, Classical.choice, Quot.sound]

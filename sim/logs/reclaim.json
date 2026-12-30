@@ -1,0 +1,50 @@
+{
+  "depth": 5,
+  "random": 3200,
+  "seed": 953918,
+  "counts": {
+    "saved_frames": 26036,
+    "steps": 96765,
+    "full_cover_opt": 4651,
+    "all_heads_replaced": 1224,
+    "key_checks": 565215,
+    "files_retired_on_last_overwrite": 25443,
+    "traces": 11185,
+    "base_read": 203110,
+    "pruned_read": 160848,
+    "max_files": 10
+  },
+  "stress": [
+    {
+      "mode": "hot",
+      "steps": 240000,
+      "old_peak": 150,
+      "new_peak": 1,
+      "old_read": 24085932,
+      "new_read": 195000,
+      "unchanged_build": 30251133,
+      "retired": 239999
+    },
+    {
+      "mode": "append",
+      "steps": 240000,
+      "old_peak": 217,
+      "new_peak": 217,
+      "old_read": 24753196,
+      "new_read": 24753196,
+      "unchanged_build": 142625768,
+      "retired": 0
+    },
+    {
+      "mode": "rotating",
+      "steps": 240000,
+      "old_peak": 225,
+      "new_peak": 154,
+      "old_read": 27699464,
+      "new_read": 16855891,
+      "unchanged_build": 106751625,
+      "retired": 322
+    }
+  ],
+  "scope": "Identical insertion stream and clock for each pair. No disk timing."
+}

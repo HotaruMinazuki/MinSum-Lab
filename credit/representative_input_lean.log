@@ -1,0 +1,5 @@
+'Ticket.Machine.Retirement.route_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Retirement.route_work_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Retirement.route_from_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Retirement.representative_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Retirement.representative_writes' depends on axioms: [propext, Classical.choice, Quot.sound]

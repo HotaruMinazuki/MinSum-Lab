@@ -1,0 +1,3 @@
+'Ticket.Machine.Stack.skip_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Stack.block_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Stack.pick_eq' depends on axioms: [propext, Classical.choice, Quot.sound]

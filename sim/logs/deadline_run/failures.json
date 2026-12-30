@@ -1,0 +1,92 @@
+{
+  "scope": "DISPROVED constant guarantee for named rent candidates only",
+  "pooled": [
+    {
+      "H": 4,
+      "cost": 17,
+      "opt": 13,
+      "ratio": "17/13",
+      "read": 9,
+      "build": 8
+    },
+    {
+      "H": 16,
+      "cost": 105,
+      "opt": 49,
+      "ratio": "15/7",
+      "read": 57,
+      "build": 48
+    },
+    {
+      "H": 64,
+      "cost": 769,
+      "opt": 193,
+      "ratio": "769/193",
+      "read": 385,
+      "build": 384
+    },
+    {
+      "H": 256,
+      "cost": 6118,
+      "opt": 769,
+      "ratio": "6118/769",
+      "read": 3046,
+      "build": 3072
+    },
+    {
+      "H": 1024,
+      "cost": 46952,
+      "opt": 3073,
+      "ratio": "46952/3073",
+      "read": 23400,
+      "build": 23552
+    }
+  ],
+  "mature_and_all_mature": [
+    {
+      "n": 2,
+      "w": 4,
+      "cost": 39,
+      "opt": 25,
+      "ratio": "39/25",
+      "read": 15,
+      "build": 24
+    },
+    {
+      "n": 4,
+      "w": 6,
+      "cost": 210,
+      "opt": 88,
+      "ratio": "105/44",
+      "read": 90,
+      "build": 120
+    },
+    {
+      "n": 8,
+      "w": 10,
+      "cost": 1332,
+      "opt": 322,
+      "ratio": "666/161",
+      "read": 612,
+      "build": 720
+    },
+    {
+      "n": 16,
+      "w": 18,
+      "cost": 9384,
+      "opt": 1222,
+      "ratio": "4692/611",
+      "read": 4488,
+      "build": 4896
+    },
+    {
+      "n": 32,
+      "w": 34,
+      "cost": 70224,
+      "opt": 4750,
+      "ratio": "1848/125",
+      "read": 34320,
+      "build": 35904
+    }
+  ]
+}

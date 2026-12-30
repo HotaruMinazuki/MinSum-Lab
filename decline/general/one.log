@@ -1,0 +1,4 @@
+upper bounds 5465003/5700 793175809/1094400 404785409/547200
+exact small comparison {'regular': 160, 'paths': 200, 'cases': 50, 'steps': 249, 'fresh': 118, 'anchors': 108, 'queries': 68, 'two_queries': 176, 'noisy': 25, 'hits': 0, 'pairs': 0, 'discount': 72, 'end': 7}
+combined {'regular': 1596, 'paths': 284, 'cases': 92, 'steps': 3497, 'fresh': 2862, 'anchors': 899, 'queries': 2770, 'two_queries': 4052, 'noisy': 46, 'hits': 39, 'pairs': 275, 'discount': 134, 'end': 367, 'large': 2639, 'cost': 55, 'hit': 1}
+PASS

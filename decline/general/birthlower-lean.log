@@ -1,0 +1,8 @@
+'BirthLower.normal_R1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BirthLower.normal_R2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BirthLower.spike_R1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BirthLower.spike_R2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BirthLower.same_old' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BirthLower.proper_bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BirthLower.free_universe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BirthLower.zeroStepAccounting' depends on axioms: [propext, Quot.sound]

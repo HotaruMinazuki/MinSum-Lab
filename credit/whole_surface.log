@@ -1,0 +1,5 @@
+'Ticket.LSM.Surface.payload_weight' depends on axioms: [propext]
+'Ticket.LSM.Surface.snapshot' depends on axioms: [propext, Quot.sound]
+'Ticket.LSM.Surface.anchor' depends on axioms: [propext, Quot.sound]
+'Ticket.LSM.Surface.payload_unique' depends on axioms: [propext, Quot.sound]
+'Ticket.LSM.Surface.payload_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]

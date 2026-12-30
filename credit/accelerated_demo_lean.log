@@ -1,0 +1,5 @@
+[[], [[9]], [[9]], [[3, 9]], [[11], [3, 9]], [[11], [3, 9]], [[11, 3, 9]]]
+999999999999999999999999
+1000000000000000000000000
+[[], [[9]], [[9]], [[9, 3]], [[9, 3, 11]], [[9, 3, 11]], [[9, 3, 11]]]
+'Ticket.Machine.Raw.Fractional.Demo.tiny_guarantee' depends on axioms: [propext, Classical.choice, Quot.sound]

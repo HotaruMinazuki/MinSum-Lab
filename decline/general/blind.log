@@ -1,0 +1,4 @@
+upper bounds 1403341/702 2173853573/1123200 368156183/187200
+exact small comparison {'regular': 240, 'terminal': 164, 'selected': 0, 'others': 0, 'paths': 200, 'cases': 50, 'steps': 249, 'fresh': 128, 'anchors': 73, 'queries': 128, 'combined': 0, 'resets': 45, 'noisy': 25, 'hits': 0, 'pairs': 0, 'discount': 52, 'end': 4}
+combined {'regular': 1310, 'terminal': 9188, 'selected': 94, 'others': 214, 'paths': 294, 'cases': 92, 'steps': 6695, 'fresh': 5514, 'anchors': 622, 'queries': 5514, 'combined': 10, 'resets': 559, 'noisy': 45, 'hits': 6, 'pairs': 1332, 'discount': 90, 'end': 432, 'large': 19951, 'blocked': 308, 'hot': 1501, 'early': 118, 'packed_middle': 519, 'cool': 627, 'cost': 2, 'hit': 2}
+PASS

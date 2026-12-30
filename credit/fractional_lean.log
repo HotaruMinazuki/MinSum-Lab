@@ -1,0 +1,5 @@
+'Ticket.Machine.Raw.Fractional.resolution_grows' depends on axioms: [propext, Quot.sound]
+'Ticket.Machine.Raw.Fractional.stream_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Raw.Fractional.stream_causal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Raw.Fractional.five_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Raw.Fractional.five' depends on axioms: [propext, Classical.choice, Quot.sound]

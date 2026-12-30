@@ -1,0 +1,6 @@
+'Ticket.Machine.Guard.Removal.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Guard.Removal.nd' depends on axioms: [propext, Quot.sound]
+'Ticket.Machine.Guard.Removal.funds' depends on axioms: [propext, Quot.sound]
+'Ticket.Machine.Guard.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Guard.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Guard.by_directory' depends on axioms: [propext, Classical.choice, Quot.sound]

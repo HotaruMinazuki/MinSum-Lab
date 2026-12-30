@@ -1,0 +1,8 @@
+'Ticket.Dyadic.Quick.step_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Dyadic.Quick.simulate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Dyadic.Quick.raw_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Dyadic.Quick.projected_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Dyadic.Quick.raw_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Dyadic.Quick.projected_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Dyadic.Quick.raw_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Dyadic.Quick.projected_five' depends on axioms: [propext, Classical.choice, Quot.sound]

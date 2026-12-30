@@ -1,0 +1,28 @@
+{
+  "seed": 904,
+  "bound": "83/18",
+  "peak_dp_test_only": "38/25",
+  "events": {
+    "activations": 960,
+    "columns": 9734,
+    "prefixes": 1457,
+    "lossy_service": 1938,
+    "batched_runs": 47,
+    "batched_events": 98446,
+    "runs": 125,
+    "unrestricted_dp": 35,
+    "captured": 506,
+    "extended": 211,
+    "reuse": 173,
+    "solo": 48,
+    "lossy_activation": 157,
+    "overflow": 50,
+    "positive_rebate_runs": 104,
+    "packed": 146,
+    "repeat": 166,
+    "billed_terminal": 153,
+    "billed_extended_terminal": 73,
+    "simultaneous": 4,
+    "joined": 13
+  }
+}

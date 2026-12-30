@@ -1,0 +1,4 @@
+'Ticket.LSM.Descriptor.fees_from' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.LSM.Descriptor.whole_fees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.LSM.Descriptor.exact_fees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.LSM.Descriptor.input_le' depends on axioms: [propext, Classical.choice, Quot.sound]

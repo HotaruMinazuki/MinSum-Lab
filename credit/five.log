@@ -1,0 +1,5 @@
+arguments {'seed': 915773, 'depth': 5, 'random': 2500}
+fixed enumeration {'fixed': 7776, 'frozen_mature_prefix': 1682, 'intervals': 116695, 'overload': 1702, 'partial': 132, 'positive': 49225, 'prefixes': 38890, 'prepack': 9407, 'takeover': 14073, 'targeted': 1, 'trigger': 23713, 'zero_close': 4696, 'zero_residue': 1, 'zero_start': 5719}
+totals {'declining': 1875, 'fixed': 8401, 'frozen_mature_prefix': 5247, 'genuine_overlap': 296, 'intervals': 435671, 'overload': 3219, 'partial': 513, 'positive': 84613, 'prefixes': 74805, 'prepack': 20410, 'takeover': 32422, 'targeted': 1, 'trigger': 35261, 'zero_close': 6046, 'zero_residue': 101, 'zero_start': 7191}
+max normalized positive-part column 1 1.0
+PASSED

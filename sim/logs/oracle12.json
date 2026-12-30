@@ -1,0 +1,129 @@
+{
+  "seed": 19497,
+  "small": 1100,
+  "large": 1850,
+  "buckets": 15000,
+  "counts": {
+    "screen_hits": 7667,
+    "screen_cases": 15000,
+    "screen_queries": 465326,
+    "calls": 28591,
+    "max_calls": 6,
+    "screens": 7563,
+    "canceled": 8836814,
+    "cancellations": 2383,
+    "starts": 1276215,
+    "doubled": 5256,
+    "removals": 2495,
+    "overwritten": 2,
+    "premixed": 626371,
+    "peak_files": 8,
+    "skipped": 843691,
+    "cases": 3021,
+    "comparators": 11399,
+    "exact": 1168,
+    "approx_observations": 7238,
+    "frames": 22045,
+    "zero_rows": 11680,
+    "r2_exceptions": 3270,
+    "approx_traces": 756,
+    "service_payments": 4427589,
+    "old_payments": 12067
+  },
+  "largest_tested_ratio": "12/5",
+  "witness": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "sparse": [
+    {
+      "mode": "sum",
+      "m": 2048,
+      "calls": 232711,
+      "max_calls": 172,
+      "cancellations": 0,
+      "doubled": 945,
+      "peak_files": 427,
+      "overwritten": 0
+    },
+    {
+      "mode": "cap",
+      "m": 2048,
+      "calls": 12264,
+      "max_calls": 14,
+      "cancellations": 410,
+      "doubled": 89,
+      "peak_files": 128,
+      "overwritten": 2
+    },
+    {
+      "mode": "obsolescence",
+      "m": 2048,
+      "calls": 11390,
+      "max_calls": 14,
+      "cancellations": 157,
+      "doubled": 205,
+      "peak_files": 444,
+      "overwritten": 0
+    },
+    {
+      "mode": "full_discount",
+      "m": 2048,
+      "calls": 7165,
+      "max_calls": 4,
+      "cancellations": 1023,
+      "doubled": 1023,
+      "peak_files": 3,
+      "overwritten": 0
+    },
+    {
+      "mode": "balanced",
+      "m": 2048,
+      "calls": 483329,
+      "max_calls": 435,
+      "cancellations": 0,
+      "doubled": 0,
+      "peak_files": 2048,
+      "overwritten": 0
+    }
+  ],
+  "scope": "Finite checks. Exact frame OPT for the small cases only."
+}

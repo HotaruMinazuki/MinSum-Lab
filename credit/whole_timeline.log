@@ -1,0 +1,6 @@
+'Ticket.Machine.Whole.Runs.until' depends on axioms: [propext]
+'Ticket.Machine.Whole.Runs.across' depends on axioms: [propext, Quot.sound]
+'Ticket.Machine.Whole.Runs.partition' depends on axioms: [propext, Quot.sound]
+'Ticket.Machine.Whole.Reaches.old' depends on axioms: [propext, Quot.sound]
+'Ticket.Machine.Whole.Reaches.fresh' depends on axioms: [propext, Quot.sound]
+'Ticket.Machine.Whole.Reaches.assembled' depends on axioms: [propext, Quot.sound]

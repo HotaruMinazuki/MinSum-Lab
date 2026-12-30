@@ -1,0 +1,285 @@
+{
+  "status": "PROVED for finite inputs only",
+  "python": "3.13.5",
+  "seed": 302911,
+  "counts": {
+    "static_complete": 5461,
+    "uniform_prefixes": 75,
+    "pieces_checked": 14859,
+    "dynamic_trajectories": 2137,
+    "dynamic_prefixes": 9958,
+    "root_prefix_consistency": 5549,
+    "interval_comparisons": 1709,
+    "all_cover_comparisons": 1131,
+    "dynamic_complete": 1137,
+    "tight_roots_checked": 26108,
+    "suffix_consistency": 4521,
+    "live_mass_checks": 15650,
+    "lower_not_exact": 118,
+    "rounding_not_optimal": 301,
+    "dynamic_random": 1000
+  },
+  "disprovals": {
+    "mixed_difference_violates_constraint": {
+      "status": "DISPROVED",
+      "input": "[Decay(size=1, drops=((4, 0),)), 1, 3, 4]",
+      "true_F": [
+        [
+          0,
+          2,
+          5,
+          10,
+          17
+        ],
+        [
+          0,
+          0,
+          2,
+          7,
+          13
+        ],
+        [
+          0,
+          0,
+          0,
+          4,
+          10
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          5
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "invalid_mixed_y": [
+        [
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          4
+        ],
+        [
+          1,
+          0,
+          1,
+          5
+        ]
+      ],
+      "valid_y": [
+        [
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          4
+        ],
+        [
+          0,
+          0,
+          1,
+          5
+        ]
+      ],
+      "lower": 16,
+      "rounded": 17,
+      "loss": 1
+    },
+    "mixed_difference_negative": {
+      "status": "DISPROVED",
+      "input": "[Decay(size=4, drops=((4, 0),)), Decay(size=1, drops=((5, 0),)), 2, Decay(size=2, drops=((7, 0),)), 2, Decay(size=4, drops=((7, 0),)), 0]",
+      "true_F": [
+        [
+          0,
+          5,
+          8,
+          13,
+          17,
+          22,
+          30,
+          32
+        ],
+        [
+          0,
+          0,
+          2,
+          6,
+          10,
+          15,
+          23,
+          25
+        ],
+        [
+          0,
+          0,
+          0,
+          3,
+          7,
+          12,
+          19,
+          22
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          3,
+          7,
+          14,
+          16
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          9,
+          11
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5,
+          6
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "invalid_mixed_y": [
+        [
+          5
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          1,
+          3
+        ],
+        [
+          0,
+          0,
+          1,
+          3
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          3
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          1,
+          5
+        ],
+        [
+          0,
+          -1,
+          1,
+          0,
+          1,
+          0,
+          1
+        ]
+      ],
+      "valid_y": [
+        [
+          5
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          1,
+          3
+        ],
+        [
+          0,
+          0,
+          1,
+          3
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          3
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          5
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1
+        ]
+      ],
+      "lower": 32,
+      "rounded": 33,
+      "loss": 11
+    }
+  }
+}

@@ -1,0 +1,3 @@
+'Ticket.LSM.Guarded.recovers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.LSM.Guarded.ledger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.LSM.Guarded.projected' depends on axioms: [propext, Classical.choice, Quot.sound]

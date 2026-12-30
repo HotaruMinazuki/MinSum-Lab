@@ -1,0 +1,17 @@
+{
+  "seed": 11017,
+  "peak": 37,
+  "cases": 1611,
+  "ranks": 192000,
+  "orders": 9,
+  "pure": 6,
+  "prefixes": 10828,
+  "dual_intervals": 155738,
+  "kv": 75,
+  "declining": 75,
+  "kv_gets": 719,
+  "exact": 1615,
+  "max_ratio": 3.0622219156348085,
+  "one_strict": 1268,
+  "two_strict": 2730
+}

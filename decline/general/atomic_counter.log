@@ -1,0 +1,6 @@
+FileScreen last row (0, 7, 5, 8, 0, 7, 5, 8, 5, 8, 5, 8, 5, 8, 5, 8)
+packet 5 snapshot {0: 4} post-fee 7 reserve 135/14 proposed larger reserve 45/4
+Atomic last row (0, 7, 5, 8, 0, 7, 5, 8, 5, 8, 5, 8, 5, 8, 5, 8)
+packet 8 snapshot {} post-fee 0 reserve 45/4 proposed larger reserve 45/4
+{'real_episodes': 3346, 'two_contacts': 99, 'old_contacts': 2687, 'old_price_tight': 0, 'rents': 0, 'archive_guard': 0, 'archive_spare': 0, 'paths': 545, 'cases': 1, 'canceled': 3, 'paid_inputs_to_packet': 1, 'packs': 1, 'empty_packs': 2, 'advanced_trigger': 0, 'zero_repack': 0, 'replaced': 0, 'immediate': 0, 'partial_life': 0}
+PASS

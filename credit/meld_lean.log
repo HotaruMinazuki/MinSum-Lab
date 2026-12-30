@@ -1,0 +1,3 @@
+'Ticket.Machine.Leftist.join_perm' depends on axioms: [propext, Quot.sound]
+'Ticket.Machine.Leftist.join_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Leftist.comparisons' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,282 @@
+{
+  "seeds": [
+    904,
+    877,
+    499
+  ],
+  "factor": 4,
+  "observed_dp_peak": "7/3",
+  "stats": {
+    "unrestricted_dp": 292,
+    "positive": 3601,
+    "solo": 1811,
+    "events": 3694,
+    "columns": 31531,
+    "prefixes": 5134,
+    "swallowed_solo": 870,
+    "gap": 758,
+    "fired_gap": 230,
+    "extra_receipt": 56,
+    "loss_gap": 74,
+    "archived": 376,
+    "fired_solo": 781,
+    "runs": 526,
+    "positive_transition": 38,
+    "positive_G": 206,
+    "positive_J": 61,
+    "positive_drop": 221,
+    "positive_E": 408,
+    "positive_extra": 55,
+    "direct": 741,
+    "fired_direct": 430,
+    "loss_direct": 54,
+    "swallowed_gap": 271,
+    "packs": 412,
+    "early": 31,
+    "partial_early": 29,
+    "fired_early": 21,
+    "early_loss": 9,
+    "swallowed_early": 5,
+    "whole": 151,
+    "fired_whole": 47,
+    "park": 147,
+    "hold_one": 5,
+    "fired_hold_one": 4,
+    "loss_hold_one": 3,
+    "reset": 2,
+    "swallowed_hold_one": 1,
+    "hold_two": 9,
+    "fired_hold_two": 7,
+    "loss_hold_two": 6,
+    "swallowed_hold_two": 1,
+    "loss_solo": 98,
+    "swallowed_direct": 166,
+    "loss_whole": 31,
+    "park_pack": 18,
+    "swallowed_whole": 33
+  },
+  "fields": "s mode f D p b c U credit",
+  "receipts": "mode f nominal surviving delay K d",
+  "examples": {
+    "prior_completed": {
+      "steps": 16,
+      "alg": "46",
+      "events": [],
+      "receipts": [
+        [
+          "gap",
+          "6",
+          "5",
+          "0",
+          "5",
+          "4",
+          "5"
+        ]
+      ],
+      "paid": "1",
+      "expired": "5",
+      "drop": "5",
+      "bridge": "5"
+    },
+    "early_loss_0_0": {
+      "steps": 19,
+      "alg": "573/10",
+      "events": [
+        [
+          "2",
+          "early",
+          "4",
+          "13/2",
+          "29/10",
+          "4",
+          "3",
+          "39/10",
+          "31/2"
+        ]
+      ],
+      "receipts": [
+        [
+          "early",
+          "4",
+          "39/10",
+          "0",
+          "15/2",
+          "27/2",
+          "39/10"
+        ]
+      ],
+      "paid": "0",
+      "expired": "69/10",
+      "drop": "39/10",
+      "bridge": "0"
+    },
+    "early_loss_2_1/2": {
+      "steps": 19,
+      "alg": "573/10",
+      "events": [
+        [
+          "2",
+          "early",
+          "4",
+          "13/2",
+          "29/10",
+          "4",
+          "3",
+          "39/10",
+          "31/2"
+        ]
+      ],
+      "receipts": [
+        [
+          "early",
+          "4",
+          "39/10",
+          "5/2",
+          "15/2",
+          "27/2",
+          "7/5"
+        ]
+      ],
+      "paid": "0",
+      "expired": "22/5",
+      "drop": "7/5",
+      "bridge": "0"
+    },
+    "interrupted_after_loss": {
+      "steps": 19,
+      "alg": "434/5",
+      "events": [
+        [
+          "2",
+          "early",
+          "4",
+          "13/2",
+          "29/10",
+          "4",
+          "3",
+          "39/10",
+          "31/2"
+        ]
+      ],
+      "receipts": [],
+      "paid": "0",
+      "expired": "39/10",
+      "drop": "0",
+      "bridge": "0"
+    },
+    "one_survives_0": {
+      "steps": 24,
+      "alg": "333",
+      "events": [
+        [
+          "5",
+          "hold_one",
+          "20",
+          "88",
+          "69",
+          "20",
+          "15",
+          "74",
+          "93"
+        ]
+      ],
+      "receipts": [
+        [
+          "hold_one",
+          "20",
+          "69",
+          "0",
+          "73",
+          "63",
+          "69"
+        ],
+        [
+          "reset",
+          "20",
+          "69",
+          "0",
+          "73",
+          "63",
+          "69"
+        ]
+      ],
+      "paid": "0",
+      "expired": "69",
+      "drop": "69",
+      "bridge": "0"
+    },
+    "one_survives_1/5": {
+      "steps": 24,
+      "alg": "1734/5",
+      "events": [
+        [
+          "5",
+          "hold_one",
+          "20",
+          "88",
+          "69",
+          "20",
+          "15",
+          "74",
+          "93"
+        ]
+      ],
+      "receipts": [
+        [
+          "hold_one",
+          "20",
+          "69",
+          "69/5",
+          "73",
+          "63",
+          "276/5"
+        ],
+        [
+          "reset",
+          "20",
+          "69",
+          "69/5",
+          "73",
+          "63",
+          "276/5"
+        ]
+      ],
+      "paid": "0",
+      "expired": "276/5",
+      "drop": "276/5",
+      "bridge": "0"
+    },
+    "two_survive_0_1": {
+      "steps": 19,
+      "alg": "551/5",
+      "events": [
+        [
+          "2",
+          "hold_two",
+          "31/2",
+          "59/2",
+          "71/5",
+          "31/2",
+          "3",
+          "267/10",
+          "42"
+        ]
+      ],
+      "receipts": [
+        [
+          "hold_two",
+          "31/2",
+          "297/10",
+          "1",
+          "16",
+          "15",
+          "287/10"
+        ]
+      ],
+      "paid": "0",
+      "expired": "287/10",
+      "drop": "287/10",
+      "bridge": "0"
+    }
+  }
+}

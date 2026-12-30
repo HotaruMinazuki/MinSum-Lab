@@ -1,0 +1,6 @@
+'Ticket.Machine.Leftist.Trace.regrid_credit' depends on axioms: [propext, Quot.sound]
+'Ticket.Machine.Leftist.Trace.round_bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Leftist.Trace.audit_bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Leftist.Trace.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Leftist.Trace.nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Leftist.Trace.comparisons' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,15 @@
+'RepresentativeChecks.olderSurvives' depends on axioms: [propext, Quot.sound]
+'RepresentativeChecks.gridCovers' does not depend on any axioms
+'RepresentativeChecks.supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepresentativeChecks.singleForbidden' depends on axioms: [propext, Quot.sound]
+'RepresentativeChecks.neighbor' depends on axioms: [propext, Quot.sound]
+'RepresentativeChecks.compareCost' depends on axioms: [propext, Quot.sound]
+'RepresentativeChecks.directCost' depends on axioms: [propext, Quot.sound]
+'RepresentativeChecks.giant' depends on axioms: [propext, Quot.sound]
+'RepresentativeChecks.giantSum' depends on axioms: [propext, Quot.sound]
+'RepresentativeChecks.billed' depends on axioms: [propext, Quot.sound]
+'RepresentativeChecks.coefficient' depends on axioms: [propext, Quot.sound]
+'RepresentativeChecks.weakWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepresentativeChecks.strongWindow' depends on axioms: [propext, Quot.sound]
+'RepresentativeChecks.powers' does not depend on any axioms
+'RepresentativeChecks.callCount' depends on axioms: [propext, Quot.sound]

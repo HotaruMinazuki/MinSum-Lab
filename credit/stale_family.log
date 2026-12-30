@@ -1,0 +1,6 @@
+{'extensions': 0, 'batches': 7, 'stale_rewrites': 2, 'last': 24, 'initial_writes': 71, 'actual_writes': 142}
+{'extensions': 1, 'batches': 9, 'stale_rewrites': 3, 'last': 56, 'initial_writes': 119, 'actual_writes': 270}
+{'extensions': 2, 'batches': 11, 'stale_rewrites': 4, 'last': 97, 'initial_writes': 236, 'actual_writes': 545}
+{'extensions': 8, 'batches': 23, 'stale_rewrites': 10, 'last': 5023, 'initial_writes': 14978, 'actual_writes': 34955}
+{'extensions': 128, 'batches': 263, 'stale_rewrites': 130, 'last': 6635506154958300037535804844919480123663, 'initial_writes': 19906518464874900112607414534758440370178, 'actual_writes': 46448543084708100262750633914436360863995}
+PASSED

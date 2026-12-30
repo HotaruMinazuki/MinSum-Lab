@@ -1,0 +1,3 @@
+[[[9]], [[9]], [[9, 5, 3]], [[9, 5, 3]], [[7], [9, 5, 3]], [[7], [9, 5, 3]]]
+[[[9]], [[9]], [[9, 5, 3]], [[9, 5, 3]], [[13], [9, 5, 3]], [[13, 21], [9, 5, 3]], [[13, 21, 9, 5, 3]]]
+'Ticket.Machine.Raw.Demo.different_grids' depends on axioms: [propext, Classical.choice, Quot.sound]

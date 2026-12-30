@@ -1,0 +1,55 @@
+{
+  "cases": 57200,
+  "runs": 398243,
+  "general_cover_dp": 931,
+  "compressed_vs_explicit": 1706,
+  "max_ratio": "2",
+  "cuts": 1305368,
+  "max_repeats": 23945242826029513411849172299223580994042798784118783,
+  "absorbed_pools": 135296,
+  "immediate_secondary": 1,
+  "parameters": {
+    "depth": 6,
+    "random": 1200,
+    "seed": 937
+  },
+  "failed_eager_equal": {
+    "weights": [
+      3,
+      13,
+      null,
+      null,
+      8
+    ],
+    "witnesses": [
+      [
+        3,
+        4
+      ],
+      [
+        1,
+        8
+      ]
+    ],
+    "service": [
+      [
+        "9",
+        "17"
+      ],
+      [
+        "12",
+        "20"
+      ]
+    ]
+  },
+  "case": [
+    0,
+    1,
+    3,
+    null,
+    null,
+    null
+  ],
+  "alg": "22",
+  "opt": "11"
+}

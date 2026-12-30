@@ -1,0 +1,283 @@
+{
+  "retrieved_utc": "2026-12-30T18:06:36.811440+00:00",
+  "seed_openalex": {
+    "10.1145/3672614": {
+      "id": "https://openalex.org/W3095586412",
+      "title": "Competitive Data-Structure Dynamization",
+      "publication_date": "2021-01-07",
+      "doi": "https://doi.org/10.1145/3672614",
+      "cited_by_count": 4
+    },
+    "10.1137/1.9781611976465.135": {
+      "id": "https://openalex.org/W3095586412",
+      "title": "Competitive Data-Structure Dynamization",
+      "publication_date": "2021-01-07",
+      "doi": "https://doi.org/10.1145/3672614",
+      "cited_by_count": 4
+    },
+    "10.48550/arXiv.2011.02615": {
+      "id": "https://openalex.org/W3095586412",
+      "title": "Competitive Data-Structure Dynamization",
+      "publication_date": "2021-01-07",
+      "doi": "https://doi.org/10.1145/3672614",
+      "cited_by_count": 4
+    },
+    "10.48550/arXiv.1407.3008": {
+      "id": "https://openalex.org/W2305400941",
+      "title": "Bigtable Merge Compaction",
+      "publication_date": "2014-07-11",
+      "doi": "https://doi.org/10.48550/arxiv.1407.3008",
+      "cited_by_count": 14
+    }
+  },
+  "openalex": {
+    "W3095586412": {
+      "index_total": 4,
+      "records": [
+        {
+          "id": "https://openalex.org/W4411403456",
+          "title": "How to Grow an LSM-tree? Towards Bridging the Gap Between Theory and Practice",
+          "publication_date": "2025-06-17",
+          "doi": "https://doi.org/10.1145/3725310",
+          "cited_by_count": 14
+        },
+        {
+          "id": "https://openalex.org/W4391110108",
+          "title": "Efficient dynamic data structures for reachability queries on large temporal graphs",
+          "publication_date": "2023-07-21",
+          "doi": "https://doi.org/10.14393/ufu.te.2023.460",
+          "cited_by_count": 0
+        },
+        {
+          "id": "https://openalex.org/W7131650469",
+          "title": "On the complexity of enumerating solution parts",
+          "publication_date": "2026-01-01",
+          "doi": "https://doi.org/10.25932/publishup-69698",
+          "cited_by_count": 0
+        },
+        {
+          "id": "https://openalex.org/W7202136021",
+          "title": "The Price of Order in the Logarithmic Method",
+          "publication_date": "2026-07-26",
+          "doi": "https://doi.org/10.48550/arxiv.2608.06388",
+          "cited_by_count": 0
+        }
+      ]
+    },
+    "W2305400941": {
+      "index_total": 13,
+      "records": [
+        {
+          "id": "https://openalex.org/W2963379900",
+          "title": "LSM-based storage techniques: a survey",
+          "publication_date": "2019-07-19",
+          "doi": "https://doi.org/10.1007/s00778-019-00555-y",
+          "cited_by_count": 285
+        },
+        {
+          "id": "https://openalex.org/W4313065965",
+          "title": "Spooky: granulating LSM-tree compactions correctly",
+          "publication_date": "2022-07-01",
+          "doi": "https://doi.org/10.14778/3551793.3551853",
+          "cited_by_count": 77
+        },
+        {
+          "id": "https://openalex.org/W4411403456",
+          "title": "How to Grow an LSM-tree? Towards Bridging the Gap Between Theory and Practice",
+          "publication_date": "2025-06-17",
+          "doi": "https://doi.org/10.1145/3725310",
+          "cited_by_count": 14
+        },
+        {
+          "id": "https://openalex.org/W4366783075",
+          "title": "Comparison of LSM indexing techniques for storing spatial data",
+          "publication_date": "2023-04-23",
+          "doi": "https://doi.org/10.1186/s40537-023-00734-3",
+          "cited_by_count": 15
+        },
+        {
+          "id": "https://openalex.org/W1549020781",
+          "title": "Fast Compaction Algorithms for NoSQL Databases",
+          "publication_date": "2015-06-01",
+          "doi": "https://doi.org/10.1109/icdcs.2015.53",
+          "cited_by_count": 15
+        },
+        {
+          "id": "https://openalex.org/W3137302028",
+          "title": "Comprehensive Comparison of LSM Architectures for Spatial Data",
+          "publication_date": "2020-12-10",
+          "doi": "https://doi.org/10.1109/bigdata50022.2020.9377919",
+          "cited_by_count": 14
+        },
+        {
+          "id": "https://openalex.org/W3132179396",
+          "title": "Comparison and evaluation of state-of-the-art LSM merge policies",
+          "publication_date": "2021-02-13",
+          "doi": "https://doi.org/10.1007/s00778-020-00638-1",
+          "cited_by_count": 13
+        },
+        {
+          "id": "https://openalex.org/W3006802464",
+          "title": "Experimental Evaluation of Bounded-Depth LSM Merge Policies",
+          "publication_date": "2019-12-01",
+          "doi": "https://doi.org/10.1109/bigdata47090.2019.9006240",
+          "cited_by_count": 11
+        },
+        {
+          "id": "https://openalex.org/W3185533082",
+          "title": "SFM: Mitigating Read/Write Amplification Problem of LSM-Tree-Based Key-Value Stores",
+          "publication_date": "2021-01-01",
+          "doi": "https://doi.org/10.1109/access.2021.3098736",
+          "cited_by_count": 10
+        },
+        {
+          "id": "https://openalex.org/W2906851321",
+          "title": "A BAD Thesis: The Vision, Creation, and Evaluation of a Big Active Data Platform",
+          "publication_date": "2018-01-01",
+          "doi": null,
+          "cited_by_count": 2
+        },
+        {
+          "id": "https://openalex.org/W3174584607",
+          "title": "On Optimizing LSM-based Storage for Big Data Management Systems",
+          "publication_date": "2020-01-01",
+          "doi": null,
+          "cited_by_count": 1
+        },
+        {
+          "id": "https://openalex.org/W2921632415",
+          "title": "Efficient data reconfiguration for today's cloud systems",
+          "publication_date": "2018-11-12",
+          "doi": null,
+          "cited_by_count": 0
+        },
+        {
+          "id": "https://openalex.org/W7127055906",
+          "title": "Effective and adaptive LSM-tree designs for massive data storage",
+          "publication_date": "2025-01-01",
+          "doi": "https://doi.org/10.32657/10356/205533",
+          "cited_by_count": 0
+        }
+      ]
+    }
+  },
+  "semantic_scholar": {
+    "10.1145/3672614": {
+      "source": {
+        "paperId": "38cb5725a735c6d67bdc77168ed1fa8e1f339508",
+        "title": "Competitive Data-Structure Dynamization",
+        "year": 2020,
+        "externalIds": {
+          "DBLP": "conf/soda/MathieuRYY21",
+          "MAG": "3095586412",
+          "ArXiv": "2011.02615",
+          "DOI": "10.1145/3672614",
+          "CorpusId": 226254240
+        },
+        "citationCount": 6
+      },
+      "records": [
+        {
+          "paperId": "e10c5a1a536a79260958481a3bf9552f067da6bb",
+          "title": "The Price of Order in the Logarithmic Method",
+          "year": 2026,
+          "externalIds": {
+            "ArXiv": "2608.06388",
+            "DBLP": "journals/corr/abs-2608-06388",
+            "DOI": "10.48550/arXiv.2608.06388",
+            "CorpusId": 290978916
+          },
+          "citationCount": null
+        },
+        {
+          "paperId": "72ccd1df5d2bd806205c1904e575078486cc627b",
+          "title": "How to Grow an LSM-tree? Towards Bridging the Gap Between Theory and Practice",
+          "year": 2025,
+          "externalIds": {
+            "DBLP": "journals/corr/abs-2504-17178",
+            "ArXiv": "2504.17178",
+            "DOI": "10.1145/3725310",
+            "CorpusId": 278032977
+          },
+          "citationCount": null
+        },
+        {
+          "paperId": "cc50dfbd0152ee153e786f245f26255a5da0fa44",
+          "title": "Retroactive data structure for protein–protein interaction in lung cancer using Dijkstra algorithm",
+          "year": 2023,
+          "externalIds": {
+            "DOI": "10.1007/s41870-023-01557-4",
+            "CorpusId": 266507698
+          },
+          "citationCount": null
+        },
+        {
+          "paperId": "6dca4588fc5d0d8b84ac6b312a2f6f49c0b85276",
+          "title": "SWAT: A System-Wide Approach to Tunable Leakage Mitigation in Encrypted Data Stores",
+          "year": 2023,
+          "externalIds": {
+            "DBLP": "journals/pvldb/ZhengXWWHQLR24",
+            "ArXiv": "2306.16851",
+            "DOI": "10.14778/3675034.3675038",
+            "CorpusId": 259287543
+          },
+          "citationCount": null
+        },
+        {
+          "paperId": "659ed8f917a504831e0e4d5e69eef79060b2cee5",
+          "title": "SIGACT News Online Algorithms Column 38",
+          "year": 2021,
+          "externalIds": {
+            "DBLP": "journals/sigact/HohneSS21",
+            "DOI": "10.1145/3510382.3510396",
+            "CorpusId": 245652466
+          },
+          "citationCount": null
+        },
+        {
+          "paperId": "d365f90f59c94d7227ed2ca35cfce272fcadde4b",
+          "title": "Perfectly Secure Distributed ORAM in Linear Space",
+          "year": 2026,
+          "externalIds": {
+            "CorpusId": 298653643
+          },
+          "citationCount": null
+        }
+      ]
+    }
+  },
+  "requests": [
+    {
+      "url": "https://api.openalex.org/works/https://doi.org/10.1145/3672614",
+      "status": 200
+    },
+    {
+      "url": "https://api.openalex.org/works?filter=cites%3AW3095586412&per-page=100",
+      "status": 200
+    },
+    {
+      "url": "https://api.openalex.org/works/https://doi.org/10.1137/1.9781611976465.135",
+      "status": 200
+    },
+    {
+      "url": "https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2011.02615",
+      "status": 200
+    },
+    {
+      "url": "https://api.openalex.org/works/https://doi.org/10.48550/arXiv.1407.3008",
+      "status": 200
+    },
+    {
+      "url": "https://api.openalex.org/works?filter=cites%3AW2305400941&per-page=100",
+      "status": 200
+    },
+    {
+      "url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1145/3672614?fields=title%2Cyear%2CexternalIds%2CcitationCount%2Ccitations.title%2Ccitations.year%2Ccitations.externalIds",
+      "status": 200
+    },
+    {
+      "url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1137/1.9781611976465.135?fields=title%2Cyear%2CexternalIds%2CcitationCount%2Ccitations.title%2Ccitations.year%2Ccitations.externalIds",
+      "status": 404
+    }
+  ]
+}

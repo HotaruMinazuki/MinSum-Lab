@@ -1,0 +1,4 @@
+'Ticket.Dyadic.Trace.grid_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Dyadic.Trace.grid_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Dyadic.Trace.grid_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Dyadic.Trace.controller' depends on axioms: [propext, Classical.choice, Quot.sound]

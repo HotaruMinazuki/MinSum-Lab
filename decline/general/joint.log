@@ -1,0 +1,2 @@
+{'real_episodes': 25183, 'two_contacts': 1778, 'old_contacts': 5679, 'old_price_tight': 0, 'retired_normal': 76652, 'rents': 21677, 'archive_guard': 68, 'archive_spare': 120, 'paths': 3996, 'groups': 5101, 'joint_groups': 7, 'strict_subadditive_groups': 3, 'cases': 367, 'canceled': 432, 'paid_inputs_to_packet': 126, 'packs': 70, 'empty_packs': 0, 'advanced_trigger': 0, 'zero_repack': 0, 'replaced': 0, 'immediate': 55, 'partial_life': 0, 'non_xos': 91, 'relaxed_frames': 2363}
+PASS

@@ -1,0 +1,11 @@
+all-collision repeated-key random input traces 800
+input_winners 13648
+index_rows 20098
+ram_candidates 18834
+false_probes 12221
+point_probes 18834
+trie_adds 12221
+trie_removes 7755
+exact_invalidations 6613
+rehash_probes 0
+all-collision differential checks passed

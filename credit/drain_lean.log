@@ -1,0 +1,4 @@
+'Ticket.Machine.Leftist.drain_ranked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Leftist.first_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Leftist.consume_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Leftist.due_eq' depends on axioms: [propext, Classical.choice, Quot.sound]

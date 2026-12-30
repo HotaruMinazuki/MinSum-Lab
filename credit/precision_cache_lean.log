@@ -1,0 +1,3 @@
+'Ticket.Dyadic.Cached.refresh_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Dyadic.Cached.ready_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Dyadic.Cached.price_eq' depends on axioms: [propext, Classical.choice, Quot.sound]

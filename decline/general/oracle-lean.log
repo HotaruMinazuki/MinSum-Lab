@@ -1,0 +1,8 @@
+'HiddenSubset.cheap_union' does not depend on any axioms
+'HiddenSubset.subadditive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HiddenSubset.one_guess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HiddenSubset.suffix_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HiddenSubset.offline_step' depends on axioms: [propext, Quot.sound]
+'HiddenSubset.twice' depends on axioms: [propext, Quot.sound]
+'HiddenSubset.test_sum' depends on axioms: [propext, Quot.sound]
+'HiddenSubset.probe_sum' depends on axioms: [propext, Quot.sound]

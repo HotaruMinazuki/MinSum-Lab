@@ -1,0 +1,3 @@
+'Ticket.Machine.Guard.accepted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Guard.basic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Guard.saved' depends on axioms: [propext, Classical.choice, Quot.sound]

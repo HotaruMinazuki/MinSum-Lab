@@ -1,0 +1,5 @@
+arguments {'random': 4000, 'seed': 811099}
+seed stale charge 27 initial 121
+audited 4001 {'columns': 537563, 'distinct_gain': 72, 'fused': 162, 'prefixes': 58340, 'repeat': 3, 'stale': 1414}
+max unresolved disjoint intervals 7
+PASSED

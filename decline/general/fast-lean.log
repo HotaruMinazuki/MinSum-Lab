@@ -1,0 +1,6 @@
+'RenewalCycles.first_two' depends on axioms: [propext, Quot.sound]
+'RenewalCycles.block' depends on axioms: [propext, Quot.sound]
+'RenewalCycles.impossible' depends on axioms: [propext, Quot.sound]
+'RenewalCycles.jump_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RenewalCycles.overdue' depends on axioms: [propext, Quot.sound]
+'RenewalCycles.structural' depends on axioms: [propext, Quot.sound]

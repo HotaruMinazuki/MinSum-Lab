@@ -1,0 +1,5 @@
+'Ticket.Machine.Jump.measured_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Raw.Fractional.timed_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Raw.Fractional.timed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Raw.Fractional.linear_rounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Raw.Fractional.timed_five' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,6 @@
+'Ticket.Machine.Leftist.View.expose_perm' depends on axioms: [propext, Quot.sound]
+'Ticket.Machine.Leftist.View.expose_visits' depends on axioms: [propext, Quot.sound]
+'Ticket.Machine.Leftist.View.Reorder.score' depends on axioms: [propext, Quot.sound]
+'Ticket.Machine.Leftist.View.Reorder.covers' depends on axioms: [propext, Quot.sound]
+'Ticket.Machine.Leftist.View.online_perm' depends on axioms: [propext, Quot.sound]
+'Ticket.Machine.Leftist.View.five' depends on axioms: [propext, Classical.choice, Quot.sound]

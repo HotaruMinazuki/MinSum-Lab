@@ -1,0 +1,2 @@
+'Ticket.Machine.Guard.tick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Guard.Step.amortized' depends on axioms: [propext, Quot.sound]

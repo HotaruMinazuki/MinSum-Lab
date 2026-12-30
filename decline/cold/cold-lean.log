@@ -1,0 +1,7 @@
+'Cold.once' depends on axioms: [propext, Quot.sound]
+'Cold.release' depends on axioms: [propext, Quot.sound]
+'Cold.account' depends on axioms: [propext, Quot.sound]
+'Cold.three_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cold.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cold.all_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cold.events' depends on axioms: [propext, Quot.sound]

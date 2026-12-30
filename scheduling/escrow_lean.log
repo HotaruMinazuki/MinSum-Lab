@@ -1,0 +1,6 @@
+'EscrowAudit.pass_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EscrowAudit.terminal_marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EscrowAudit.trigger_marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EscrowAudit.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EscrowAudit.smoothed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EscrowAudit.fractional' depends on axioms: [propext, Classical.choice, Quot.sound]

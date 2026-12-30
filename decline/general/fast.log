@@ -1,0 +1,5 @@
+reference comparisons {'steps': 3467, 'cases': 412, 'explicit': 6825, 'skipped': 15131, 'events': 21956, 'jumps': 509, 'structural': 909, 'held_head': 14, 'cycle_1': 189, 'cycle_2': 115, 'longest': 16, 'table_peak': 7, 'cycle_3': 115, 'cycle_4': 84, 'cycle_5': 6}
+tiny steps 7 explicit 84 skipped 37675827739830892180 jump sizes {1: 1, 2: 1, 3: 2, 4: 2, 5: 1} held heads 0
+tiny steps 6 explicit 40 skipped 53593057406687056427259002289726723686042771479840578985380813499939541723387224815422579755845360910 jump sizes {1: 3, 2: 5} held heads 0
+tiny steps 5 explicit 28 skipped 38788547941519503102374440079174847051610080337873167922137259694667382985700 jump sizes {1: 2, 2: 2, 3: 2} held heads 0
+PASS

@@ -1,0 +1,3 @@
+'Ticket.Machine.Stack.wake_spec' does not depend on any axioms
+'Ticket.Machine.Stack.wake_before' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Stack.adopt_spec' depends on axioms: [propext, Quot.sound]

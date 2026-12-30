@@ -1,0 +1,32 @@
+fixed/random 263 4000 prefixes 51956
+repeat with other seed/epsilon 533
+batches 37587
+built_runs 39337
+events 47443
+exact_invalidations 32975
+expiration_pops 19659
+expiration_updates 18255
+expiry_entries 31580
+false_probes 3987
+hash_rows 2073228
+index_rows 101866
+input_winners 69224
+issued 762383/2
+live 1420697/4
+logical_read 127230
+logical_writes 1732891/4
+point_probes 36962
+ram_candidates 36962
+ram_filter_queries 155403
+raw_inputs 93455
+retag_base 8078
+retired_bytes 1034933/8
+retired_rows 52285
+retired_runs 26682
+reuse 8078
+seed_words 292699
+differential and accounting checks passed
+cpu-family 4 filter lookups 24 feasible cost 26
+cpu-family 16 filter lookups 1920 feasible cost 392
+cpu-family 64 filter lookups 129024 feasible cost 6176
+all-collision 64 keys, candidates 2016 false probes without/with memo 2016 63 peak memo 63

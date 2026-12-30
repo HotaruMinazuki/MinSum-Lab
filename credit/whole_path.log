@@ -1,0 +1,6 @@
+'Ticket.Machine.Whole.permutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Whole.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Whole.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Whole.rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Whole.heap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Whole.view' depends on axioms: [propext, Classical.choice, Quot.sound]

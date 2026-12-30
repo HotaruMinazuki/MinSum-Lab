@@ -1,0 +1,8 @@
+Q 6784127263073/2675411255296 2.535732497067044
+C_B 6834777433596675889/569740866165932032 11.996291365917408
+C_R 1 12092202460737090843223/1020975632169350201344 11.843771858730655
+C_R 4 3058933196710655259223/255243908042337550336 11.984353398175
+boundaries and geometric grids 2800
+dense exact comparison {'direct': 207, 'unclosed': 147, 'allocated_parts': 210, 'atoms': 210, 'paths': 220, 'calls': 303, 'empty_calls': 5, 'issued': 36514, 'pairs': 1, 'skipped': 27509, 'hits': 12, 'twin': 0, 'ghosts': 10, 'drops': 42, 'stale': 10, 'rounds': 88, 'expansions': 76, 'handoffs': 75, 'singleton': 10, 'strong': 11, 'representatives': 77, 'grid': 106, 'adjacent': 0, 'steps': 274, 'inputs': 131, 'cases': 55, 'noisy': 27, 'peak_calls': 5, 'grid_bill': 3}
+combined {'direct': 492, 'unclosed': 182, 'allocated_parts': 1234, 'atoms': 1230, 'paths': 352, 'calls': 24084, 'empty_calls': 141, 'issued': 42405, 'pairs': 165, 'skipped': 29330, 'hits': 626, 'twin': 0, 'ghosts': 302, 'drops': 456, 'stale': 247, 'rounds': 3728, 'expansions': 3008, 'handoffs': 445, 'singleton': 15, 'strong': 599, 'representatives': 633, 'grid': 52465, 'adjacent': 427, 'steps': 5168, 'inputs': 3130, 'cases': 122, 'noisy': 59, 'peak_calls': 84, 'grid_bill': 737, 'giant': 1, 'neighbor_bill': 1}
+PASS

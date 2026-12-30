@@ -1,0 +1,5 @@
+[1, 2, 6, 30, 30, 30, 30]
+[[], [[9]], [[9]], [[3, 9]], [[11], [3, 9]], [[11], [3, 9]], [[11, 3, 9]]]
+[[], [[9]], [[9]], [[3, 9]], [[11], [3, 9]], [[11], [3, 9]], [[11, 3, 9]]]
+'Ticket.Machine.Raw.Fractional.Demo.history' depends on axioms: [propext]
+'Ticket.Machine.Raw.Fractional.Demo.guarantee' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,64 @@
+{
+  "scope": "finite checks only; all W/R comparisons exact",
+  "seed": 831848,
+  "small": 1000,
+  "wide": 2500,
+  "counts": {
+    "invalid_rejected": 3,
+    "states": 189741,
+    "prefixes": 40927,
+    "atoms": 59709,
+    "frames": 40927,
+    "cases": 3572,
+    "strict_envelope_entries": 46115,
+    "comparators": 12852,
+    "dual_exact_solvers": 1068,
+    "service_charges": 154697,
+    "purchase_charges": 12740,
+    "joint_charges": 18,
+    "early_pools": 4852,
+    "cancellations": 326,
+    "canceled_atoms": 1353,
+    "canceled_while_live": 1190,
+    "zero_price_bundles": 0,
+    "zero_rounds": 1788,
+    "packs": 168,
+    "packs_with_extra": 1,
+    "immediate": 548,
+    "replaces_extra": 1,
+    "ghost_releases": 395
+  },
+  "max_tested_ratio": "17/10",
+  "witness": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      3,
+      3
+    ],
+    [
+      0,
+      0,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    [
+      0,
+      0,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ]
+  ]
+}

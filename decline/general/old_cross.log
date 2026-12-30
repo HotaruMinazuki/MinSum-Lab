@@ -1,0 +1,3 @@
+constants 7/3 3/14 4/9
+{'steps': 4710, 'cases': 572, 'events': 5875, 'nonempty_zero_intervals': 142, 'advanced': 341, 'immediate': 1}
+PASS

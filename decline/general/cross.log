@@ -1,0 +1,9 @@
+constants 37/19 127/735 5/13 1
+{'steps': 4410, 'cases': 509, 'events': 5426, 'nonempty_zero_intervals': 119, 'advanced': 342, 'immediate': 1}
+PASS
+constants 19/9 5/26 2/5 13/8
+{'steps': 4410, 'cases': 509, 'events': 4965, 'nonempty_zero_intervals': 111, 'advanced': 294, 'immediate': 1}
+PASS
+constants 9/4 1/5 5/12 27/14
+{'steps': 4410, 'cases': 509, 'events': 4416, 'nonempty_zero_intervals': 107, 'advanced': 214, 'immediate': 1}
+PASS

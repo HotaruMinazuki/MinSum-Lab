@@ -1,0 +1,5 @@
+'Ticket.Machine.Whole.clean_after' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Whole.no_pool' depends on axioms: [propext, Quot.sound]
+'Ticket.Machine.Whole.take_whole' depends on axioms: [propext, Quot.sound]
+'Ticket.Machine.Whole.assembly_whole' depends on axioms: [propext, Quot.sound]
+'Ticket.Machine.Whole.tick' depends on axioms: [propext, Quot.sound]

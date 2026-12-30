@@ -1,0 +1,3 @@
+'Ticket.Machine.Leftist.next_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Leftist.online_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Leftist.five' depends on axioms: [propext, Classical.choice, Quot.sound]

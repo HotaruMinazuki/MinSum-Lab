@@ -1,0 +1,2 @@
+'Ticket.LSM.Guarded.offline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.LSM.Guarded.certified' depends on axioms: [propext, Classical.choice, Quot.sound]

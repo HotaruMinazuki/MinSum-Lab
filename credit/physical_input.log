@@ -1,0 +1,4 @@
+'Ticket.Machine.Retirement.source_retires' depends on axioms: [propext, Quot.sound]
+'Ticket.Machine.Retirement.work_le' depends on axioms: [propext, Quot.sound]
+'Ticket.Machine.Retirement.physical_le' depends on axioms: [propext, Quot.sound]
+'Ticket.Machine.Retirement.raw_le' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,5 @@
+'Ticket.LSM.Current.Valid.update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.LSM.Current.Valid.nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.LSM.Current.Valid.keys' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.LSM.Current.Valid.live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.LSM.Current.Valid.same' depends on axioms: [propext, Classical.choice, Quot.sound]

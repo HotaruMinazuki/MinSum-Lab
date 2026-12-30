@@ -1,0 +1,20 @@
+{
+  "seed": 501,
+  "count": 55,
+  "bound": "405/86",
+  "stats": {
+    "static_dp": 20,
+    "general_dp": 5,
+    "columns": 3189,
+    "prefixes": 547,
+    "activations": 466,
+    "pack": 111,
+    "repeated_pack": 15,
+    "early": 27,
+    "selected": 24,
+    "zero_wait": 6,
+    "guard": 38,
+    "blocked": 3,
+    "overlap": 1
+  }
+}

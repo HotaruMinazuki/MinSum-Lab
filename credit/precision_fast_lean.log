@@ -1,0 +1,7 @@
+'Ticket.Dyadic.Cached.width_eq' depends on axioms: [propext, Quot.sound]
+'Ticket.Dyadic.Cached.size_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Dyadic.Cached.push_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Dyadic.Cached.stream_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Dyadic.Cached.lsm_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Dyadic.Cached.stream_causal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Dyadic.Cached.lsm_causal' depends on axioms: [propext, Classical.choice, Quot.sound]

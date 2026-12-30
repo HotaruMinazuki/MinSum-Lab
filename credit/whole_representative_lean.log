@@ -1,0 +1,6 @@
+'Ticket.LSM.Surface.Aligned.grouping' depends on axioms: [propext, Quot.sound]
+'Ticket.LSM.Surface.Aligned.latest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.LSM.Surface.Grouping.produce_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.LSM.Surface.Grouping.retiring' depends on axioms: [propext, Quot.sound]
+'Ticket.LSM.Surface.Grouping.exclusive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.LSM.Surface.Grouping.realize' depends on axioms: [propext, Classical.choice, Quot.sound]

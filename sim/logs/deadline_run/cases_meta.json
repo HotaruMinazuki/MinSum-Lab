@@ -1,0 +1,11 @@
+{
+  "python": "3.13.5",
+  "rows": 228,
+  "figure": true,
+  "stress": true,
+  "random_seed": 41027,
+  "candidates": [
+    "sim:Deadline"
+  ],
+  "status": "PROVED finite execution only"
+}

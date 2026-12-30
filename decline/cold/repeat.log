@@ -1,0 +1,9 @@
+1 transfers 2 events 12 D/W 0.186335 growth 77
+2 transfers 3 events 15 D/W 0.204545 growth 155
+4 transfers 5 events 21 D/W 0.182896 growth 623
+8 transfers 9 events 33 D/W 0.158626 growth 9983
+16 transfers 17 events 57 D/W 0.153897 growth 2555903
+32 transfers 33 events 105 D/W 0.153846 growth 167503724543
+64 transfers 65 events 201 D/W 0.153846 growth 719423018874672513023
+128 transfers 129 events 393 D/W 0.153846 growth 13271012309916600075071609689838960246783
+PASS

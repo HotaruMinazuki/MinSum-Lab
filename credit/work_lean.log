@@ -1,0 +1,5 @@
+'Ticket.Machine.Jump.harvest_balance' depends on axioms: [propext, Quot.sound]
+'Ticket.Machine.Jump.changes_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Jump.survey_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Raw.Fractional.volume_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Raw.Fractional.linear_actions' depends on axioms: [propext, Classical.choice, Quot.sound]

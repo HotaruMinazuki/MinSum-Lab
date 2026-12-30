@@ -1,0 +1,5 @@
+'Ticket.Machine.Guard.reachable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Guard.actual' depends on axioms: [propext, Quot.sound]
+'Ticket.Machine.Guard.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Guard.file_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.LSM.Guarded.memory' depends on axioms: [propext, Classical.choice, Quot.sound]

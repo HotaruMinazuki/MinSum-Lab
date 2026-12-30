@@ -1,0 +1,7 @@
+'CascadeAudit.prefix_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CascadeAudit.pass_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CascadeAudit.terminal_marked' depends on axioms: [propext, Quot.sound]
+'CascadeAudit.trigger_marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CascadeAudit.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CascadeAudit.cost' depends on axioms: [propext, Quot.sound]
+'CascadeAudit.smoothed' depends on axioms: [propext, Classical.choice, Quot.sound]

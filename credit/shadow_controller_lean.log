@@ -1,0 +1,5 @@
+'Ticket.Dyadic.Shadow.causal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Dyadic.Shadow.simulate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Dyadic.Shadow.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Dyadic.Shadow.aligned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Dyadic.Shadow.input_le' depends on axioms: [propext, Classical.choice, Quot.sound]

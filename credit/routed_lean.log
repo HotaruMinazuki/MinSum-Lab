@@ -1,0 +1,5 @@
+'RoutedAudit.expansion_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoutedAudit.global_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoutedAudit.remembered_once' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoutedAudit.deterministic_probes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoutedAudit.per_price' depends on axioms: [propext, Quot.sound]

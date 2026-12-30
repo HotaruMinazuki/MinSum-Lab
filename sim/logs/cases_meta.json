@@ -1,0 +1,9 @@
+{
+  "python": "3.13.5",
+  "rows": 201,
+  "figure": true,
+  "stress": true,
+  "random_seed": 41027,
+  "candidates": null,
+  "status": "PROVED finite execution only"
+}

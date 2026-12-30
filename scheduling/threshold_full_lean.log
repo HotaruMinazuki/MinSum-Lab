@@ -1,0 +1,322 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+[formal/Column.lean] sha256=dfc6accf5ac1adb3f5bd0230bfb441972665a8709c4190871c42b6dfe00f56b3
+'Ticket.dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+[formal/Tickets.lean] sha256=d921af12b6b4523f2e30f7e3545ac56aaf5ea2e558f23ff5a66d6315ed9a7b35
+'Ticket.issue_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+[formal/Five.lean] sha256=bf9d9f033b4236657391b834e274fb26c87fc1923eb0a69c85698f18820e836a
+'Ticket.produced_bound' depends on axioms: [propext, Quot.sound]
+'Ticket.reading_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+[formal/Machine.lean] sha256=560013c7b3c6a5af1f7e8ff3a709ff7890a316f8bbdf76b6072c94cbb13736d1
+
+[formal/Order.lean] sha256=10e0ee4ada660102ee21fe2607249f33d75f2da9a688ad88c7b15f42ff2ed0e9
+
+[formal/Funds.lean] sha256=fcd5a1626e93b8f6cd9dab289620099b74ecfad1c3eac6ff5e4db0466093d0ab
+
+[formal/Assembly.lean] sha256=2c86618ed414e21b38b4e5b73542901e793e3d0005102c301f74e82127afaa13
+
+[formal/Handoff.lean] sha256=46e1b11f59f617cd5df51e767c5eb4c5c4e676815fbadbc884f7eff8a2edf061
+
+[credit/Issue.lean] sha256=cb943f613747ba943072271e6867af5f33f183a3bf1f8c2f31dd64ff83accd03
+'Ticket.Machine.Harvest.receipt_size' depends on axioms: [propext, Quot.sound]
+'Ticket.Machine.Harvest.receipt_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Harvest.label_out' depends on axioms: [propext, Quot.sound]
+'Ticket.Machine.Harvest.label_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Harvest.service_ticks' depends on axioms: [propext, Quot.sound]
+'Ticket.Machine.Harvest.service_units' depends on axioms: [propext, Quot.sound]
+'Ticket.Machine.Harvest.archive_tick' depends on axioms: [propext]
+'Ticket.Machine.Harvest.receipt_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+[credit/Trajectory.lean] sha256=a0e35e7ab87088bf4331cee15697686f4edc5697910390662ffe6c3e1cdffbf2
+'Ticket.Path.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Path.dual_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Path.grid_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Path.unit_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Path.scaled_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Path.grid_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Path.unit_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Path.scaled_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Path.maximal_runs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Path.ordered_runs' depends on axioms: [propext, Quot.sound]
+'Ticket.Path.exact_frames' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Path.faithful' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Path.original_iff' depends on axioms: [propext, Quot.sound]
+'Ticket.Path.active_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+[formal/Frame.lean] sha256=421ab16b9368885c63093314e027498eb0264274dd9b75c50aa9d97a9532b9ea
+
+[formal/Tick.lean] sha256=53e3c7ceb62e2c23b5a5d277ef4275e3449c040f9c63050b79cb4b94d760d92c
+'Ticket.Machine.one_tick' depends on axioms: [propext, Classical.choice, Quot.sound]
+[credit/Snapshot.lean] sha256=662979accd5bd86145b0fa31bea434426d290cc84d97ad8485049cbfa5f61e5a
+'Ticket.Path.total_ticks' depends on axioms: [propext, Quot.sound]
+'Ticket.Path.delta_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Path.build_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Path.read_prefix' depends on axioms: [propext, Quot.sound]
+'Ticket.Path.sample_endpoint' depends on axioms: [propext, Quot.sound]
+'Ticket.Path.sample_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Path.sample_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Path.sample_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Path.tickBuild_le' depends on axioms: [propext, Quot.sound]
+[formal/Grid.lean] sha256=7e89ceabf8e1c6a06a0c9e570799a080cfbc7018fc376b716f3e64a4402ddebd
+
+[formal/Run.lean] sha256=e376361daf9a10d1332299679c8cd2ced20beab76a71adba95dd94d92f7369d9
+'Ticket.Machine.causal' depends on axioms: [propext, Quot.sound]
+'Ticket.Machine.certify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.tick_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.five_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.five_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+[scheduling/TSLog.lean] sha256=87dea4c62b305263792747bc65ed4125a9c93edcfab79ac19bc252f320624e72
+'Ticket.Threshold.mint_more' depends on axioms: [propext, Quot.sound]
+'Ticket.Threshold.group_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Threshold.sum_stream' depends on axioms: [propext, Quot.sound]
+'Ticket.Threshold.grid_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+[scheduling/TSData.lean] sha256=d67fdfac8510c6de48001156ed3e970b96a050ea4d04dad5169cb729cdb8a67a
+'Ticket.Threshold.Room.renewed' depends on axioms: [propext, Quot.sound]
+'Ticket.Threshold.ready_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Threshold.Pure.join' depends on axioms: [propext, Quot.sound]
+'Ticket.Threshold.Pure.stamped' depends on axioms: [propext, Quot.sound]
+'Ticket.Threshold.Pure.replace' depends on axioms: [propext, Quot.sound]
+[scheduling/TSBox.lean] sha256=bc52eb5011ad5adeb55f812b373f0c30144824cdbff5623e7a02018874340422
+'Ticket.Threshold.OK.extend' depends on axioms: [propext, Quot.sound]
+'Ticket.Threshold.OK.tick' depends on axioms: [propext, Quot.sound]
+'Ticket.Threshold.Booked.cost' depends on axioms: [propext, Quot.sound]
+[scheduling/TSScan.lean] sha256=9eb9fb0f6a90c17faedeacf6399ff656bad6dc51ebc714870cb3be8332a13171
+'Ticket.Threshold.pick_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+[scheduling/TSState.lean] sha256=ce7d0080c524e548577fd2c582b0e4c8e2d1147572749fc4ed40140ef03da81a
+'Ticket.Threshold.ReadySite.sweep_ok' depends on axioms: [propext, Quot.sound]
+'Ticket.Threshold.ReadySite.grow' depends on axioms: [propext, Quot.sound]
+'Ticket.Threshold.Solved.shrink' depends on axioms: [propext, Quot.sound]
+[scheduling/TSPack.lean] sha256=a5f28814bd4ba865db8ae96faba6992d7b249ec6e33db924f9733eac54011955
+'Ticket.Threshold.ReadySite.made_ok' depends on axioms: [propext, Quot.sound]
+'Ticket.Threshold.ReadySite.later_funds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Threshold.ReadySite.pack_fee' depends on axioms: [propext, Quot.sound]
+[scheduling/TSEnd.lean] sha256=e8a7b087a68c278631e4e8b5ddfed4494e60ac293a76bcdb5e2b786f7a85a529
+'Ticket.Threshold.ReadySite.solo' depends on axioms: [propext, Quot.sound]
+'Ticket.Threshold.ReadySite.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Threshold.ReadySite.attach' depends on axioms: [propext, Classical.choice, Quot.sound]
+[scheduling/TSPlan.lean] sha256=70ff4887dc2de579f7a18e638216194ca7aad199fc905fc0f4e2cd2170481d96
+'Ticket.Threshold.ReadySite.plan_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Threshold.replan_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+[scheduling/TSAction.lean] sha256=f92d0d96e827cda0084ea5adf609385148fcf5d529fe715b32c3acbfd92ffad8
+'Ticket.Threshold.Solved.close' depends on axioms: [propext, Quot.sound]
+'Ticket.Threshold.Action.then' depends on axioms: [propext, Quot.sound]
+'Ticket.Threshold.Action.actual' depends on axioms: [propext, Quot.sound]
+[scheduling/TSArrival.lean] sha256=f2d8b18bcf59908daca28109c9bdf81099606ff94f2bc566cd580dec11302e72
+'Ticket.Threshold.born_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Threshold.accept_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+[scheduling/TSWake.lean] sha256=8630793b5b9752cd60d24a7e722d2c445669fd47231713c4642e00a39bfd4bfd
+'Ticket.Threshold.dispatch_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Threshold.wake_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+[scheduling/TSTick.lean] sha256=9c5fdd98e30c1c83e34133f0312e53534f063c9e2a11bd121473a6c949ae36fe
+'Ticket.Threshold.Inv.frame' depends on axioms: [propext, Quot.sound]
+'Ticket.Threshold.transition' depends on axioms: [propext, Classical.choice, Quot.sound]
+[credit/RawInput.lean] sha256=54eb7244e4a7d00cfa6416f2dbb742406ac415627285060984d266ee2413a2a3
+'Ticket.Machine.Raw.birth_absent' depends on axioms: [propext, Quot.sound]
+'Ticket.Machine.Raw.in_universe' depends on axioms: [propext, Quot.sound]
+'Ticket.Machine.Raw.at_birth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Raw.arrival_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Raw.fixed_batches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Raw.dynamic_batches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Raw.original_iff' depends on axioms: [propext, Quot.sound]
+'Ticket.Machine.Raw.fixed_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Raw.raw_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Raw.fixed_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Raw.dynamic_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+[formal/Theorem.lean] sha256=8e6bf9f1462caa529805e032eda499915d236385c1e3472317a5155808cfd4bb
+[[[7, 10]],
+ [[7, 10]],
+ [[12], [7, 10]],
+ [[12], [7, 10]],
+ [[15, 12], [7, 10]],
+ [[12, 7, 10, 15]],
+ [[12, 7, 10, 15]],
+ [[12, 7, 10, 15]]]
+(116, 131)
+'Ticket.Machine.Raw.five_decreasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Raw.five_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+[scheduling/TSThree.lean] sha256=de2f62bb51a15250556f23e274fbce2cdc68c2ba9ab39354d35490ad0c59baec
+[[[7, 10]],
+ [[7, 10]],
+ [[12], [7, 10]],
+ [[12], [7, 10]],
+ [[12, 7, 10], [15]],
+ [[12, 7, 10], [15]],
+ [[15], [12, 7, 10]],
+ [[15], [12, 7, 10]]]
+(103, 131)
+'Ticket.Threshold.play_stream' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Threshold.three_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+[credit/Endpoint.lean] sha256=ea45f31fa21d3db4ac774427ab0a0dcfe99d3d7781aa261c761a10b86db47368
+'Ticket.Machine.endpoint_causal' depends on axioms: [propext, Quot.sound]
+'Ticket.Machine.visible_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.endpoint_visible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Raw.fixed_endpoint' depends on axioms: [propext, Quot.sound]
+'Ticket.Machine.Raw.dynamic_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+[scheduling/TSCausal.lean] sha256=7c2243b1565015462c100199ecf76cdc5e5c407454fddbb305e54b0b7c9eb463
+'Ticket.Threshold.same_step' depends on axioms: [propext, Quot.sound]
+'Ticket.Threshold.causal' depends on axioms: [propext, Quot.sound]
+[scheduling/TSHost.lean] sha256=3f14b316e3d97ee97ae276f2073026ccacaf22695a3f366a1f4ef9fdb675577c
+'Ticket.Threshold.paid_execute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Threshold.paid_replan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Threshold.paid_wake' depends on axioms: [propext, Classical.choice, Quot.sound]
+[scheduling/TSSeal.lean] sha256=2fefa36120f2b3da8bb11f138e6f51bea9328d8f9e64610faa1fd96ac2d3e928
+'Ticket.Threshold.OK.sealed' depends on axioms: [propext, Quot.sound]
+'Ticket.Threshold.seal_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+[scheduling/TSChoose.lean] sha256=9261e2254c17a9cfc75866b9e2fedb1d157addeac83dca9ef3cb77c97d123bbf
+'Ticket.Threshold.host_ok' depends on axioms: [propext, Quot.sound]
+'Ticket.Threshold.affix_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+[scheduling/TSArchive.lean] sha256=f177c099183afa110f69aece6cc9266146d0e7535b9b9c83527191483a08422f
+'Ticket.Threshold.Stable.frame' depends on axioms: [propext, Quot.sound]
+'Ticket.Threshold.Witness.mark' depends on axioms: [propext, Quot.sound]
+'Ticket.Threshold.Witness.next' depends on axioms: [propext, Quot.sound]
+'Ticket.Threshold.OK.token' depends on axioms: [propext, Quot.sound]
+[scheduling/TSStage.lean] sha256=f511528d9543b1823933a82371afc3ae91fde715b97f87a32b4e8123a1471f4c
+'Ticket.Threshold.prepare' depends on axioms: [propext, Classical.choice, Quot.sound]
+[scheduling/TSSettle.lean] sha256=39440ce6122f7f7999e215cf2c3d5e1fa34fe162d964ab627047b8be6b6138dd
+'Ticket.Threshold.Stage.wait' depends on axioms: [propext, Quot.sound]
+'Ticket.Threshold.Stage.deliver' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Threshold.advance_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+[scheduling/TSAll.lean] sha256=8525ba20d0fdd8df172ee69287146d8e2f5c22191f42c0fb78ab256e04909565
+[[[10]],
+ [[10]],
+ [[10, 7]],
+ [[9], [10, 7]],
+ [[9, 10, 7]],
+ [[12], [9, 10, 7]],
+ [[9, 10, 7], [12]],
+ [[12, 9, 10, 7], [15]],
+ [[12, 9, 10, 7], [15]],
+ [[16], [12, 9, 10, 7], [15]],
+ [[16, 15], [12, 9, 10, 7]],
+ [[16, 15], [12, 9, 10, 7]]]
+131
+'Ticket.Threshold.replay_stream' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Threshold.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Threshold.online_causal' depends on axioms: [propext, Quot.sound]
+[credit/Magnify.lean] sha256=5ba08221f9b1d452110804ec2d93f6705ea19aeba3a4aeb73871be9af8e59758
+
+[credit/ZeroBlock.lean] sha256=ba9fab4f18fd084a53243f502a1d59dcb78d1a683a144b6712085c8a17454ba9
+
+[credit/Scale.lean] sha256=41ac01a56532a1ab9d93e7bcb2082cb137fc0e732bf22858a81bd7870f957233
+'Ticket.Machine.Scale.run_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Scale.ticks_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.online_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+[scheduling/TSDilate.lean] sha256=8934ff750b25dc7dee464fc5e0c4394464abcf790bfbbd1fb5bfb32708408fb2
+'Ticket.Threshold.Dilate.log_inj' depends on axioms: [propext]
+'Ticket.Threshold.Dilate.mint' depends on axioms: [propext, Quot.sound]
+'Ticket.Threshold.Dilate.renew_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Threshold.Dilate.fresh' depends on axioms: [propext]
+[scheduling/TSRescale.lean] sha256=f8ec686a4c8af42a66da29adfd25d4b6cf6bf443de4a1d27ea96f0796f63575d
+'Ticket.Threshold.Dilate.box_inj' depends on axioms: [propext]
+'Ticket.Threshold.Dilate.rank_map' depends on axioms: [propext, Quot.sound]
+'Ticket.Threshold.Dilate.finish_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Threshold.Dilate.attach_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+[scheduling/TSRefine.lean] sha256=4439de1de9439560b48cba19ba622cbc0a814f28d621c4891275ba8e40354da7
+'Ticket.Threshold.Dilate.pick_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Threshold.Dilate.plan_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Threshold.Dilate.execute_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+[scheduling/TSScale.lean] sha256=6f70dd654d51a8a3292883e4256905553c0690e971548ca8f43fb2ca8bbff391
+'Ticket.Threshold.Dilate.play_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Threshold.controller_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+[scheduling/TSStretch.lean] sha256=0b20991a0ec602f15d367b57076482ca9965690dafb1aed039cfb9a670df8d34
+'Ticket.Threshold.Dilate.host_map' depends on axioms: [propext, Quot.sound]
+'Ticket.Threshold.Dilate.advance_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Threshold.Dilate.idle_store' depends on axioms: [propext, Classical.choice, Quot.sound]
+[scheduling/TSExact.lean] sha256=b61147fb6664ea4161605bca9c032b9fc429c249d5baa03277b186303bb4cc60
+true
+'Ticket.Threshold.Dilate.replay_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Threshold.online_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Threshold.rational_causal' depends on axioms: [propext, Classical.choice, Quot.sound]
+[credit/Rational.lean] sha256=8fb1355592144b467b93645324ed72bed6350e5839d5bd524f3f2d9268ba57a8
+'Ticket.Machine.rational_causal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Raw.rational_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+[credit/Fractional.lean] sha256=f2ab2ee7364ac336dcaefa177e493ebdbb1968bc3b7c26022733d32bc5063b79
+'Ticket.Machine.Raw.Fractional.resolution_grows' depends on axioms: [propext, Quot.sound]
+'Ticket.Machine.Raw.Fractional.stream_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Raw.Fractional.stream_causal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Raw.Fractional.five_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Raw.Fractional.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+[scheduling/TSBoundary.lean] sha256=6f1f6989aa3b3203820c874f22c0209c6d9f1bd308812563b59826fd72adc48d
+'Ticket.Threshold.Cursor.point_view' depends on axioms: [propext, Quot.sound]
+'Ticket.Threshold.Cursor.finish_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Threshold.Cursor.point_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+[scheduling/TSJump.lean] sha256=fe76354f185f7b3a4f02a637bc58e08cfa03eb88ee3db09abe93b53b84b29dd5
+'Ticket.Threshold.Cursor.rush_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Threshold.Cursor.step_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+[scheduling/TSFraction.lean] sha256=f73fce4c0f39285c4a1da6997cdf4d41973f4c912859184657633db16cfc8985
+'Ticket.Threshold.Cursor.point_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Threshold.Cursor.context_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+[scheduling/TSStream.lean] sha256=847155880727815e78b5d90bdf9c95384afba06fe5700f1314fe78806447be63
+[1, 1, 1, 3, 3, 3, 12, 12, 60, 60, 60, 60, 60]
+[[[10]],
+ [[10]],
+ [[10, 7]],
+ [[9], [10, 7]],
+ [[9], [10, 7]],
+ [[10, 7], [9, 12]],
+ [[9, 12], [10, 7]],
+ [[15], [9, 12], [10, 7]],
+ [[15], [9, 12], [10, 7]],
+ [[16, 9, 12], [10, 7], [15]],
+ [[10, 7, 15], [16, 9, 12]],
+ [[16, 9, 12], [10, 7, 15]]]
+true
+'Ticket.Threshold.Cursor.context_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Threshold.Cursor.three_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Threshold.Cursor.stream_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Threshold.Cursor.causal' depends on axioms: [propext, Classical.choice, Quot.sound]
+[scheduling/TSCSpan.lean] sha256=0da268f751b883077e246b6bce539934367baeb8de4412f9e46d794e90b63f52
+'Ticket.Threshold.Runs.grow_raw' depends on axioms: [propext, Quot.sound]
+'Ticket.Threshold.Runs.fresh_raw' depends on axioms: [propext, Quot.sound]
+'Ticket.Threshold.Runs.refill_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+[scheduling/TSCFiles.lean] sha256=9c892a1892db50972f899dccad792581ffb0462f17a1480655bf72ab1ba386e3
+'Ticket.Threshold.Runs.frame_map' depends on axioms: [propext]
+'Ticket.Threshold.Runs.grow_index' depends on axioms: [propext, Quot.sound]
+'Ticket.Threshold.Runs.order_map' depends on axioms: [propext, Quot.sound]
+[scheduling/TSCPlan.lean] sha256=59de25c6ba0540ed2dac5058b4ff7ea0700208c27c2f912c6d4448579f7d8136
+'Ticket.Threshold.Runs.select_map' depends on axioms: [propext, Quot.sound]
+'Ticket.Threshold.Runs.scan_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Threshold.Runs.arrange_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+[scheduling/TSCAction.lean] sha256=56d6a12173b8513fdb10c70c7fddc4ef5a9cef59f730a196d6bb6fb544036737
+'Ticket.Threshold.Runs.incoming_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Threshold.Runs.fire_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Threshold.Runs.cycle_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+[scheduling/TSCEq.lean] sha256=bfdf255049c1e262fbd601963b206a9626a141f1cb4d17e2fcdb5568c7fe9ee9
+'Ticket.Threshold.Runs.same_correct' depends on axioms: [propext, Quot.sound]
+'Ticket.Threshold.Runs.File.compare_true' depends on axioms: [propext, Quot.sound]
+[scheduling/TSCZero.lean] sha256=3ec9ad88a32073373f633e79b895c9a3b35438d74ce185113507cc994e27f4f5
+'Ticket.Threshold.Runs.findHost_map' depends on axioms: [propext, Quot.sound]
+'Ticket.Threshold.Runs.tick_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+[scheduling/TSCDriver.lean] sha256=b6fe3eed461aadfd1a99f050c5943b6cddd77422bf2d282e9c1412bf1fafa824
+true
+'Ticket.Threshold.Runs.jump_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Threshold.Runs.query_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Threshold.Runs.update_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Threshold.Runs.stream_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Threshold.Runs.causal' depends on axioms: [propext, Classical.choice, Quot.sound]
+[scheduling/TSCExamples.lean] sha256=478bf5147e49d5102f5567cf9ef2947af898cb5e8772eca3a4f1e80426c855cd
+[[[0]], [[0], [1]], [[2], [0], [1]], [[2], [3], [0], [1]], [[4], [2], [3], [0], [1]], [[5, 2, 1, 0], [4, 3]]]
+true
+[[[10]],
+ [[10]],
+ [[10], [7]],
+ [[9, 7], [10]],
+ [[9, 7], [10]],
+ [[12], [9, 7], [10]],
+ [[12, 10], [9, 7]],
+ [[15], [12, 10], [9, 7]],
+ [[15, 9, 7], [12, 10]],
+ [[15, 9, 7], [12, 10], [16]],
+ [[12, 10, 16], [15, 9, 7]],
+ [[15, 9, 7], [12, 10, 16]]]
+[[[10]],
+ [[10]],
+ [[7, 10]],
+ [[9, 7, 10]],
+ [[9, 7, 10]],
+ [[12, 9, 7, 10]],
+ [[12, 9, 7, 10]],
+ [[15, 12, 9, 7, 10]],
+ [[15, 12, 9, 7, 10]],
+ [[16, 15, 12, 9, 7, 10]],
+ [[16, 15, 12, 9, 7, 10]],
+ [[16, 15, 12, 9, 7, 10]]]
+PASS modules=62 threshold=39 axioms_checked=176 required=9

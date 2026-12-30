@@ -1,0 +1,5 @@
+'Ticket.Dyadic.Heaped.decideStep_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Dyadic.Heaped.raw_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Dyadic.Heaped.projected_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Dyadic.Heaped.raw_causal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Dyadic.Heaped.projected_causal' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,4 @@
+small exact references {'paths': 160, 'calls': 176, 'issued': 36434, 'hits': 0, 'pairs': 18, 'ghosts': 0, 'replaced': 0, 'skipped': 27896, 'full': 0, 'full_hits': 0, 'old_hits': 0, 'peak_calls': 2, 'steps': 199, 'cases': 40, 'group_end': 167, 'middle': 0, 'old': 279, 'repeats': 0, 'group_large': 92}
+all {'paths': 280, 'calls': 7436, 'issued': 231111, 'hits': 281, 'pairs': 238, 'ghosts': 379, 'replaced': 70, 'skipped': 212584, 'full': 705, 'full_hits': 85, 'old_hits': 196, 'peak_calls': 2, 'steps': 4759, 'cases': 100, 'group_end': 219, 'middle': 0, 'old': 3884, 'repeats': 1, 'group_large': 3196, 'misses': 80, 'positive_miss': 22, 'group_fallback': 39, 'group_cost': 21, 'group_hit': 5}
+bounds 631999/600 83431997/115200 42663997/57600
+PASS

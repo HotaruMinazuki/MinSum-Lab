@@ -1,0 +1,4 @@
+'Ticket.LSM.Descriptor.action_files' depends on axioms: [propext, Quot.sound]
+'Ticket.LSM.Descriptor.action_missing' depends on axioms: [propext, Quot.sound]
+'Ticket.LSM.Descriptor.Ready.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.LSM.Descriptor.Correct.realize' depends on axioms: [propext, Quot.sound]

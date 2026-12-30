@@ -1,0 +1,38 @@
+{
+  "seed": 20261231,
+  "traces": 1200,
+  "optimal_traces": 80,
+  "counts": {
+    "frames": 24771,
+    "direct_frames": 6262,
+    "max_live_keys": 14,
+    "max_virtual_per_step": 10,
+    "optimum_prefixes": 484,
+    "traces": 1200,
+    "queries": 141314,
+    "skipped": 20871512,
+    "multiple": 1108,
+    "events": 25510,
+    "dropped": 5840,
+    "guards_seen": 3943,
+    "input_blocks": 85666768467,
+    "output_blocks": 1254979414643,
+    "probes": 54738,
+    "inherit_empty": 21,
+    "relabelled": 1
+  },
+  "witnesses": {
+    "guards_seen": 29,
+    "inherit_empty": 223,
+    "relabelled": 711
+  },
+  "largest_observed_ratio": [
+    "58/51",
+    "3/2"
+  ],
+  "long_one_key": {
+    "steps": 10000,
+    "peak_virtual": 1,
+    "dropped": 9999
+  }
+}

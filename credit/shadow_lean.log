@@ -1,0 +1,8 @@
+'ShadowAudit.all_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShadowAudit.event_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShadowAudit.destination_growth' depends on axioms: [propext, Quot.sound]
+'ShadowAudit.one_version' depends on axioms: [propext, Quot.sound]
+'ShadowAudit.distinct_pairs' depends on axioms: [propext, Quot.sound]
+'ShadowAudit.pointwise' depends on axioms: [propext, Quot.sound]
+'ShadowAudit.width_bound' depends on axioms: [propext, Quot.sound]
+'ShadowAudit.ratio_bound' depends on axioms: [propext, Quot.sound]

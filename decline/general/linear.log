@@ -1,0 +1,5 @@
+wheel checks 77256
+dense exact paths {'paths': 300, 'group_end': 263, 'middle': 0, 'old': 404, 'repeats': 0, 'calls': 291, 'issued': 57937, 'hits': 0, 'pairs': 13, 'ghosts': 0, 'replaced': 0, 'skipped': 34418, 'full': 0, 'full_hits': 0, 'old_hits': 0, 'peak_calls': 2, 'steps': 375, 'cases': 75, 'group_large': 117} max observed 9/4
+combined {'paths': 385, 'group_end': 286, 'middle': 2, 'old': 4866, 'repeats': 2, 'calls': 6108, 'issued': 63696, 'hits': 212, 'pairs': 519, 'ghosts': 272, 'replaced': 67, 'skipped': 35397, 'full': 0, 'full_hits': 0, 'old_hits': 0, 'peak_calls': 3, 'steps': 3211, 'cases': 118, 'group_large': 2469, 'group_cost': 51, 'group_hit': 3}
+noisy quotes {'group_end': 42, 'middle': 0, 'old': 849, 'repeats': 1, 'paths': 60, 'calls': 1745, 'issued': 12005, 'hits': 63, 'pairs': 153, 'ghosts': 184, 'replaced': 3, 'skipped': 7328, 'full': 0, 'full_hits': 0, 'old_hits': 0, 'peak_calls': 3, 'steps': 910, 'cases': 30, 'group_large': 713, 'group_hit': 2, 'group_cost': 22}
+PASS

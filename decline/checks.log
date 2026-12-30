@@ -1,0 +1,20 @@
+Settings {'depth': 4, 'random': 4000, 'kv': 500, 'seed': 230817, 'partial': False}
+zero cost 7 activations 1 skipped 0
+boundary cost 37/5 activations 2 skipped 0
+repair cost 159 activations 5 skipped 0
+synchronous cost 107 activations 4 skipped 0
+chained cost 133 activations 4 skipped 0
+zero-guard cost 32 activations 1 skipped 0
+many-drops cost 98 activations 9 skipped 0
+tiny cost 350000000000000000000000000000000000000000000000001/50000000000000000000000000000000000000000000000000 activations 411764705882352941176470588235294117647058823529413 skipped 411764705882352941176470588235294117647058823529410
+tiny-foreign cost 900000000000000000000000000000000001/50000000000000000000000000000000000 activations 117647058823529411764705882352941179 skipped 117647058823529411764705882352941175
+huge cost 5000000000000000000000500000000000000000000000000000000000134/5 activations 7 skipped 1
+empty-prefix cost 13 activations 2 skipped 0
+exact-threshold cost 109 activations 3 skipped 0
+equal-deadline cost 96 activations 3 skipped 0
+After exhaustive {'sequences': 2241, 'intervals': 25676, 'positive_drops': 1070, 'vanished': 434, 'overflow': 779, 'synchronous': 1, 'chained': 139, 'merges': 1152, 'repairs_count': 1, 'literal_replay': 143, 'external_dual': 2241, 'interval_opt': 2228, 'all_covers_dp': 118}
+Checks {'sequences': 6241, 'intervals': 453744, 'positive_drops': 2952, 'vanished': 558, 'overflow': 2938, 'synchronous': 23, 'chained': 444, 'merges': 12382, 'repairs_count': 6, 'literal_replay': 543, 'external_dual': 3492, 'interval_opt': 3246, 'all_covers_dp': 118, 'kv_key_checks': 13109, 'kv_traces': 500, 'kv_interval_opt': 17}
+Maximum observed ALG / OPT among exactly solved additive inputs 1285/832
+Example [(Fraction(27, 4),), (Fraction(189, 32),), (Fraction(189, 32), Fraction(17, 4)), (Fraction(189, 32), Fraction(17, 4), Fraction(11, 1)), (Fraction(189, 32), Fraction(17, 4), Fraction(11, 1), Fraction(19, 1))]
+Maximum observed ALG / certified dual among additive inputs 239/35
+PASS

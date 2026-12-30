@@ -1,0 +1,5 @@
+'Ticket.Machine.endpoint_causal' depends on axioms: [propext, Quot.sound]
+'Ticket.Machine.visible_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.endpoint_visible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Raw.fixed_endpoint' depends on axioms: [propext, Quot.sound]
+'Ticket.Machine.Raw.dynamic_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]

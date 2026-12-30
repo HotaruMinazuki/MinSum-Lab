@@ -1,0 +1,7 @@
+'Ticket.Machine.Leftist.Cost.next_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Leftist.Cost.audit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Leftist.Cost.meld_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Leftist.Cost.linear_melds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Leftist.Cost.event_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Leftist.Cost.skip_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Leftist.Cost.block_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

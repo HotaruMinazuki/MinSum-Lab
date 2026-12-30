@@ -1,0 +1,5 @@
+Settings {'seed': 71315, 'depth': 4, 'random': 1000, 'skip_arbitrary': False}
+Reference paths {'arbitrary_steps': 132435, 'arbitrary_paths': 14715}
+After enumeration {'arbitrary_steps': 132435, 'arbitrary_paths': 14715, 'verified_lf_steps': 15552, 'idle_merges': 75, 'global_exclusions': 42, 'independent_schedule': 118, 'sequences': 1296, 'budget_peak': Fraction(17, 12), 'count_peak': Fraction(17, 12), 'global_peak': Fraction(21, 13), 'jumped': 1716}
+Checks {'arbitrary_steps': 132435, 'arbitrary_paths': 14715, 'verified_lf_steps': 42753, 'idle_merges': 621, 'global_exclusions': 245, 'independent_schedule': 230, 'sequences': 2304, 'budget_peak': Fraction(308, 197), 'count_peak': Fraction(318, 197), 'global_peak': Fraction(326, 197), 'jumped': 2991}
+PASS

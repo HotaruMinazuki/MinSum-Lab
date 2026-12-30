@@ -1,0 +1,3 @@
+'Ticket.LSM.Descriptor.Reports.frame' depends on axioms: [propext, Quot.sound]
+'Ticket.LSM.Descriptor.reports_from' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.LSM.Descriptor.reports' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,5 @@
+'Ticket.Machine.Leftist.Trace.live_test' depends on axioms: [propext, Quot.sound]
+'Ticket.Machine.Leftist.Trace.Account.keys' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Leftist.Trace.drain_bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Leftist.Trace.release_bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Leftist.Trace.packing_bill' depends on axioms: [propext, Classical.choice, Quot.sound]

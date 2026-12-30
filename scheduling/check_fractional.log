@@ -1,0 +1,21 @@
+{
+  "seed": 228,
+  "bound": 4,
+  "observed_peak": "59467/38750",
+  "stats": {
+    "leaves": 372,
+    "general_dp": 64,
+    "busy_zero_runs": 6,
+    "idle_zero_runs": 70,
+    "runs": 138,
+    "columns": 3782,
+    "prefixes": 857,
+    "activations": 906,
+    "captures": 413,
+    "direct": 150,
+    "packs": 274,
+    "overlap": 286,
+    "piece_splits": 111,
+    "partial": 116
+  }
+}

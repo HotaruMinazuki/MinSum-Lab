@@ -1,0 +1,5 @@
+'Ticket.Machine.Raw.Fractional.fastUpdate_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Raw.Fractional.accelerated_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Raw.Fractional.accelerated_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Raw.Fractional.accelerated_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Raw.Fractional.accelerated_causal' depends on axioms: [propext, Classical.choice, Quot.sound]

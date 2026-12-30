@@ -1,0 +1,2 @@
+'Ticket.Machine.Leftist.gather_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Leftist.emit_eq' depends on axioms: [propext, Classical.choice, Quot.sound]

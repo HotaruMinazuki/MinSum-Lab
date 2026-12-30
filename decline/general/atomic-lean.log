@@ -1,0 +1,7 @@
+'PerAtom.canceled_screen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PerAtom.segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PerAtom.conservation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PerAtom.compare' depends on axioms: [propext, Quot.sound]
+'PerAtom.cost' depends on axioms: [propext, Quot.sound]
+'PerAtom.atomwise' depends on axioms: [propext, Quot.sound]
+'PerAtom.rounded' depends on axioms: [propext, Quot.sound]

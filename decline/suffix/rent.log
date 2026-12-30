@@ -1,0 +1,17 @@
+depth 1 include-last 0 length-bits 5 ratio-vs-witness 2.50438
+depth 1 include-last 1 length-bits 5 ratio-vs-witness 2.45719
+depth 2 include-last 0 length-bits 11 ratio-vs-witness 3.83235
+depth 2 include-last 1 length-bits 11 ratio-vs-witness 3.80839
+depth 3 include-last 0 length-bits 17 ratio-vs-witness 5.22402
+depth 3 include-last 1 length-bits 17 ratio-vs-witness 5.20797
+depth 8 include-last 0 length-bits 57 ratio-vs-witness 12.27573
+depth 8 include-last 1 length-bits 57 ratio-vs-witness 12.26967
+depth 16 include-last 0 length-bits 129 ratio-vs-witness 23.59524
+depth 16 include-last 1 length-bits 129 ratio-vs-witness 23.59221
+depth 32 include-last 0 length-bits 289 ratio-vs-witness 46.24622
+depth 32 include-last 1 length-bits 289 ratio-vs-witness 46.2447
+depth 64 include-last 0 length-bits 641 ratio-vs-witness 91.55403
+depth 64 include-last 1 length-bits 641 ratio-vs-witness 91.55327
+depth 128 include-last 0 length-bits 1409 ratio-vs-witness 182.17254
+depth 128 include-last 1 length-bits 1409 ratio-vs-witness 182.17216
+PASS

@@ -1,0 +1,10 @@
+'FrozenProjection.image_cost' does not depend on any axioms
+'FrozenProjection.global_cheaper' does not depend on any axioms
+'FrozenProjection.no_duplicates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrozenProjection.read_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrozenProjection.finite_heads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrozenProjection.covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrozenProjection.retain_coherent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrozenProjection.retain_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrozenProjection.original_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrozenProjection.new_item_le' depends on axioms: [propext, Classical.choice, Quot.sound]

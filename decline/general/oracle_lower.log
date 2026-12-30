@@ -1,0 +1,8 @@
+histories, unordered union pairs 60 1454168
+uniform hidden-set mixtures 357
+old 8 new 8 query budget 64 ratio lower bound 2.9504296100462657
+old 16 new 16 query budget 256 ratio lower bound 14.14959716455048
+old 32 new 32 query budget 1024 ratio lower bound 30.14449897565362
+old 64 new 64 query budget 4096 ratio lower bound 62.07507577523896
+old 128 new 128 query budget 16384 ratio lower bound 126.03828493052657
+PASS

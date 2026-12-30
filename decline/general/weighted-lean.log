@@ -1,0 +1,8 @@
+'BirthWeighted.segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BirthWeighted.screen' depends on axioms: [propext, Quot.sound]
+'BirthWeighted.nonempty' depends on axioms: [propext, Quot.sound]
+'BirthWeighted.conservation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BirthWeighted.compare' depends on axioms: [propext, Quot.sound]
+'BirthWeighted.cost' depends on axioms: [propext, Quot.sound]
+'BirthWeighted.weighted' depends on axioms: [propext, Quot.sound]
+'BirthWeighted.rounded' depends on axioms: [propext, Quot.sound]

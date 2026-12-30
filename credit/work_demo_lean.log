@@ -1,0 +1,4 @@
+(13, 7, 13, { woken := 3, removed := 4, adopted := 4, absorbed := 2, extra := 11 }, 3)
+(7, 3, 17, { woken := 9, removed := 9, adopted := 1, absorbed := 1, extra := 4 }, 2)
+(7, 3, 27, { woken := 17, removed := 17, adopted := 0, absorbed := 0, extra := 4 }, 2)
+(8, 1, 24, { woken := 23, removed := 23, adopted := 0, absorbed := 0, extra := 0 }, 2)

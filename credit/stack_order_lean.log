@@ -1,0 +1,4 @@
+'Ticket.Machine.Stack.execute_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Stack.gate_covers' depends on axioms: [propext, Quot.sound]
+'Ticket.Machine.Stack.live_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Stack.context_order' depends on axioms: [propext, Classical.choice, Quot.sound]

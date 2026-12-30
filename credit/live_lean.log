@@ -1,0 +1,4 @@
+'Ticket.Machine.Raw.Fractional.context_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Raw.Fractional.onlineFees_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Raw.Fractional.onlineFees_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Raw.Fractional.onlineFees_causal' depends on axioms: [propext, Classical.choice, Quot.sound]

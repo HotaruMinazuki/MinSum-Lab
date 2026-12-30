@@ -1,0 +1,7 @@
+failure families checked
+adaptive finite exact 7/4 seen 108/59
+binary finite exact 5/3 seen 2897/590
+pooled finite exact 29/19 seen 828/313
+mature finite exact 24/17 seen 239/103
+all_mature finite exact 16/9 seen 237/101
+201 case rows

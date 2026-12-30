@@ -1,0 +1,43 @@
+fixed/random 263 4000 prefixes 51956
+repeat with other seed/epsilon 533
+batches 37587
+bucket_allocations 172332
+bucket_rows_scanned 73104
+built_runs 39337
+digit_lookups 378897
+directory_resizes 10569
+events 47443
+exact_invalidations 32975
+expiration_pops 19659
+expiration_updates 18255
+expiry_entries 31580
+false_probes 12240
+hash_rows 147354
+index_rows 101866
+input_winners 69224
+issued 762383/2
+live 1420697/4
+logical_read 127230
+logical_writes 1732891/4
+memo_freed 8071
+memo_live 4169
+memo_skips 2254
+point_probes 45215
+ram_candidates 47469
+ram_filter_queries 69224
+raw_inputs 93455
+rehash_probes 31207
+retag_base 8078
+retired_bytes 1034933/8
+retired_rows 52285
+retired_runs 26682
+reuse 8078
+route_installs 101866
+route_uninstalls 65617
+seed_words 31524
+table_mask_tests 906192
+differential and accounting checks passed
+cpu-family 4 filter lookups 16 feasible cost 26
+cpu-family 16 filter lookups 256 feasible cost 392
+cpu-family 64 filter lookups 4096 feasible cost 6176
+all-collision 64 keys, candidates 2016 false probes without/with memo 2016 63 peak memo 63

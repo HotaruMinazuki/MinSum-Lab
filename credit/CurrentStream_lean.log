@@ -1,0 +1,5 @@
+'Ticket.LSM.Current.Sync.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.LSM.Current.scan_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.LSM.Current.run_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.LSM.Current.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.LSM.Current.cost' depends on axioms: [propext, Classical.choice, Quot.sound]

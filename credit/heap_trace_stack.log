@@ -1,0 +1,5 @@
+'Ticket.Machine.Leftist.Trace.select_credit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Leftist.Trace.update_bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Leftist.Trace.pick_bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Leftist.Trace.skip_bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Leftist.Trace.block_bill' depends on axioms: [propext, Classical.choice, Quot.sound]

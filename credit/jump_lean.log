@@ -1,0 +1,4 @@
+'Ticket.Machine.Jump.rotations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Jump.archive_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Jump.fast_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Jump.segment_eq' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,11 @@
+C 1 k 1024 log2(n) 480
+C 2 k 4096 log2(n) 1152
+C 3 k 4096 log2(n) 1728
+C 8 k 16384 log2(n) 5376
+C 64 k 131072 log2(n) 52224
+C 100 k 262144 log2(n) 86400
+C 1024 k 2097152 log2(n) 1032192
+C 10000 k 33554432 log2(n) 12000000
+marginal comparisons 737280 reference schedules 28 block codes 128
+mixed schedules 308 segment codes 3776 couplings 960 no revealing quote 444
+PASS

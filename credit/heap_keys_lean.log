@@ -1,0 +1,2 @@
+'Ticket.Machine.Leftist.unique_harvest' depends on axioms: [propext, Quot.sound]
+'Ticket.Machine.Leftist.execute_holds' depends on axioms: [propext, Classical.choice, Quot.sound]

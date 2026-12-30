@@ -1,0 +1,1498 @@
+{
+  "version": "Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)",
+  "units": [
+    "Column",
+    "Tickets",
+    "Five",
+    "Machine",
+    "Order",
+    "Funds",
+    "Assembly",
+    "Handoff",
+    "Trajectory",
+    "Issue",
+    "Frame",
+    "Snapshot",
+    "Tick",
+    "Grid",
+    "Run",
+    "RawInput",
+    "Theorem",
+    "Endpoint",
+    "Magnify",
+    "ZeroBlock",
+    "Scale",
+    "Rational",
+    "Fractional",
+    "Boundary",
+    "Live",
+    "Rotation",
+    "Jump",
+    "Accelerated",
+    "Potential",
+    "Events",
+    "Meter",
+    "Timed",
+    "Work",
+    "Versions",
+    "Freeze",
+    "LSMCost",
+    "LSM",
+    "Compact",
+    "LSMStream",
+    "Saving",
+    "Margin",
+    "Fuse",
+    "Compress",
+    "RoundGrid",
+    "Dyadic",
+    "Clipped",
+    "PrecisionCache",
+    "PrecisionFast",
+    "PrecisionSupport",
+    "PrecisionTable",
+    "StackOrder",
+    "StackCache",
+    "StackStep",
+    "StackJump",
+    "StackLive",
+    "StackPrecision",
+    "Meld",
+    "Drain",
+    "HeapKeys",
+    "HeapPool",
+    "HeapStack",
+    "HeapJump",
+    "HeapScale",
+    "HeapLive",
+    "HeapPrecision",
+    "HeapWork",
+    "HeapMeter",
+    "HeapView",
+    "HeapViewLSM",
+    "HeapViewPrecision",
+    "HeapViewCausal",
+    "HeapTrace",
+    "HeapTracePool",
+    "HeapTraceStack",
+    "HeapTraceLive",
+    "HeapTraceCount",
+    "HeapTracePrecision",
+    "HeapTraceScale",
+    "HeapTraceGrid",
+    "PrecisionRunner",
+    "HeapRunner",
+    "Examples",
+    "EndpointDemo",
+    "RationalDemo",
+    "FractionalDemo",
+    "LiveDemo",
+    "AcceleratedDemo",
+    "TimedDemo",
+    "WorkDemo",
+    "PrecisionDemo",
+    "StackDemo",
+    "HeapDemo",
+    "HeapViewDemo",
+    "HeapTraceDemo"
+  ],
+  "source_sha256": "6f35113886e164b9d732c59c505e89d46e4e114dfb57c61d471d985378ab296d",
+  "checked_axioms": {
+    "Ticket.dual": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.issue_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.produced_bound": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Ticket.reading_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.five": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Path.bridge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Path.dual_path": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Path.grid_bridge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Path.unit_bridge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Path.scaled_bridge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Path.grid_dual": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Path.unit_dual": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Path.scaled_dual": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Path.maximal_runs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Path.ordered_runs": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Ticket.Path.exact_frames": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Path.faithful": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Path.original_iff": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Ticket.Path.active_at": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Harvest.receipt_size": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Harvest.receipt_length": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Harvest.label_out": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Harvest.label_pairs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Harvest.service_ticks": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Harvest.service_units": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Harvest.archive_tick": [
+      "propext"
+    ],
+    "Ticket.Machine.Harvest.receipt_legal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Path.total_ticks": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Ticket.Path.delta_triangle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Path.build_segment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Path.read_prefix": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Ticket.Path.sample_endpoint": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Ticket.Path.sample_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Path.sample_total": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Path.sample_scaled": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Path.tickBuild_le": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.one_tick": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.causal": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.certify": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.tick_theorem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.five_grid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.five_integer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Raw.birth_absent": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Raw.in_universe": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Raw.at_birth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Raw.arrival_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Raw.fixed_batches": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Raw.dynamic_batches": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Raw.original_iff": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Raw.fixed_grid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Raw.raw_grid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Raw.fixed_columns": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Raw.dynamic_columns": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Raw.five_decreasing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Raw.five_fixed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.endpoint_causal": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.visible_run": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.endpoint_visible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Raw.fixed_endpoint": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Raw.dynamic_endpoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Scale.run_scale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Scale.ticks_scale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.online_scale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.rational_causal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Raw.rational_endpoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Raw.Fractional.resolution_grows": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Raw.Fractional.stream_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Raw.Fractional.stream_causal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Raw.Fractional.five_at": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Raw.Fractional.five": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Scale.finish_scale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Raw.Fractional.cover_banks": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Raw.Fractional.banks_scale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Raw.Fractional.context_ok": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Raw.Fractional.onlineFees_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Raw.Fractional.onlineFees_five": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Raw.Fractional.onlineFees_causal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Jump.rotations": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Jump.archive_run": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Jump.fast_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Jump.segment_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Raw.Fractional.fastUpdate_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Raw.Fractional.accelerated_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Raw.Fractional.accelerated_at": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Raw.Fractional.accelerated_five": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Raw.Fractional.accelerated_causal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Jump.jumps_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Jump.measured_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Raw.Fractional.timed_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Raw.Fractional.timed_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Raw.Fractional.linear_rounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Raw.Fractional.timed_five": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Jump.harvest_balance": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Jump.changes_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Jump.survey_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Raw.Fractional.volume_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Raw.Fractional.linear_actions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.LSM.projection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.LSM.comparison": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.LSM.transfer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.LSM.five": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.LSM.causal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Compact.causal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Compact.extract": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.LSM.Stream.five": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.LSM.Stream.causal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Saving.margin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Fuse.rounded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Fuse.rounded_lsm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Dyadic.sized": [
+      "propext"
+    ],
+    "Ticket.Dyadic.room": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Ticket.Dyadic.causal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Dyadic.physical_causal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Dyadic.plan_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Dyadic.physical_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Dyadic.Cached.refresh_size": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Dyadic.Cached.ready_next": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Dyadic.Cached.price_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Dyadic.Cached.width_eq": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Ticket.Dyadic.Cached.size_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Dyadic.Cached.push_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Dyadic.Cached.stream_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Dyadic.Cached.lsm_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Dyadic.Cached.stream_causal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Dyadic.Cached.lsm_causal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Dyadic.Cached.assembled_ids": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Ticket.Dyadic.Cached.update_local": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Dyadic.Cached.ready_table": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Dyadic.Cached.step_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Dyadic.Cached.table_good": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Dyadic.Cached.raw_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Dyadic.Cached.projected_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Dyadic.Cached.raw_causal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Dyadic.Cached.projected_causal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Stack.execute_order": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Stack.gate_covers": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Stack.live_order": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Stack.context_order": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Stack.wake_before": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Stack.adopt_spec": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Stack.pop_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Stack.wake_minimal": [
+      "propext"
+    ],
+    "Ticket.Machine.Stack.split_ok": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Stack.update_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Stack.update_ok": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Stack.skip_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Stack.block_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Stack.pick_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Stack.next_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Stack.online_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Stack.five": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Dyadic.Stacked.decideStep_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Dyadic.Stacked.raw_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Dyadic.Stacked.projected_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Leftist.join_perm": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Leftist.join_correct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Leftist.comparisons": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Leftist.drain_ranked": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Leftist.first_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Leftist.consume_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Leftist.due_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Leftist.unique_harvest": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Leftist.execute_holds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Leftist.gather_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Leftist.emit_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Leftist.select_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Leftist.update_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Leftist.pick_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Leftist.skip_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Leftist.block_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Leftist.grow_meld": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Leftist.grow_drain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Leftist.regrid_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Leftist.next_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Leftist.online_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Leftist.five": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Dyadic.Heaped.decideStep_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Dyadic.Heaped.raw_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Dyadic.Heaped.projected_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Dyadic.Heaped.raw_causal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Dyadic.Heaped.projected_causal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Leftist.Cost.gather_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Leftist.Cost.emit_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Leftist.Cost.event_cost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Leftist.Cost.next_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Leftist.Cost.audit_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Leftist.Cost.meld_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Leftist.Cost.linear_melds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Leftist.Cost.event_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Leftist.Cost.skip_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Leftist.Cost.block_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Leftist.View.expose_perm": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Leftist.View.expose_visits": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Leftist.View.Reorder.score": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Leftist.View.Reorder.covers": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Leftist.View.online_perm": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Leftist.View.five": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Leftist.View.display_perm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Leftist.View.evolve_perm": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Leftist.View.Reorder.project": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Leftist.View.Reorder.lsmScore": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Ticket.Dyadic.Quick.step_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Dyadic.Quick.simulate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Dyadic.Quick.raw_perm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Dyadic.Quick.projected_perm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Dyadic.Quick.raw_score": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Dyadic.Quick.projected_score": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Dyadic.Quick.raw_five": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Dyadic.Quick.projected_five": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Dyadic.Quick.step_match": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Dyadic.Quick.scan_causal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Dyadic.Quick.causal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Leftist.Trace.live_test": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Leftist.Trace.Account.keys": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Leftist.Trace.drain_bill": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Leftist.Trace.release_bill": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Leftist.Trace.packing_bill": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Leftist.Trace.fuse_bill": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Leftist.Trace.wake_bill": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Leftist.Trace.gather_bill": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Leftist.Trace.emit_bill": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Leftist.Trace.select_credit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Leftist.Trace.update_bill": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Leftist.Trace.pick_bill": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Leftist.Trace.skip_bill": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Leftist.Trace.block_bill": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Leftist.Trace.regrid_credit": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Leftist.Trace.round_bill": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Leftist.Trace.audit_bill": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Leftist.Trace.bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Leftist.Trace.nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Leftist.Trace.comparisons": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Leftist.Trace.update_length": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Leftist.Trace.skip_length": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Leftist.Trace.length": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Leftist.Trace.all_calls": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Dyadic.Trace.exact_log": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Dyadic.Trace.same": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Dyadic.Trace.paid_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Dyadic.Trace.key_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Dyadic.Trace.call_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Leftist.Trace.final_grid": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Leftist.Trace.resizing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Leftist.Trace.scale_work": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Leftist.Trace.scale_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Dyadic.Trace.grid_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Dyadic.Trace.grid_bits": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Dyadic.Trace.grid_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Dyadic.Trace.controller": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Path.Examples.valid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Path.Examples.overlap_scaled": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Path.Examples.sample_counts": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Raw.Demo.first_four": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Raw.Demo.values": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Raw.Demo.different_grids": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Raw.Fractional.Demo.history": [
+      "propext"
+    ],
+    "Ticket.Machine.Raw.Fractional.Demo.guarantee": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Raw.Fractional.Demo.live_guarantee": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Raw.Fractional.Demo.live_execution": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Raw.Fractional.Demo.tiny_guarantee": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Machine.Raw.Fractional.Demo.timed_guarantee": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Dyadic.Cached.Demo.virtual_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Dyadic.Cached.Demo.lsm_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Dyadic.Heaped.Demo.exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Dyadic.Heaped.Demo.visible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Dyadic.Quick.Demo.raw_ok": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Dyadic.Quick.Demo.projected_ok": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "examples": {
+    "Examples": [
+      "[(0, 9, [0, 1]), (0, 6, [1]), (3, 9, [2]), (3, 6, [0, 2]), (9, 12, [2, 1, 0]), (12, 15, [2]), (12, 15, [1, 0])]",
+      "[[[0]], [[0, 1]]]",
+      "(10, 7, 8, 6)"
+    ],
+    "EndpointDemo": [
+      "[[[9]], [[9]], [[9, 5, 3]], [[9, 5, 3]], [[7], [9, 5, 3]], [[7], [9, 5, 3]]]",
+      "[[[9]], [[9]], [[9, 5, 3]], [[9, 5, 3]], [[13], [9, 5, 3]], [[13, 21], [9, 5, 3]], [[13, 21, 9, 5, 3]]]"
+    ],
+    "RationalDemo": [
+      "[[[9]], [[9]], [[9, 5, 3]], [[9, 5, 3]], [[7], [9, 5, 3]], [[7], [9, 5, 3]]]",
+      "[[[9]], [[9]], [[9, 5, 3]], [[9, 5, 3]], [[13], [9, 5, 3]], [[13, 21], [9, 5, 3]], [[13, 21, 9, 5, 3]]]"
+    ],
+    "FractionalDemo": [
+      "[1, 2, 6, 30, 30, 30, 30]",
+      "[[], [[9]], [[9]], [[3, 9]], [[11], [3, 9]], [[11], [3, 9]], [[11, 3, 9]]]",
+      "[[], [[9]], [[9]], [[3, 9]], [[11], [3, 9]], [[11], [3, 9]], [[11, 3, 9]]]"
+    ],
+    "LiveDemo": [
+      "[(1, []), (2, [[9]]), (6, [[9]]), (30, [[3, 9]]), (30, [[11], [3, 9]]), (30, [[11], [3, 9]]), (30, [[11, 3, 9]])]",
+      "[[], [[9]], [[9]], [[3, 9]], [[11], [3, 9]], [[11], [3, 9]], [[11, 3, 9]]]",
+      "[[], [[9]], [[9]], [[3, 9]], [[11], [3, 9]], [[11], [3, 9]], [[11, 3, 9]]]"
+    ],
+    "AcceleratedDemo": [
+      "[[], [[9]], [[9]], [[3, 9]], [[11], [3, 9]], [[11], [3, 9]], [[11, 3, 9]]]",
+      "999999999999999999999999",
+      "1000000000000000000000000",
+      "[[], [[9]], [[9]], [[9, 3]], [[9, 3, 11]], [[9, 3, 11]], [[9, 3, 11]]]"
+    ],
+    "TimedDemo": [
+      "([[], [[9]], [[9]], [[3, 9]], [[11], [3, 9]], [[11], [3, 9]], [[11, 3, 9]]], 17, 2, 98)",
+      "([[], [[9]], [[9]], [[9, 3]], [[9, 3, 11]], [[9, 3, 11]], [[9, 3, 11]]], 27, 2, 98)",
+      "([[[9]], [[9]], [[9]], [[9]], [[9]], [[9]], [[9]], [[9]]], 24, 2, 78)",
+      "([[[11]], [[11]], [[11]], [[11]], [[11]], [[11]], [[11]], [[11]]], 8, 2, 78)",
+      "([[[9]], [[9]], [[9, 11]], [[9, 11]], [[9, 11]], [[9, 11]]], 18, 2, 76)"
+    ],
+    "WorkDemo": [
+      "(13, 7, 13, { woken := 3, removed := 4, adopted := 4, absorbed := 2, extra := 11 }, 3)",
+      "(7, 3, 17, { woken := 9, removed := 9, adopted := 1, absorbed := 1, extra := 4 }, 2)",
+      "(7, 3, 27, { woken := 17, removed := 17, adopted := 0, absorbed := 0, extra := 4 }, 2)",
+      "(8, 1, 24, { woken := 23, removed := 23, adopted := 0, absorbed := 0, extra := 0 }, 2)"
+    ],
+    "PrecisionDemo": [
+      "[(32, 0, [], []),",
+      " (128, 1, [320], [[0]]),",
+      " (256, 1, [640], [[0]]),",
+      " (1024, 2, [2560, 342], [[0, 1]]),",
+      " (1024, 2, [1, 342], [[0, 1]]),",
+      " (2048, 3, [1, 683, 12289], [[2, 0, 1]]),",
+      " (4096, 3, [1, 1366, 24577], [[2, 0, 1]]),",
+      " (4096, 3, [1, 1366, 24577], [[2, 0, 1]]),",
+      " (8192, 5, [1, 2731, 49153, 1, 1], [[3, 4], [2, 0, 1]])]",
+      "[(32, 0, [], []),",
+      " (128, 1, [320], [[0]]),",
+      " (256, 1, [640], [[0]]),",
+      " (1024, 2, [2560, 342], [[0, 1]]),",
+      " (1024, 2, [1, 342], [[0, 1]]),",
+      " (2048, 3, [1, 683, 12289], [[0, 1, 2]]),",
+      " (4096, 3, [1, 1366, 24577], [[0, 1, 2]]),",
+      " (4096, 3, [1, 1366, 24577], [[0, 1, 2]]),",
+      " (8192, 5, [1, 2731, 49153, 1, 1], [[0, 1, 2, 3, 4], [0, 1, 2]])]",
+      "true",
+      "true"
+    ],
+    "StackDemo": [
+      "[[[1]],",
+      " [[1, 2]],",
+      " [[3], [1, 2]],",
+      " [[3, 4, 1, 2]],",
+      " [[3, 4, 1, 2]],",
+      " [[5], [3, 4, 1, 2]],",
+      " [[6], [5], [3, 4, 1, 2]],",
+      " [[6, 5], [3, 4, 1, 2]],",
+      " [[7, 6, 5], [3, 4, 1, 2]],",
+      " [[7, 6, 5], [3, 4, 1, 2]],",
+      " [[7, 6, 5], [3, 4, 1, 2]],",
+      " [[7, 6, 5], [3, 4, 1, 2]],",
+      " [[7, 6, 5], [3, 4, 1, 2]]]",
+      "true",
+      "[[], [[0]], [[0]], [[0, 1]], [[0, 1]], [[2, 0, 1]], [[2, 0, 1]], [[2, 0, 1]], [[3, 4], [2, 0, 1]]]",
+      "[[], [[0]], [[0]], [[0, 1]], [[0, 1]], [[0, 1, 2]], [[0, 1, 2]], [[0, 1, 2]], [[0, 1, 2, 3, 4], [0, 1, 2]]]",
+      "true",
+      "true"
+    ],
+    "HeapDemo": [
+      "(13, 7, 13, 22, true)",
+      "(7, 3, 27, 23, true)",
+      "(8, 1, 24, 31, true)",
+      "true",
+      "true"
+    ],
+    "HeapViewDemo": [
+      "some [[4], [1, 0], [2], [3]]",
+      "some [[4], [1, 0], [3], [2]]",
+      "some [[4], [0, 1], [2], [3]]",
+      "some [[4], [0, 1], [3], [2]]",
+      "[[], [[0]], [[0]], [[0, 1]], [[0, 1]], [[2, 0, 1]], [[2, 0, 1]], [[2, 0, 1]], [[3, 4], [2, 0, 1]]]",
+      "[[], [[0]], [[0]], [[0, 1]], [[0, 1]], [[0, 1, 2]], [[0, 1, 2]], [[0, 1, 2]], [[0, 1, 2, 3, 4], [0, 1, 2]]]"
+    ],
+    "HeapTraceDemo": [
+      "(13, 7, 22, 1, 1, 0, 0, 0, true)",
+      "(7, 3, 23, 0, 0, 1, 0, 2, true)",
+      "(8, 1, 31, 0, 0, 1, 0, 2, true)",
+      "(10, 0, 0, 0, 0, 0, 0, 0, true)",
+      "(5, 5, 14, 2, 2, 5, 7, 29, 12)",
+      "(5, 5, 14, 2, 2, 5, 7, 29, 12)",
+      "(9, 4, 16, 0, 0, 6, 5, 27, 13)",
+      "(9, 4, 16, 0, 0, 6, 5, 27, 13)"
+    ]
+  }
+}

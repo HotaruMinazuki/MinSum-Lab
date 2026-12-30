@@ -1,0 +1,5 @@
+'Ticket.LSM.Descriptor.scan_eq' depends on axioms: [propext, Quot.sound]
+'Ticket.LSM.Descriptor.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.LSM.Descriptor.length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.LSM.Descriptor.frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.LSM.Descriptor.jobs' depends on axioms: [propext, Classical.choice, Quot.sound]

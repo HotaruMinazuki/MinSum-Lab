@@ -1,0 +1,5 @@
+'Ticket.LSM.Descriptor.frozen_rows' depends on axioms: [propext, Quot.sound]
+'Ticket.LSM.Descriptor.Old.current' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.LSM.Descriptor.Old.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.LSM.Descriptor.Old.match_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.LSM.Descriptor.fits_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

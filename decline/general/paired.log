@@ -1,0 +1,4 @@
+C, A, D, buy, rent, smoothed rent 1325/912 2009/912 2237/912 53861/4560 2009/171 41305903/3502080
+equal ratio 5 14 waits 19/3 349/48
+{'real_episodes': 23539, 'two_contacts': 1519, 'old_contacts': 5204, 'old_price_tight': 0, 'retired_normal': 78083, 'rents': 20967, 'archive_guard': 0, 'archive_spare': 0, 'paths': 3824, 'groups': 4895, 'joint_groups': 4, 'strict_subadditive_groups': 4, 'reuses': 6833, 'early': 4150, 'prefix_alarm': 1691, 'cases': 286, 'events': 8454, 'steps': 2381, 'empty_steps': 969, 'zero_raw_frames': 10, 'raw_nonmonotone': 1675, 'next_heavier': 257, 'single_at_crossing': 125, 'pairs': 91, 'pairs_absorb': 15, 'pairs_ghost_first': 13, 'pairs_ghost_second': 9, 'both_small': 113, 'packs': 111, 'canceled_atoms': 388, 'replaced': 1, 'ghost': 209, 'immediate': 22, 'prefix_heavier': 68}
+PASS

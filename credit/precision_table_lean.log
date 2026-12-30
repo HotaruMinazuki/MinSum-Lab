@@ -1,0 +1,7 @@
+'Ticket.Dyadic.Cached.ready_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Dyadic.Cached.step_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Dyadic.Cached.table_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Dyadic.Cached.raw_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Dyadic.Cached.projected_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Dyadic.Cached.raw_causal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Dyadic.Cached.projected_causal' depends on axioms: [propext, Classical.choice, Quot.sound]

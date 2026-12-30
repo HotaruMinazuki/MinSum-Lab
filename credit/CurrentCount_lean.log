@@ -1,0 +1,4 @@
+'Ticket.LSM.Current.Complete.count' depends on axioms: [propext, Quot.sound]
+'Ticket.LSM.Current.Complete.choose' depends on axioms: [propext, Quot.sound]
+'Ticket.LSM.Current.Complete.read' depends on axioms: [propext, Quot.sound]
+'Ticket.LSM.Current.Complete.recorded' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,32 @@
+{
+  "status": "PROVED",
+  "scope": "finite listed checks only",
+  "python": "3.13.5",
+  "counts": {
+    "base_inputs_knuth_cubic_witness": 5461,
+    "base_independent_interval": 1365,
+    "base_unrestricted_cover_dp": 636,
+    "base_all_paths": 85,
+    "base_k_checks": 1023,
+    "component_cost_and_projection": 4017,
+    "LSM_brute_cover_global_interval": 1029,
+    "KV_reads_checked": 19238,
+    "LSM_greedy_dual": 686,
+    "strict_gap_k=None": 11,
+    "strict_gap_k=2": 20,
+    "arbitrary_paths_lifted": 3815,
+    "numerical_milp_matches": 192,
+    "varied_inputs_times_objectives": 192,
+    "larger_cover_dp": 82
+  },
+  "alphabet_base": [
+    null,
+    0,
+    1,
+    4
+  ],
+  "max_n_base": 6,
+  "varied_seed": 275032,
+  "MILP": "optional numerical cross-check only",
+  "scipy": "1.17.1"
+}

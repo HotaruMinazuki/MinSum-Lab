@@ -1,0 +1,6 @@
+[(0, 9, [0, 1]), (0, 6, [1]), (3, 9, [2]), (3, 6, [0, 2]), (9, 12, [2, 1, 0]), (12, 15, [2]), (12, 15, [1, 0])]
+[[[0]], [[0, 1]]]
+(10, 7, 8, 6)
+'Ticket.Path.Examples.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Path.Examples.overlap_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Path.Examples.sample_counts' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,91 @@
+{
+  "seed": 953918,
+  "depth": 5,
+  "random": 3200,
+  "counts": {
+    "frames": 112346,
+    "zero_query": 6929,
+    "nonunit_query": 16087,
+    "overlap_frames": 53116,
+    "keys_read": 678592,
+    "versions": 186356,
+    "overrides": 73000,
+    "elapsed_markers": 17142,
+    "stale_timers": 3998,
+    "timer_rebuilds": 309,
+    "timer_rows": 616,
+    "visited": 213518,
+    "reused": 540,
+    "empty_images": 1,
+    "written_files": 85385,
+    "dropped_files": 58444,
+    "traces": 12055
+  },
+  "invalid_rejected": 3,
+  "stress": [
+    {
+      "mode": "append",
+      "steps": 240000,
+      "physical_peak": 217,
+      "keys": 240000,
+      "peak_alarms": 194887,
+      "virtual_peak": 217,
+      "counts": {
+        "versions": 240000,
+        "overrides": 0,
+        "elapsed_markers": 32482,
+        "stale_timers": 0,
+        "timer_rebuilds": 0,
+        "timer_rows": 0,
+        "visited": 1442100,
+        "reused": 0,
+        "empty_images": 0,
+        "written_files": 242014,
+        "dropped_files": 241844
+      }
+    },
+    {
+      "mode": "hot",
+      "steps": 240000,
+      "physical_peak": 150,
+      "keys": 1,
+      "peak_alarms": 2,
+      "virtual_peak": 151,
+      "counts": {
+        "versions": 240000,
+        "overrides": 239999,
+        "elapsed_markers": 0,
+        "stale_timers": 3608,
+        "timer_rebuilds": 111880,
+        "timer_rows": 111880,
+        "visited": 240000,
+        "reused": 0,
+        "empty_images": 12962,
+        "written_files": 240000,
+        "dropped_files": 239867
+      }
+    },
+    {
+      "mode": "rotating",
+      "steps": 240000,
+      "physical_peak": 225,
+      "keys": 7578,
+      "peak_alarms": 15156,
+      "virtual_peak": 225,
+      "counts": {
+        "versions": 240000,
+        "overrides": 232422,
+        "elapsed_markers": 32482,
+        "stale_timers": 0,
+        "timer_rebuilds": 37,
+        "timer_rows": 156965,
+        "visited": 1110108,
+        "reused": 0,
+        "empty_images": 0,
+        "written_files": 241984,
+        "dropped_files": 241790
+      }
+    }
+  ],
+  "scope": "Ordinal plans, no data transfer. Variable queries use full-image oracle."
+}

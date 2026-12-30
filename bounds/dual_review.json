@@ -1,0 +1,16 @@
+{
+  "decreasing_4_steps": {
+    "traces": 4928,
+    "literal_columns": 170541,
+    "no_global_loss": 256,
+    "strict_dual_gap": 717,
+    "strict_witness_gap": 543
+  },
+  "lsm_4_steps_seed_26037": {
+    "traces": 480,
+    "literal_columns": 8836,
+    "no_global_loss": 260,
+    "strict_dual_gap": 4,
+    "strict_witness_gap": 6
+  }
+}

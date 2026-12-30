@@ -1,0 +1,3 @@
+{'depth': 1, 'k': 6, 'steps': 9, 'leaves': 6, 'merges': 1, 'writes': 632, 'read': 37, 'upper_opt': 388, 'measured_lower_ratio': 1.72423}
+{'depth': 2, 'k': 12, 'steps': 183, 'leaves': 144, 'merges': 13, 'writes': 531956, 'read': 2290, 'upper_opt': 214129, 'measured_lower_ratio': 2.49497}
+{'depth': 3, 'k': 18, 'steps': 6861, 'leaves': 5832, 'merges': 343, 'writes': 1158346361, 'read': 185251, 'upper_opt': 348983530, 'measured_lower_ratio': 3.31973}

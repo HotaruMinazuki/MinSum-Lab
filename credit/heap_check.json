@@ -1,0 +1,12 @@
+{
+  "seed": 20261231,
+  "random": 180,
+  "counts": {
+    "independent_frames": 4006,
+    "R_traces": 185,
+    "exact_order_frames": 5109,
+    "L_traces": 185,
+    "arbitrary_quotes_traces": 60
+  },
+  "sha256": "a7aaf963d32d2cbf4e715642e13ac5e0fae70d8440d66273fb1ee96b4989ba4e"
+}

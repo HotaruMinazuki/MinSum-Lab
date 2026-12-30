@@ -1,0 +1,3 @@
+'Ticket.Machine.Guard.certify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Guard.margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Guard.timely' depends on axioms: [propext, Quot.sound]

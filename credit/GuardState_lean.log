@@ -1,0 +1,4 @@
+'Ticket.Machine.Guard.weaken' depends on axioms: [propext, Quot.sound]
+'Ticket.Machine.Guard.Weak.trim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Guard.Weak.once' depends on axioms: [propext, Quot.sound]
+'Ticket.Machine.Guard.Weak.jump' depends on axioms: [propext, Classical.choice, Quot.sound]

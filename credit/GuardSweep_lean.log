@@ -1,0 +1,4 @@
+'Ticket.Machine.Guard.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Guard.sweep_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Guard.plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.Machine.Guard.removal' depends on axioms: [propext, Classical.choice, Quot.sound]

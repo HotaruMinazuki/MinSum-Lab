@@ -1,0 +1,8 @@
+'Ticket.LSM.Surface.routed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.LSM.Surface.Routed.no_revival' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.LSM.Surface.Routed.realize' depends on axioms: [propext, Quot.sound]
+'Ticket.LSM.Surface.trimmed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.LSM.Surface.latest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.LSM.Surface.quick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.LSM.Surface.heaped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.LSM.Surface.rational' depends on axioms: [propext, Classical.choice, Quot.sound]

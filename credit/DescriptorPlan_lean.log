@@ -1,0 +1,5 @@
+'Ticket.LSM.Descriptor.Ready.known_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.LSM.Descriptor.Ready.find' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.LSM.Descriptor.Ready.next_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.LSM.Descriptor.Ready.write_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticket.LSM.Descriptor.Ready.builds_eq' depends on axioms: [propext, Classical.choice, Quot.sound]

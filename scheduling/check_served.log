@@ -1,0 +1,333 @@
+{
+  "seed": 418,
+  "factor": 4,
+  "observed_peak": "7/3",
+  "stats": {
+    "positive": 4617,
+    "solo": 2015,
+    "events": 4552,
+    "fired_solo": 908,
+    "columns": 21909,
+    "prefixes": 4111,
+    "swallowed_solo": 994,
+    "direct": 1176,
+    "fired_direct": 685,
+    "gap": 714,
+    "fired_gap": 261,
+    "runs": 560,
+    "zero_reserved": 106,
+    "zero_paid": 22,
+    "arbitrary_dp": 132,
+    "swallowed_gap": 260,
+    "packs": 492,
+    "early": 65,
+    "partial_early": 64,
+    "split_unit": 64,
+    "fired_early": 46,
+    "completed_late": 46,
+    "swallowed_early": 1,
+    "whole": 245,
+    "fired_whole": 123,
+    "park": 332,
+    "hold_one": 3,
+    "fired_hold_one": 1,
+    "swallowed_hold_one": 1,
+    "hold_two": 2,
+    "fired_hold_two": 1,
+    "swallowed_hold_two": 1,
+    "swallowed_direct": 270,
+    "swallowed_whole": 23,
+    "park_pack": 36
+  },
+  "fields": "s mode f D p b c U deposit",
+  "examples": {
+    "old_obstruction": {
+      "online": "63",
+      "opt": "27",
+      "events": [],
+      "counts": {
+        "positive": 25,
+        "solo": 3,
+        "events": 25,
+        "fired_solo": 1,
+        "columns": 231,
+        "prefixes": 21,
+        "swallowed_solo": 2,
+        "direct": 3,
+        "fired_direct": 3,
+        "gap": 19,
+        "fired_gap": 18
+      }
+    },
+    "overlap": {
+      "online": "468",
+      "opt": "366",
+      "events": [],
+      "counts": {
+        "positive": 4,
+        "solo": 1,
+        "events": 4,
+        "columns": 253,
+        "prefixes": 22,
+        "swallowed_solo": 1,
+        "gap": 3,
+        "swallowed_gap": 2,
+        "packs": 2
+      }
+    },
+    "early": {
+      "online": "613/10",
+      "opt": "423/10",
+      "events": [
+        [
+          "2",
+          "early",
+          "4",
+          "13/2",
+          "29/10",
+          "4",
+          "3",
+          "39/10",
+          "21/10"
+        ]
+      ],
+      "counts": {
+        "positive": 7,
+        "solo": 2,
+        "events": 6,
+        "columns": 231,
+        "prefixes": 21,
+        "swallowed_solo": 2,
+        "early": 1,
+        "partial_early": 1,
+        "split_unit": 1,
+        "fired_early": 1,
+        "completed_late": 1,
+        "gap": 2,
+        "fired_gap": 1,
+        "direct": 1,
+        "fired_direct": 1
+      }
+    },
+    "early_interrupted": {
+      "online": "967/10",
+      "opt": "359/5",
+      "events": [
+        [
+          "2",
+          "early",
+          "4",
+          "13/2",
+          "29/10",
+          "4",
+          "3",
+          "39/10",
+          "21/10"
+        ]
+      ],
+      "counts": {
+        "positive": 6,
+        "solo": 2,
+        "events": 5,
+        "columns": 253,
+        "prefixes": 22,
+        "swallowed_solo": 2,
+        "early": 1,
+        "partial_early": 1,
+        "split_unit": 1,
+        "swallowed_early": 1,
+        "packs": 1,
+        "whole": 1,
+        "fired_whole": 1,
+        "direct": 1
+      }
+    },
+    "early_park": {
+      "online": "469/5",
+      "opt": "289/5",
+      "events": [
+        [
+          "2",
+          "early",
+          "4",
+          "13/2",
+          "29/10",
+          "4",
+          "3",
+          "39/10",
+          "21/10"
+        ]
+      ],
+      "counts": {
+        "positive": 9,
+        "solo": 2,
+        "events": 8,
+        "columns": 253,
+        "prefixes": 22,
+        "swallowed_solo": 2,
+        "early": 1,
+        "partial_early": 1,
+        "split_unit": 1,
+        "park": 1,
+        "fired_early": 1,
+        "completed_late": 1,
+        "gap": 2,
+        "fired_gap": 1,
+        "direct": 1,
+        "fired_direct": 1,
+        "packs": 1,
+        "whole": 1,
+        "fired_whole": 1
+      }
+    },
+    "high_one": {
+      "online": "318",
+      "opt": "1476/5",
+      "events": [
+        [
+          "5",
+          "hold_one",
+          "20",
+          "88",
+          "69",
+          "20",
+          "15",
+          "74",
+          "93"
+        ]
+      ],
+      "counts": {
+        "positive": 7,
+        "solo": 5,
+        "events": 7,
+        "columns": 300,
+        "prefixes": 24,
+        "swallowed_solo": 5,
+        "packs": 1,
+        "hold_one": 1,
+        "fired_hold_one": 1,
+        "direct": 1
+      }
+    },
+    "high_one_interrupted": {
+      "online": "679",
+      "opt": "2581/5",
+      "events": [
+        [
+          "5",
+          "hold_one",
+          "20",
+          "88",
+          "69",
+          "20",
+          "15",
+          "74",
+          "93"
+        ]
+      ],
+      "counts": {
+        "positive": 7,
+        "solo": 5,
+        "events": 7,
+        "columns": 325,
+        "prefixes": 25,
+        "swallowed_solo": 5,
+        "packs": 2,
+        "hold_one": 1,
+        "swallowed_hold_one": 1,
+        "whole": 1
+      }
+    },
+    "high_two": {
+      "online": "1429/10",
+      "opt": "1109/10",
+      "events": [
+        [
+          "2",
+          "hold_two",
+          "31/2",
+          "59/2",
+          "71/5",
+          "31/2",
+          "3",
+          "267/10",
+          "42"
+        ]
+      ],
+      "counts": {
+        "positive": 4,
+        "solo": 2,
+        "events": 4,
+        "columns": 231,
+        "prefixes": 21,
+        "swallowed_solo": 2,
+        "hold_two": 1,
+        "fired_hold_two": 1,
+        "gap": 1
+      }
+    },
+    "high_two_interrupted": {
+      "online": "1112/5",
+      "opt": "1909/10",
+      "events": [
+        [
+          "2",
+          "hold_two",
+          "31/2",
+          "59/2",
+          "71/5",
+          "31/2",
+          "3",
+          "267/10",
+          "42"
+        ]
+      ],
+      "counts": {
+        "positive": 4,
+        "solo": 2,
+        "events": 4,
+        "columns": 253,
+        "prefixes": 22,
+        "swallowed_solo": 2,
+        "hold_two": 1,
+        "swallowed_hold_two": 1,
+        "packs": 1,
+        "whole": 1
+      }
+    },
+    "zeroes": {
+      "online": "923/10",
+      "opt": "294/5",
+      "events": [
+        [
+          "5",
+          "early",
+          "7",
+          "13/2",
+          "29/10",
+          "4",
+          "3",
+          "39/10",
+          "21/10"
+        ]
+      ],
+      "counts": {
+        "columns": 351,
+        "prefixes": 26,
+        "positive": 8,
+        "solo": 2,
+        "events": 7,
+        "swallowed_solo": 2,
+        "early": 1,
+        "partial_early": 1,
+        "split_unit": 1,
+        "fired_early": 1,
+        "completed_late": 1,
+        "gap": 2,
+        "fired_gap": 2,
+        "direct": 2,
+        "fired_direct": 1
+      }
+    }
+  }
+}

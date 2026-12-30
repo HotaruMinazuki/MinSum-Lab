@@ -1,0 +1,5 @@
+'OneStep.all_low' depends on axioms: [propext, Quot.sound]
+'OneStep.barrier' depends on axioms: [propext, Quot.sound]
+'OneStep.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneStep.counted' depends on axioms: [propext, Quot.sound]
+'OneStep.cannot_touch' depends on axioms: [propext, Quot.sound]

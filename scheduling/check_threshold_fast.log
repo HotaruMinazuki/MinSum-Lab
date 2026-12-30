@@ -1,0 +1,164 @@
+{
+  "fixed": {
+    "matched": {
+      "explicit": 4932,
+      "structural": 686,
+      "inputs": 618,
+      "steps": 4837,
+      "events": 5628,
+      "columns": 26925,
+      "jumps": 136,
+      "skipped": 696,
+      "period_1": 121,
+      "pending": 28,
+      "external": 85,
+      "period_2": 15
+    },
+    "unexpanded": {
+      "equal": {
+        "steps": 14,
+        "counts": {
+          "explicit": 87,
+          "jumps": 16,
+          "skipped": 55031246531246531246531246531246531246476,
+          "period_1": 3,
+          "pending": 0,
+          "external": 2,
+          "period_2": 13,
+          "structural": 12
+        }
+      },
+      "pending": {
+        "steps": 12,
+        "counts": {
+          "explicit": 25,
+          "jumps": 12,
+          "skipped": 119999999999999999999999999999999999999976,
+          "period_1": 12,
+          "pending": 11,
+          "external": 0
+        }
+      },
+      "unequal": {
+        "steps": 14,
+        "counts": {
+          "explicit": 87,
+          "jumps": 14,
+          "skipped": 27333333333333333333333333333333333333272,
+          "period_1": 1,
+          "pending": 0,
+          "external": 0,
+          "period_2": 13,
+          "structural": 17
+        }
+      },
+      "nested": {
+        "steps": 8,
+        "counts": {
+          "explicit": 58,
+          "jumps": 15,
+          "skipped": 9999999999999999999999999999999999999998999999999999999999999999999999999999999799999999999999999999999999999999999999969999999999999999999999999999999999999995999999999999999999999999999999999999999500000000000000000000000000000000000000089999999999999999999999999999999999999928,
+          "period_1": 8,
+          "pending": 0,
+          "external": 7,
+          "structural": 7,
+          "period_2": 7
+        }
+      }
+    }
+  },
+  "scaled": {
+    "matched": {
+      "explicit": 4430,
+      "structural": 568,
+      "inputs": 538,
+      "steps": 5258,
+      "events": 5874,
+      "columns": 32299,
+      "jumps": 139,
+      "skipped": 1444,
+      "period_1": 88,
+      "pending": 23,
+      "external": 65,
+      "period_2": 51
+    },
+    "unexpanded": {
+      "equal": {
+        "steps": 14,
+        "counts": {
+          "explicit": 93,
+          "jumps": 15,
+          "skipped": 75174032039180900827135503142508396448792,
+          "period_1": 2,
+          "pending": 0,
+          "external": 1,
+          "period_2": 13,
+          "structural": 19
+        }
+      },
+      "zero": {
+        "steps": 8,
+        "counts": {
+          "explicit": 31,
+          "jumps": 8,
+          "skipped": 104728546409807355516637478108581436077029,
+          "period_1": 1,
+          "pending": 0,
+          "external": 0,
+          "period_2": 7,
+          "structural": 1
+        }
+      },
+      "pending": {
+        "steps": 12,
+        "counts": {
+          "explicit": 25,
+          "jumps": 12,
+          "skipped": 163922942206654991243432574430823117337979,
+          "period_1": 12,
+          "pending": 11,
+          "external": 0
+        }
+      },
+      "mixed": {
+        "steps": 9,
+        "counts": {
+          "explicit": 39,
+          "jumps": 8,
+          "skipped": 100175131348511383537653239929947460595411,
+          "period_1": 1,
+          "pending": 0,
+          "external": 8,
+          "period_2": 7,
+          "structural": 2
+        }
+      },
+      "unequal": {
+        "steps": 14,
+        "counts": {
+          "explicit": 85,
+          "jumps": 14,
+          "skipped": 37338003502626970227670753064798598949151,
+          "period_1": 1,
+          "pending": 0,
+          "external": 0,
+          "period_2": 13,
+          "structural": 17
+        }
+      },
+      "nested": {
+        "steps": 8,
+        "counts": {
+          "explicit": 60,
+          "jumps": 15,
+          "skipped": 8196147110332749562171628721541155866898332749562171628721541155866900175131348122942206654991243432574430823117338003442346760070052539404553415061295971978976492119089316987740805604203152364273203872679509632224168126094570928196147110414413309982486865148861646234676007005179,
+          "period_1": 8,
+          "pending": 0,
+          "external": 7,
+          "structural": 13,
+          "period_2": 7
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,5 @@
+'Ticket.LSM.Surface.no_split' depends on axioms: [propext, Quot.sound]
+'Ticket.LSM.Surface.batch_whole' depends on axioms: [propext, Quot.sound]
+'Ticket.LSM.Surface.newly_live' depends on axioms: [propext, Quot.sound]
+'Ticket.LSM.Surface.Stage.realize' depends on axioms: [propext, Quot.sound]
+'Ticket.LSM.Surface.stage' depends on axioms: [propext, Classical.choice, Quot.sound]
