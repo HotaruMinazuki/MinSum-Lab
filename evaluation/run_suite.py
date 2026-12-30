@@ -91,7 +91,7 @@ def main():
     assert args.repeat>0 and args.name and Path(args.name).name==args.name and args.name not in (".","..")
     assert len(set(args.engines)) == len(args.engines)
     for mode in args.engines:
-        if not (mode in ("pebble","lmdb","rocksdb") or (mode.startswith("mskv.") and mode[5:].replace("-","").isalnum())):
+        if not (mode in ("pebble","lmdb","rocksdb","lmdb-native","rocks-native") or (mode.startswith("mskv.") and mode[5:].replace("-","").isalnum())):
             raise ValueError(mode)
     assert BIN.is_file(),BIN
     device = args.device
@@ -150,6 +150,8 @@ def main():
                 else:
                     name_parts = engine.split(".")
                     cmd = [BIN,"run","-engine",name_parts[0],"-trace",trace,"-db",db,"-out",out]
+                    if engine=="lmdb-native":
+                        cmd.extend(["-map-mib",str(args.map_mib)])
                     if len(name_parts)>1:
                         cmd.extend(["-policy",name_parts[1]])
                     cmd.extend(["-ws-mib",str(args.ws_mib),"-sample-every",str(args.sample_every),"-unit",str(args.unit)])

@@ -13,7 +13,7 @@ import (
 
 type Config struct {
 	Engine, Path, Policy                             string
-	WorkingSetMiB, SampleEvery                       int
+	WorkingSetMiB, SampleEvery, MapMiB               int
 	MemBytes, CacheBytes, BlockBytes, MaxRuns, FanIn int
 	UnitBytes                                        uint64
 	TempBytes, MergeRate, WALBytes                   int64
@@ -40,7 +40,19 @@ var policies = map[string]func(Config) kv.Policy{
 	"none":     func(c Config) kv.Policy { return nil },
 }
 
+// Optional C bindings register at build time. Ordinary builds use only Go.
+type adapter struct {
+	open    func(Config) (driver, error)
+	options func(Config) map[string]any
+	version string
+}
+
+var adapters = map[string]adapter{}
+
 func (c Config) options() map[string]any {
+	if a, ok := adapters[c.Engine]; ok {
+		return a.options(c)
+	}
 	m := map[string]any{"single_client": true}
 	if c.Engine == "oracle" {
 		return m
@@ -84,6 +96,9 @@ func (c Config) options() map[string]any {
 	return m
 }
 func (c Config) version() string {
+	if a, ok := adapters[c.Engine]; ok {
+		return a.version
+	}
 	if c.Engine == "oracle" {
 		return "sorted-map/1"
 	}
@@ -105,6 +120,9 @@ func (c Config) open() (driver, error) {
 	}
 	if c.MemBytes < 65536 || c.MemBytes%2 != 0 || c.CacheBytes <= 0 || c.BlockBytes < 128 {
 		return nil, errors.New("invalid memory or block parameters")
+	}
+	if a, ok := adapters[c.Engine]; ok {
+		return a.open(c)
 	}
 	switch c.Engine {
 	case "mskv":

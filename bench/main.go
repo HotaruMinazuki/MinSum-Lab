@@ -55,7 +55,8 @@ func command(args []string) error {
 		c := Config{}
 		flags.IntVar(&c.WorkingSetMiB, "ws-mib", 0, "enforced Windows process working-set maximum, MiB (0: unchanged)")
 		flags.IntVar(&c.SampleEvery, "sample-every", 0, "emit cumulative process and operation timing samples every N wire operations")
-		flags.StringVar(&c.Engine, "engine", "", "oracle, mskv or pebble")
+		flags.StringVar(&c.Engine, "engine", "", "oracle, mskv, pebble or an optional native engine")
+		flags.IntVar(&c.MapMiB, "map-mib", 512, "LMDB address space in MiB")
 		flags.StringVar(&c.Path, "db", "", "new or empty database directory")
 		flags.StringVar(&c.Policy, "policy", "adaptive", "mskv policy name")
 		flags.IntVar(&c.MemBytes, "mem", 4<<20, "nominal aggregate write buffer budget")

@@ -75,7 +75,7 @@ def collect(group):
                 disk = d["disk"]
                 proc = report["process_write_bytes"]
                 m = metrics
-                if engine=="rocksdb":
+                if engine in ("rocksdb","rocks-native"):
                     wal,flush,comp,inp = [m.get("rocksdb."+x) for x in (
                         "wal.bytes","flush.write.bytes","compact.write.bytes","compact.read.bytes")]
                     debt = m.get("estimate-pending-compaction-bytes")
