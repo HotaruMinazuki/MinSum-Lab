@@ -155,3 +155,27 @@ python -B -m sim.oracle12_audit --small 1100 --large 1850 --buckets 15000 --spar
 **DISPROVED**　[两类信用策略反例](logs/failures.json) 的一般证明在 [PROOFS.md](PROOFS.md) 第 7 节。
 
 **OPEN**　精确最小竞争常数仍未确定。工程上，记录位掩码、大整数、重放当前键版本、精确全局权重和完整路径都需要真实 CPU 与内存。本目录不声称实现了生产存储引擎或实际设备性能突破。
+
+## 两个不同的受限问题
+
+* [硬容量随机化](../research/K_UPPER.md)只计建造，输入须预先固定。传入可复现随机数发生器只用于实验。理论使用独立均匀位。小容量有理参数与大容量渐近分析分列。
+* [全并前最多两次到达](../scheduling/two_arrivals.md)仍计 Min-Sum，第三次提前到达会抛出异常。接受何种输入与策略的输出有关。
+
+~~~python
+from random import Random
+from sim import run
+from sim.hard_random import RandomK, parameters
+from sim.two_arrivals import TwoArrivals
+
+xs = [8, 9, 13] + [None]*10
+assert run(xs, TwoArrivals()).cost == 91
+hard = run(xs, RandomK(2, Random(173)))
+assert hard.max_components <= 2
+assert hard.cost == hard.build
+print(parameters(2)[2].bound)
+~~~
+
+~~~powershell
+python -B -m sim.check_hard_random
+python -B -m sim.check_two_arrivals
+~~~

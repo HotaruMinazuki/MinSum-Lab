@@ -18,7 +18,7 @@ $$
 只对 $w>0$ 发一个服务长为 $w$ 的正原子。沿原规则接管所有截止不晚于 $e$ 的旧池，预并候选文件中总标称严格小于 $g$ 的最长截止前缀。记仍在新池内但未并入主件的外件材料并集为 $V$。对每个本轮热料执行
 
 $$
- N_x\leftarrow V\cap\{y\mid\operatorname{id}(y)>c_x\},\qquad
+ N_x\leftarrow V\cap\{y\mid\mathrm{id}(y)>c_x\},\qquad
  c_x\leftarrow\text{本次已到达的最后版本序号}.
 $$
 
@@ -79,3 +79,4 @@ python -B pilot.py
 python -B repeat.py
 lean -j1 Cold.lean
 ~~~
+

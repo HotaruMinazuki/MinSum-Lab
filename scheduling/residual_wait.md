@@ -7,7 +7,7 @@
 取 $h,\ell>0$。在时刻 $s$，把已有池中本次触发的池记为 $\mathcal P$。每个触发池必须取走全部成熟物理件。其余池不向本次激活提供旧材料。记
 
 $$
-M=\sum_{\text{取走的旧物理件 }F}\operatorname{nom}(F),\qquad
+M=\sum_{\text{取走的旧物理件 }F}\mathrm{nom}(F),\qquad
 v=\max\bigl(\{0\}\cup\{e_P-s:P\in\mathcal P\}\bigr).
 $$
 

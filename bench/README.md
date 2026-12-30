@@ -7,6 +7,7 @@
 在本目录启动 PowerShell。下列一次性命令在同级 tmp 下创建新目录，不清理旧数据。首次构建需要 Go 访问已固定版本的依赖，后续可重用本地缓存。原型代码通过 `go.work` 与 `go.mod` 引用相邻 `engine` 目录。
 
 ~~~powershell
+$env:GOWORK = 'auto'
 $env:CGO_ENABLED = '0'
 go mod verify
 go vet ./...

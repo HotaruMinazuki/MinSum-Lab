@@ -3,8 +3,8 @@
 **Lean 4.19.0 和 Std。** 输入是两两不交的有限版本批次，每条记录只插入一次，具有固定非负有理权重。每次查询收取每文件 1 单位读费。文件首次出现或间断后重新出现时，按其记录总权重收费。对任意合法比较路径，确定性控制器逐前缀满足
 
 $$
-\operatorname{build}_{\rm ALG}+\operatorname{read}_{\rm ALG}
-\le 3\bigl(\operatorname{build}_{\rm cmp}+\operatorname{read}_{\rm cmp}\bigr).
+\mathrm{build}_{\rm ALG}+\mathrm{read}_{\rm ALG}
+\le 3\bigl(\mathrm{build}_{\rm cmp}+\mathrm{read}_{\rm cmp}\bigr).
 $$
 
 比较件可重叠、拆分或重组，可在空输入步变化。没有初始余额、加法项、最小正权下界或预知的公共分母。每条记录只在出生时需要报价。纯零批、批内零记录、空批和空输入均在定理范围内。

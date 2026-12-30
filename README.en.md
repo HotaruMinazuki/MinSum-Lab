@@ -1,6 +1,6 @@
 # MinSum-Lab
 
-**Haibo Hu (胡海波)** · [@HotaruMinazuki](https://github.com/HotaruMinazuki) · [First verified snapshot v1.0.0](https://github.com/HotaruMinazuki/MinSum-Lab/tree/v1.0.0) · [Attribution and rights](NOTICE.md) · [CITATION.cff](CITATION.cff)
+**Haibo Hu (胡海波)** · [@HotaruMinazuki](https://github.com/HotaruMinazuki) · [First verified snapshot v1.0.0](https://github.com/HotaruMinazuki/MinSum-Lab/releases/tag/v1.0.0) · [Attribution and rights](NOTICE.md) · [CITATION.cff](CITATION.cff)
 
 [中文](README.md) · [Model and proof](research/BALANCE.md) · [Lean build](formal/README.md) · [Reproduction](REPRODUCING.md) · [Benchmarks](evaluation/RESULTS.md)
 
@@ -33,6 +33,10 @@ $$
 The coefficients agree at $a=\sqrt3-1$. At fixed prices a final potential cancels the birth charge. The general implementation uses repeated finite approximations to current prices. The integer scheduler never needs a comparison of two arbitrary real numbers. See the [construction](research/BALANCE.md) and [finite-precision controller](formal/TrimDevice.lean).
 
 **OPEN.** The best deterministic factor is between $1+1/\sqrt2$ and 3 for fixed prices. See the [hand proof of the lower bound](scheduling/general_lower.md) and [randomized certificate](scheduling/affine_lower.md). [Restricted merge bounds](bounds/README.md) depend on the exact rules for empty batches.
+
+## Separate result for a hard limit of k components
+
+**Hand proof, after v1.0.0.** With additive weights, build cost alone and an oblivious input, the optimal randomized ratio for two components is $e/(e-1)$. The [lower bound](research/K_LOWER.md) applies to arbitrary online covers, including overlapping copies. It grows as $\ln k+\ln\ln k+o(1)$. The [upper bound](research/K_UPPER.md) is $k/(\ln k+1-o(1))$ for large $k$, with a second choice strictly below $k$ for all $k\ge2$. The proof builds on the [SciDis manuscript](https://github.com/OleSpjeldnas/scidis-discoveries/blob/8c189fd0b65ea12c058050cc675c7ad297bac36b/discoveries/randomized-k-component-dynamization-k-over-log-k/paper.md). It separates mandatory writes from rewrites, replaces epoch resets with fractional progress, and uses rational updates. [Exact shift integration](sim/check_hard_random.py) checks finite instances. These results have no end-to-end Lean proof.
 
 ## Check the archive
 

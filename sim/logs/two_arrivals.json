@@ -1,0 +1,35 @@
+{
+  "seed": 71237,
+  "counts": {
+    "overlap_dp": 150,
+    "traces": 2139,
+    "steps": 28187,
+    "excluded_traces": 711,
+    "breakpoints": 247758,
+    "near_irrational": 216
+  },
+  "modes": {
+    "first-now": 1283,
+    "first-wait": 522,
+    "pair-now": 397,
+    "second-wait": 83,
+    "second-now": 529,
+    "pair-later": 5
+  },
+  "max_trace_ratio": "91/61",
+  "max_trace": [
+    "8",
+    "9",
+    "13",
+    "None",
+    "None",
+    "None",
+    "None",
+    "None",
+    "None",
+    "None",
+    "None",
+    "None",
+    "None"
+  ]
+}

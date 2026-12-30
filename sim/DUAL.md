@@ -3,7 +3,7 @@
 **PROVED（本轮推导，未作首创性声明）**　以下给出一份因果生成的下界证书。固定非负权重时，任一前缀的证书值都恰等于同一前缀的一般覆盖 Min-Sum OPT。任意逐记录非增权重与论文 LSM 中，证书值 $Y$、离线可行路径 $C$ 和总掉权 $D_{\rm loss}$ 满足
 
 $$
- B_0\le Y\le {\rm OPT}\le\operatorname{cost}(C)
+ B_0\le Y\le {\rm OPT}\le\mathrm{cost}(C)
  \le Y+D_{\rm loss}\le 2Y,
  \qquad
  B_0=\sum_x d_{b_x}(x),\qquad
