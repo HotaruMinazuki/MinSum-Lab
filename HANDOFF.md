@@ -20,7 +20,9 @@
 
 核对[活键转换](decline/general/STACK_TAGS.md)时，活标签按最早的原批归给辅助栈件，新键只有一次出生和至多一次删除。已沿用的物理文件不能随责任改变。
 
-复查[第三批到来时的两条界](research/THREE_WAIT.md)，下界要保留两种继续方式的共同等待时长，上界的分区要在所有角点选择同一种方案。执行 `python -B -m sim.check_three_wait`。
+[等重三批的精确值](research/THREE_EQUAL.md)用 `python -B -m sim.check_three_equal` 检查。第六个正批后需要区分全局离线栈路径中正批是否已经在一件上。
+
+复查[第三批到来时的两条旧界](research/THREE_WAIT.md)，下界要保留两种继续方式的共同等待时长，上界的分区要在所有角点选择同一种方案。执行 `python -B -m sim.check_three_wait`。
 
 复查[随机下界 1.255](scheduling/hazard_lower.md)时，先按上轮最大件核对末帧两件的全部情况，再看截断时间的读取积分和两个势函数的符号。运行 `python -B scheduling/hazard_check.py`。
 

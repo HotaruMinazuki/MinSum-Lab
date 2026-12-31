@@ -197,7 +197,9 @@ python -B -m sim.check_reductions
 
 分别核对 [17/11 的六种停机分支](research/EQUAL_WAIT.md)、[输入化简](research/NORMAL_FORMS.md)和[批重比递推](research/SPREAD.md)。两个入口也包含在 `--hard` 中。保留断言，省略 `--save` 即对照存档。
 
-[第三批到来的情况](research/THREE_WAIT.md)另用 `python -B -m sim.check_three_wait`。它逐项计算六次插入的下界见证、三批上界的分区角点，并对照[运行记录](sim/logs/three_wait.json)。
+[等正批重三批精确值](research/THREE_EQUAL.md)使用 `python -B -m sim.check_three_equal`。标准库即可。核验 74 个分支、384 个见证、274 个区域和 1,096 个角点，并回放 2,449 条合法轨迹。
+
+[第三批到来的原始区间](research/THREE_WAIT.md)另用 `python -B -m sim.check_three_wait`。它逐项计算六次插入的下界见证、三批上界的分区角点，并对照[运行记录](sim/logs/three_wait.json)。
 
 ## 增量搬运的两组前缀测试
 
