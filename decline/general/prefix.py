@@ -98,6 +98,7 @@ class Prefix:
     rate, extra, fund, kappa = RATE, EXTRA, FUND, KAPPA
     grant, factor, floor = L, A, FLOOR
     use_boundary = False
+    reserve_units = False
 
     def __init__(self, check=True, jumps=True):
         self.check, self.jumps = check, jumps
@@ -110,6 +111,7 @@ class Prefix:
         self.writes = self.reads = self.expired = Q(0)
         self.universe = 0
         self.boundary = self.boundary_loss = Q(0)
+        self.advanced = Q(0)
 
     @property
     def cost(self):
@@ -241,11 +243,16 @@ class Prefix:
         self.pools = kept
         return files, packets
 
+    def scan_amount(self, span, pending):
+        if self.reserve_units:
+            return (1+self.extra)*pending
+        return span+self.extra*pending
+
     def arrange(self, base, rem, packets):
         s, e = self.now, base.end
         D = e-s
         assert D > 0
-        A0 = U = Q(0)
+        A0 = U = draw = Q(0)
         fresh, waiting = [], []
         E = e
         locked = 0
@@ -272,11 +279,17 @@ class Prefix:
                     return changed
 
         def lock(count):
-            nonlocal A0, U, E, locked
+            nonlocal A0, U, E, locked, draw
             for f in rem[:count]:
                 done, unpaid = split(f.parts, s)
                 A0 += f.end-s
-                U += size(unpaid)
+                pending = size(unpaid)
+                U += pending
+                if self.reserve_units:
+                    claim = max(Q(0), (1+self.extra)*pending-(f.end-s))
+                    draw += claim
+                    self.stats['pending_draws'] += int(claim > 0)
+                    self.stats['pending_without_draw'] += int(pending > 0 and not claim)
                 plan, E = self.issue(done, E)
                 waiting.extend(unpaid)
                 fresh.extend(plan)
@@ -286,14 +299,14 @@ class Prefix:
         clear(packets)
         while True:
             rem.sort(key=lambda f: f.end)
-            T = A0+self.extra*U
+            T = self.scan_amount(A0, U)
             j = 0
             mode = 'gap'
             for f0 in rem:
                 if e-T <= f0.end:
                     break
                 _, later = split(f0.parts, s)
-                cost = f0.end-s+self.extra*size(later)
+                cost = self.scan_amount(f0.end-s, size(later))
                 if T+cost >= e-f0.end:
                     mode = 'cross'
                     break
@@ -305,7 +318,7 @@ class Prefix:
             if outer and outer.wake < f:
                 h = outer.wake
                 lock(sum(g.end <= h for g in rem))
-                assert A0+self.extra*U < e-h
+                assert self.scan_amount(A0, U) < e-h
                 if clear([]):
                     self.stats['rescan'] += 1
                     assert all(g.end >= h for g in rem)
@@ -320,22 +333,29 @@ class Prefix:
             break
         v, ell, c = e-f, f-s, E-e
         assert size(fresh) == c and size(waiting) == U <= A0
-        assert (1+self.extra)*U <= A0+self.extra*U <= v
+        assert (1+self.extra)*U <= self.scan_amount(A0, U) <= v
         assert all(f <= g.end <= E for g in rem)
         assert all(x.end <= f for x in waiting)
         root = None
         crossing = Q(0)
         if locked:
             root = self.physical(waiting+fresh, E)
-            bank = self.fund*D+A0+(1+self.fund)*c-self.rate*U
+            bank = self.fund*D+A0+(1+self.fund)*c-self.rate*U+draw
+            self.advanced += draw
+            if self.reserve_units:
+                assert A0+draw >= (1+self.extra)*U
+                self.stats['takeover_needs_draw'] += int(bank-draw < D+c+ell)
             assert bank >= D+c+ell
             if self.use_boundary and mode == 'cross':
                 assert rem and rem[0].end == f
                 crossing = size(split(rem[0].parts, s)[1])
                 self.stats["crossing_reserve"] += int(crossing > 0)
-                self.stats["reserve_needed"] += int(A0+self.extra*U+(self.fund-2)*ell < v)
+                self.stats["reserve_needed"] += int(self.scan_amount(A0, U)+(self.fund-2)*ell < v)
             if mode != 'sleep':
-                assert A0+self.extra*(U+crossing)+(self.fund-2)*ell >= v
+                if self.reserve_units:
+                    assert (1+self.extra)*(U+crossing) >= v
+                else:
+                    assert A0+self.extra*(U+crossing)+(self.fund-2)*ell >= v
             self.stats['partial'] += int(bool(c and U))
             self.stats['several_files'] += locked > 1
         else:
@@ -393,7 +413,13 @@ class Prefix:
             due = min(pool.crossing, size(rem[0].parts))
             self.boundary += due
             self.boundary_loss += pool.crossing-due
-            funds += self.extra*pool.crossing
+            if self.reserve_units:
+                amount = max(Q(0), (1+self.extra)*pool.crossing-(f-pool.start))
+                self.advanced += amount
+                funds += amount
+                self.stats['edge_draws'] += int(amount > 0)
+            else:
+                funds += self.extra*pool.crossing
             self.stats["boundary_paid"] += int(due > 0)
             self.stats["boundary_expired"] += int(pool.crossing > due)
         if pool.root:
@@ -403,7 +429,9 @@ class Prefix:
             assert d >= 0 and all(x.start >= base.end for x in pending)
             self.loss += d
             self.stats['fired_loss'] += d > 0
-            assert funds+self.grant*w+(self.rate+self.extra)*d >= (1+self.fund)*(pool.cap-f+w)
+            bonus = 0 if self.reserve_units else self.extra
+            assert (funds+(self.grant-self.extra+bonus)*w+(self.rate+bonus)*d
+                    >= (1+self.fund)*(pool.cap-f+w))
             plan, end = self.issue(ready, pool.cap, late=True)
             if end > base.end:
                 rem = [base]+rem
@@ -489,6 +517,8 @@ class Prefix:
         self.H1 += dt
         if pool.crossing:
             self.boundary += dt
+            if self.reserve_units:
+                self.advanced += self.extra*dt
         self.receipts.append((queue[0].parts[0].block, self.t, self.t, s, s+dt))
         self.built += self.rate*dt
         self.area += dt*sum(len(p.files)+1 for p in self.pools)

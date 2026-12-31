@@ -8,7 +8,7 @@ from pathlib import Path
 from random import Random
 
 from .audit import rewrite, weighted
-from .boundary import A, Boundary, Intervals, KAPPA, FLOOR, EPS, L, RATE, coefficients
+from . import boundary as baseline
 from .check_prefix import histories
 from sim.general import envelope
 from sim.model import members, union
@@ -16,7 +16,9 @@ from sim.oracle12_audit import check_rows, deals
 from sim.setopt import evaluate, set_dp
 
 
-def compare(a, rows, path, actual, stats, pieces=None):
+def compare(a, rows, path, actual, stats, pieces=None, *, model=baseline):
+    A, KAPPA, FLOOR = model.A, model.KAPPA, model.FLOOR
+    L, RATE, coefficients = model.L, model.RATE, model.coefficients
     sparse = pieces is not None
     eps = a.eps if sparse else 0
     floor = ([(Q(0),)+tuple(max(FLOOR, x) for x in row[1:]) for row in rows]
@@ -76,7 +78,8 @@ def compare(a, rows, path, actual, stats, pieces=None):
     stats["paths"] += 1
 
 
-def sparse_run(rows, rng, stats, events, eps):
+def sparse_run(rows, rng, stats, events, eps, *, model=baseline):
+    KAPPA, FLOOR, Intervals = model.KAPPA, model.FLOOR, model.Intervals
     a = Intervals(eps=eps, audit=True)
     out, pieces, offsets = [], [], [0]
     for row in rows:
@@ -111,9 +114,9 @@ def sparse_run(rows, rng, stats, events, eps):
         else:
             repeated.append(())
     for path in (full, repeated):
-        compare(a, rows, path, actual, stats, pieces)
+        compare(a, rows, path, actual, stats, pieces, model=model)
     if len(rows[-1]) <= 8:
-        compare(a, rows, set_dp(rows).covers, actual, stats, pieces)
+        compare(a, rows, set_dp(rows).covers, actual, stats, pieces, model=model)
         stats["arbitrary_cover_dp"] += 1
     events.update(a.stats)
     stats["interval_inputs"] += 1
@@ -121,7 +124,8 @@ def sparse_run(rows, rng, stats, events, eps):
     stats["interval_queries"] += a.queries
 
 
-def check_rotations(stats):
+def check_rotations(stats, model=baseline):
+    RATE, Boundary, Intervals = model.RATE, model.Boundary, model.Intervals
     seen = Counter()
     for den in (151, 154, 161, 167):
         price = 5*RATE/den
@@ -139,7 +143,7 @@ def check_rotations(stats):
                     n = k
                     assert literal.advance(*args) == fast.advance(*args)
                     for key in ("H0", "H1", "late", "loss", "area", "built", "paid", "P",
-                                "reads", "boundary", "boundary_loss", "expired", "retired", "now"):
+                                "reads", "boundary", "boundary_loss", "expired", "retired", "now", "advanced"):
                         assert getattr(literal, key) == getattr(fast, key)
                     # Pool equality intentionally uses identity in the scheduler.
                     assert repr(literal.pools) == repr(fast.pools)
@@ -148,7 +152,8 @@ def check_rotations(stats):
     assert seen["cycles_2"] > 0 and seen["cycles_3"] > 0
 
 
-def audit():
+def audit(model=baseline):
+    Boundary, EPS, coefficients = model.Boundary, model.EPS, model.coefficients
     stats, events, sparse_events = Counter(), Counter(), Counter()
     for rows, paths in histories():
         a = Boundary()
@@ -157,9 +162,9 @@ def audit():
         actual = evaluate(rows, a.actual)
         assert a.cost == actual.cost
         for path in paths:
-            compare(a, rows, path, actual, stats)
+            compare(a, rows, path, actual, stats, model=model)
         if len(rows[-1]) <= 8:
-            compare(a, rows, set_dp(rows).covers, actual, stats)
+            compare(a, rows, set_dp(rows).covers, actual, stats, model=model)
             stats["arbitrary_cover_dp"] += 1
         events.update(a.stats)
         stats["full_inputs"] += 1
@@ -169,7 +174,7 @@ def audit():
     for i in range(448):
         rows = deals(rng, rng.randrange(1, 8), rng.randrange(2, 15), i % 3)
         check_rows(rows)
-        sparse_run(rows, rng, stats, sparse_events, (EPS, Q(0), Q(1, 8), EPS)[i % 4])
+        sparse_run(rows, rng, stats, sparse_events, (EPS, Q(0), Q(1, 8), EPS)[i % 4], model=model)
 
     for ws in product((Q(1, 4), 1, 6, 10), repeat=3):
         both = [Boundary(jumps=flag) for flag in (False, True)]
@@ -179,7 +184,7 @@ def audit():
                       "boundary", "boundary_loss"):
                 assert getattr(both[0], k) == getattr(both[1], k)
         stats["jump_checks"] += 1
-    check_rotations(stats)
+    check_rotations(stats, model)
     assert all(events[k] for k in ("boundary_paid", "reserve_needed", "boundary_expired",
                                     "take_sleep", "rescan", "fired_loss"))
     return {"checks": dict(stats), "full": dict(events), "interval": dict(sparse_events),

@@ -71,7 +71,7 @@ class Intervals(Boundary):
         cache = {}
         def ask(a, b):
             if (a, b) not in cache:
-                cache[a, b] = max(FLOOR, Q(amount(quote(a, b))))
+                cache[a, b] = max(self.floor, Q(amount(quote(a, b))))
                 self.queries += 1
             return cache[a, b]
 
@@ -94,12 +94,12 @@ class Intervals(Boundary):
             x = ordered[j]
             return (x & -x).bit_length()-1
 
-        hit = screen(prices, lambda j: ask(first(j), m), KAPPA, self.eps, budget)
+        hit = screen(prices, lambda j: ask(first(j), m), self.kappa, self.eps, budget)
         if hit:
             cut, price = hit
             suffix = (1 << m)-(1 << first(cut))
             retire = prices[cut]
-            assert retire > KAPPA*price
+            assert retire > self.kappa*price
             removed = set(ordered[cut:])
             dest = max((holders[b] for b in ordered[cut:]), key=lambda p: p.cap)
             assert not dest.packet & ~suffix
@@ -107,7 +107,7 @@ class Intervals(Boundary):
             self.stats["packets"] += 1
             self.stats["several_sources"] += len({holders[b] for b in removed}) > 1
             self.retired += retire
-            self.expired += retire/RATE
+            self.expired += retire/self.rate
             self.P += price
             for pool in self.pools:
                 for f in pool.files:
