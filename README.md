@@ -52,6 +52,8 @@ $$
 
 **PROVED · 手证**　在 [v1.0.0](https://github.com/HotaruMinazuki/MinSum-Lab/releases/tag/v1.0.0) 之后的研究中，固定权、输入预先确定的随机算法在 $k=2$ 时有精确最优比 $e/(e-1)$。在 [$k=3$ 时](research/THREE_SLOTS.md)，精确值为 $d_3=d_2/(1-\exp(-d_2))\approx1.99133141637$。[四件](research/FOUR_SLOTS.md)、[五件](research/FIVE_SLOTS.md)和[六件](research/SIX_SLOTS.md)的精确值分别为 $d_4\approx2.30615247270$、$d_5\approx2.56137817749$ 和 $d_6\approx2.77565386561$。允许零重非空批时，这些值与正批重量比无关。允许离线和在线双方使用任意重叠覆盖。一般 $k$ 的[下界](research/K_LOWER.md)为 $\ln k+\ln\ln k+o(1)$，[上界](research/K_UPPER.md)可取 $k/(\ln k+1-o(1))$，另有每个 $k>1$ 都优于 $k$ 的有限参数。这一问题不收读取费，与上表分开。推导沿用[SciDis 手稿](research/LITERATURE.md)的非负点对分解和随机平移。[精确期望检查](sim/check_hard_random.py)可复现，未作端到端形式化。
 
+另有[多一个位置的离线精确节省界](research/SPARE_SLOT.md)。从 $d$ 件增加到 $d+1$ 件，最优重写费至少节省 $1/(\binom{d+1}{2}-1+(35-\sqrt5)/20)$ 的比例。该比例不含所有批次的首次写入。
+
 回到读写总费，对手若在在线全并前最多给两批，则最优确定性常数恰为 $1+1/\sqrt2$。对[同一受限对手](scheduling/two_arrivals.md)，若正批等重，最优比严格降到 [17/11](research/EQUAL_WAIT.md)。其五批下界也适用于任意到达。另见[批重比的连续性和收敛界](research/SPREAD.md)、[LSM 与 General 最优比的等价输入类](research/NORMAL_FORMS.md)。
 
 ## 为什么一次读费不会被重复花掉

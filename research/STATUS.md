@@ -24,6 +24,7 @@
 | **DISPROVED** | $O(\min\{k,\log^*m\})$ 竞争比。预先固定长度、正整数权、单条插入时，随机算法也达不到 | [有限分组下界](SHORT_LOWER.md)、[投影与费用](HostPath.lean) |
 | **PROVED · 手证** | 容量 $k$ 同时对任意 $h\le k$ 有确定性 $4(k+1)/(k-h+1)$ 界。包括降权与定义 1.2 LSM | [资源增强](AUGMENTATION.md)、[收费引理](../real/OverflowBound.lean) |
 | **PROVED · 手证** | 固定权无记忆随机算法，预先固定的输入，期望不超过 $k$ 倍 | [证明](MEMORYLESS.md)、[一步期望](../real/PivotDrift.lean) |
+| **PROVED · 手证** | 从 $d$ 件到 $d+1$ 件时，离线重写费至少减少 $1/(\binom{d+1}{2}-1+(35-\sqrt5)/20)$ 的比例，常数最优 | [证明和紧例](SPARE_SLOT.md)、[构造](../sim/spare_slot.py) |
 | **PROVED · 手证** | 正批次重量比 $W$ 固定时确定性最优值恰为 $k$，随机最优值为 $\ln k+\ln\ln k+o(1)$。无零重非空批另有确定性 $2W$ | [等正重下界](EQUAL_POSITIVE.md)、[切换证明](BOUNDED_RATIO.md)、[最大写入次数](PASCAL.md) |
 | **PROVED · 手证** | 固定权 $k=2$ 最优随机竞争比 $e/(e-1)$。下界允许在线任意覆盖。上界用新批与最近的若干件合并 | [一般下界](K_LOWER.md)、[算法与分数更新](K_UPPER.md) |
 | **PROVED · 手证** | $k\ge 2$ 均有严格小于 $k$ 的期望界，另有渐近上界 $k/(\ln k+1-o(1))$。下界 $\ln k+\ln\ln k+o(1)$ | [来源与范围](LITERATURE.md)、[精确枚举](../sim/check_hard_random.py) |

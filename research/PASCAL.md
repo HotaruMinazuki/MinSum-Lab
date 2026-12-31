@@ -7,6 +7,8 @@
 
 背景是 [Bentley–Saxe 的静态转动态方法](https://www.sciencedirect.com/science/article/pii/0196677480900152)和 [Mathieu 等 §4 的离线结构及 §5 的均匀输入讨论](https://www.cs.ucr.edu/~neal/publication/Mathieu24Competitive.pdf#page=23)。二项式计数和均匀情形的经典方法不主张首创。下面给出适用于任意重叠覆盖的直接证明，并把零重插入单独建模。
 
+关于不同容量之间的重写总费，另见[多一个位置的精确节省比例](SPARE_SLOT.md)。
+
 ## 1　以终帧为根
 
 设

@@ -133,7 +133,8 @@ def main():
                       "sim.check_short_lower", "sim.check_expansion",
                       "sim.check_equal_wait", "sim.check_reductions",
                       "sim.check_three_slots", "sim.check_reset", "sim.check_four_equal",
-                      "sim.check_four_slots", "sim.check_five_slots", "sim.check_six_slots"):
+                      "sim.check_four_slots", "sim.check_five_slots", "sim.check_six_slots",
+                      "sim.check_spare_slot"):
             subprocess.run(cmd + ["-m", suite], cwd=ROOT, check=True)
     if args.incremental:
         for suite in ("sim.check_incremental", "sim.check_buckets"):
