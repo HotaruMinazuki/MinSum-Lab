@@ -12,6 +12,14 @@ python -B verify.py --history
 
 下载 ZIP 或浅克隆时去掉 `--history`。不需网络、第三方 Python 包、数据库、Lean 或 Go。[verify.py](verify.py) 逐个核对本地证明、重放器和检查脚本的 SHA-256，重新计算声明总数，检查入口和公理白名单，运行模拟器单元测试，再从原始回放报告重建统计。校验摘要与报告全在同一仓库，离线审计可发现档案不一致，无法独立证明 Lean 曾经运行过或测量的外部环境可信。
 
+### 单独复核确定性三批和四批下界
+
+~~~powershell
+python -B -m scheduling.burst_check
+~~~
+
+[连续到达证明](scheduling/burst_lower.md)的两张整数表共 41 行。预期得到 1.75326 和 1.7754，分别最多 51 和 97 次正权插入。检查器只用标准库分数运算，显示小数时才转浮点。
+
 ### 单独复核预先固定输入的随机下界
 
 ~~~powershell

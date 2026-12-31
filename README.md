@@ -54,7 +54,7 @@ $$
 
 另有[多一个位置的离线精确节省界](research/SPARE_SLOT.md)。从 $d$ 件增加到 $d+1$ 件，最优重写费至少节省 $1/(\binom{d+1}{2}-1+(35-\sqrt5)/20)$ 的比例。该比例不含所有批次的首次写入。
 
-回到读写总费，对手若在在线全并前最多给两批，则最优确定性常数恰为 $1+1/\sqrt2$。对[同一受限对手](scheduling/two_arrivals.md)，若正批等重，最优比严格降到 [17/11](research/EQUAL_WAIT.md)。若允许[每轮第三批](research/THREE_WAIT.md)，等正重最优比严格提高到 $[(50+\sqrt{565})/45,1.65]$ 内，仍比任意批重的下界小。六次插入给出的约 1.639327 下界也适用于任意到达。另见[批重比的连续性和收敛界](research/SPREAD.md)、[LSM 与 General 最优比的等价输入类](research/NORMAL_FORMS.md)。
+回到读写总费，对手若在在线全并前最多给两批，则最优确定性常数恰为 $1+1/\sqrt2$。对[同一受限对手](scheduling/two_arrivals.md)，若正批等重，最优比严格降到 [17/11](research/EQUAL_WAIT.md)。若允许[每轮第三批](research/THREE_WAIT.md)，等正重最优比严格提高到 $[(50+\sqrt{565})/45,1.65]$ 内，仍比[三批任意权重的下界 1.75326](scheduling/burst_lower.md)小。允许四批给出超过 1.7754 的下界，适用于不限制到达的固定权、LSM 和 General。六次插入给出的约 1.639327 下界也适用于任意到达。另见[批重比的连续性和收敛界](research/SPREAD.md)、[LSM 与 General 最优比的等价输入类](research/NORMAL_FORMS.md)。
 
 对于随机策略，存在[事先固定的有限输入](scheduling/hazard_lower.md)，使期望读写总费严格超过离线最优的 1.255 倍。只需至多 321 次正权单条插入，期间允许任意多的纯查询。下界也适用于 LSM 和 General。
 
@@ -98,7 +98,7 @@ python -B verify.py --history
 
 ## 继续检查
 
-* [结论分级](research/STATUS.md)列出一般确定性下界 $1+1/\sqrt2$、随机算法下界、限制归并的代价与未解问题。
+* [结论分级](research/STATUS.md)列出[超过 1.7754 的一般确定性下界](scheduling/burst_lower.md)、随机算法下界、限制归并的代价与未解问题。
 * [23 条研究路线](research/ROUTES.md)记录了不变量、失败条件、反例和不同方法的适用范围。
 * [精确模拟器](sim/README.md)含重叠覆盖穷举、动态规划、已有基线、自动对抗搜索和缩减器。
 * [受限归并](bounds/README.md)解释为什么禁止空批重建会产生对数级损失。[资源界](research/CAPS.md)讨论同时在场的文件数。
