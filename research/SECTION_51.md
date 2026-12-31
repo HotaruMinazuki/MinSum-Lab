@@ -2,7 +2,7 @@
 
 按 [Mathieu、Rajaraman、Young、Yousefi 的期刊稿第 23 页 §5.1](https://www.cs.ucr.edu/~neal/publication/Mathieu24Competitive.pdf#page=23) 的列举顺序编号。与[本项目最初的四项任务](PROGRESS.md)不是一一对应。将每条多目标问题作为一整条计，否定答案计为回答。这里统计的是已有书面论证的范围，不表示新颖性鉴定、同行评审或者全部形式化。
 
-**本项目给出 6 条完整论证，另 1 条已有外部答案，2 条尚无完整结论。** 第 8 条的硬容量部分已有精确确定性比与渐近精确随机比，Min-Sum 每轮最多两批、三批时均有严格改进。第 7 条有常数竞争，最优值未定。
+**本项目给出 6 条完整论证，另 1 条已有外部答案，2 条尚无完整结论。** 第 8 条的硬容量部分已有精确确定性比与渐近精确随机比，Min-Sum 在每轮至多一、二或三批时，每个固定有限正批重比均有严格改进。第 7 条有常数竞争，最优值未定。
 
 | 编号 | 原文所问的大意 | 本项目能支持的判断 | 证据与限制 |
 |---|---|---|---|
@@ -13,7 +13,7 @@
 | 5 | 一般 Min-Sum 能否常数竞争 | **是** | [确定性 3 倍](BALANCE.md)，包括空批重建和一般覆盖对手。[实数及前缀因果 Lean](../real/MeterExact.lean) |
 | 6 | 定义 1.6 的严格 newest-first 能否达 $O(\log^*m)$ | **否** | [禁止空批重建时的下界](../bounds/README.md)为 $\tfrac12\log_2 m$，相同正重亦成立，随机化也不能达到所问目标 |
 | 7 | LSM 和 General 的最佳竞争比 | **部分** | [精确报价 LSM](../scheduling/relay.md) $(5+\sqrt5)/2$ 手证，[有限精度](BALANCE.md) $2+\sqrt3$ Lean，[General](../decline/general/BOUNDARY.md) 小于 10.53（手证，论文 R1–R3 下共用 $O(m\log(m+1))$ 次精确区间询价）。两者的[确定性下界](../scheduling/burst_lower.md)均超过 1.7754，对固定输入的[随机下界](../scheduling/hazard_lower.md)都超过 1.255。[只撤销后缀的 LSM 归约](../decline/general/STACK_TAGS.md)给出两种最佳比至多四倍的关系。[整数价格等价与有限博弈](NORMAL_FORMS.md)缩小了候选输入类，最佳常数没有闭合。若仅问渐近阶则两者均为常数阶 |
-| 8 | 限制正批重量比后两种目标可否改进 | **部分** | 硬容量、固定 $W$、允许零重非空批时，[确定性精确 $k$、随机 $\ln k+\ln\ln k+o(1)$](EQUAL_POSITIVE.md)。[四件](FOUR_SLOTS.md)、[五件](FIVE_SLOTS.md)与[六件](SIX_SLOTS.md)在任意批重及等正重时随机最优值相同。无零重非空批另有[确定性 $2W$](BOUNDED_RATIO.md)。Min-Sum 每轮最多两批时从 $1+1/\sqrt2$ 降到 [17/11](EQUAL_WAIT.md)（正批等重）。[每轮最多三批](THREE_EQUAL.md)时，等正重最优比为 1.648101285…，仍严格低于[任意批重三批精确值 1.753269722…](../scheduling/three_prices.md)。[任意到达](SPREAD.md)是否严格改进、$k\ge7$ 的一般硬容量随机比是否严格更大，仍待定 |
+| 8 | 限制正批重量比后两种目标可否改进 | **部分** | 硬容量、固定 $W$、允许零重非空批时，[确定性精确 $k$、随机 $\ln k+\ln\ln k+o(1)$](EQUAL_POSITIVE.md)。[四件](FOUR_SLOTS.md)、[五件](FIVE_SLOTS.md)与[六件](SIX_SLOTS.md)在任意批重及等正重时随机最优值相同。无零重非空批另有[确定性 $2W$](BOUNDED_RATIO.md)。Min-Sum 每轮最多两批时从 $1+1/\sqrt2$ 降到 [17/11](EQUAL_WAIT.md)（正批等重）。[每轮最多三批](THREE_EQUAL.md)时，等正重最优比为 1.648101285…，仍严格低于[任意批重三批精确值 1.753269722…](../scheduling/three_prices.md)。每轮至多一、二或三批时，[每个有限正批重比都严格改善](FINITE_SPREAD.md)。[任意到达](SPREAD.md)是否严格改进、$k\ge7$ 的一般硬容量随机比是否严格更大，仍待定 |
 | 9 | 降权及 LSM 两种模型离线是否总有最优 newest-first 方案 | **否** | [三次插入反例，命题 4](../bounds/README.md)，对 Min-Sum 和硬容量均成立。转成该形式的建造损失另有上界 |
 
 前四条只收建造费并执行文件数硬上限。第 5 到 7 条每步另收显示文件数。第 8、9 条同时涉及两种目标。随机界均以预先固定输入为准。$m$ 只计非空批次，重量为零的非空批次仍计入。

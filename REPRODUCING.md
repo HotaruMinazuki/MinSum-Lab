@@ -29,6 +29,8 @@ python -B -m scheduling.price_regions
 
 [精确值证明](scheduling/three_prices.md)的第一条命令只需标准库，检查从 0.001 开始的十二行下界。第二条需 `z3-solver`（复算使用 5.5.0.0），以有理线性算术搜索四组不可行区，预期全部输出 `empty`。两个命令均不运行 Lean。
 
+[任意有限批重比的严格收益](research/FINITE_SPREAD.md)的常数用 `python -B -m sim.check_finite_spread` 检查，四个导数的下界均大于 1.9。
+
 ### 单独复核预先固定输入的随机下界
 
 ~~~powershell
