@@ -62,7 +62,12 @@ class Refined(Progress):
                 for s in range(1, t+1):
                     y = min(F(1), self.total[t]+z-self.total[s])
                     mass = W[t]-W[s+1] if s < t else F(0)
-                    saved = max(saved, y*self.l*(w-fee(mass, w)))
+                    if self.k == 3:
+                        available = self.l*(w-fee(mass, w))
+                    else:
+                        m = min(1, self.c-1)
+                        available = max(0, m*w-mass)
+                    saved = max(saved, y*available)
                 allowance = self.q*w+saved
             z += min(1-z, allowance/K)
         self.saved.append(saved)

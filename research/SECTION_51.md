@@ -8,7 +8,7 @@
 |---|---|---|---|
 | 1 | 硬 $k$，能否同时控制在 $O(\min(k,\log^*m))$ | **否** | [分组构造](SHORT_LOWER.md)在 $\ln m=O(k^7\ln k)$ 的固定长度上仍迫使任意随机策略遇到期望比至少 $\ln k+\ln\ln k-o(1)$ 的输入。单条正整数插入，手证及[局部 Lean](HostPath.lean) |
 | 2 | 用 $k$ 件与最多 $h\le k$ 件的最优方案比，能否达到 $O(k/(k-h+1))$ | **是** | [超限才推进时钟](AUGMENTATION.md)，确定性 $4(k+1)/(k-h+1)$，同一条路径同时比较全部 $h$。降权及定义 1.2 LSM 也适用。确定性有匹配阶下界。手证、[局部 Lean](../real/OverflowBound.lean) |
-| 3 | 硬 $k$ 的随机比能否为 $o(k)$ | **外部已有肯定答案** | [SciDis 固定稿 §4](https://github.com/OleSpjeldnas/scidis-discoveries/blob/8c189fd0b65ea12c058050cc675c7ad297bac36b/discoveries/randomized-k-component-dynamization-k-over-log-k/paper.md) 已给渐近界。本项目给出[分开计价和有限参数](K_UPPER.md)、[所有策略的下界](K_LOWER.md)及 $k=2$、[$k=3$](THREE_SLOTS.md) 精确值，不把原答案计为本项目独立解决 |
+| 3 | 硬 $k$ 的随机比能否为 $o(k)$ | **外部已有肯定答案** | [SciDis 固定稿 §4](https://github.com/OleSpjeldnas/scidis-discoveries/blob/8c189fd0b65ea12c058050cc675c7ad297bac36b/discoveries/randomized-k-component-dynamization-k-over-log-k/paper.md) 已给渐近界。本项目给出[分开计价和有限参数](K_UPPER.md)、[所有策略的下界](K_LOWER.md)及 $k=2$、[$k=3$](THREE_SLOTS.md) 精确值，以及[四件及以上的改进上界](RESET.md)，不把原答案计为本项目独立解决 |
 | 4 | 无记忆随机算法能否达到 $O(k)$ | **是** | [逆重抽样与强制吸收](MEMORYLESS.md)，期望至多 $k$ 倍。只读当前无序覆盖及新批，固定权、预先固定输入。手证、[局部 Lean](../real/PivotDrift.lean) |
 | 5 | 一般 Min-Sum 能否常数竞争 | **是** | [确定性 3 倍](BALANCE.md)，包括空批重建和一般覆盖对手。[实数及前缀因果 Lean](../real/MeterExact.lean) |
 | 6 | 定义 1.6 的严格 newest-first 能否达 $O(\log^*m)$ | **否** | [禁止空批重建时的下界](../bounds/README.md)为 $\tfrac12\log_2 m$，相同正重亦成立，随机化也不能达到所问目标 |
