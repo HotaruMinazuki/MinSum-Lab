@@ -1,0 +1,15 @@
+{
+  "ratio": "89607/50000",
+  "counts": {
+    "delay_endpoints": 720,
+    "literal_offline_paths": 2340,
+    "rounds_of_14": 30,
+    "split_to_next": 377
+  },
+  "comparisons": 1590,
+  "minimum_row_slack": "4860509/5000000000000",
+  "continuation": "41568147/50000000",
+  "minimum_start_slack": "1961147/50000000",
+  "max_insertions": 421,
+  "batch_spread_exponent": 63
+}

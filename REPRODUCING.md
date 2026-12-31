@@ -17,7 +17,10 @@ python -B verify.py --history
 ~~~powershell
 python -B -m scheduling.burst_check
 python -B -m scheduling.overwrite_check
+python -B -m scheduling.carry_check
 ~~~
+
+[两个分支均继续](scheduling/carry_lower.md)复算 30 行，得到 1.79214，另核对 377 个可继续的两件出口。见[新摘要](scheduling/carry_result.json)。
 
 [两版覆盖下界](scheduling/overwrite_lower.md)复算 59 行，预期得到 1.7898、1,631 个行不等式、668 个延迟端点和 2,358 条离线见证。结果见[分数摘要](scheduling/overwrite_result.json)。
 

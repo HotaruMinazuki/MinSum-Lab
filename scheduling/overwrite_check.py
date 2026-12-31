@@ -11,7 +11,7 @@ from pathlib import Path
 def batches(w, y):
     """Original prices indexed by key. A key can have one zero-price update."""
     n = len(w)-1
-    assert n in (4, 10) and y[1:4] == [0, w[1], w[1]+w[2]]
+    assert n in (4, 10, 14) and y[1:4] == [0, w[1], w[1]+w[2]]
     current = {}
     rows = []
     fees = {0: Q(1)}
