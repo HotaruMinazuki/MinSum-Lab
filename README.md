@@ -54,7 +54,7 @@ $$
 
 另有[多一个位置的离线精确节省界](research/SPARE_SLOT.md)。从 $d$ 件增加到 $d+1$ 件，最优重写费至少节省 $1/(\binom{d+1}{2}-1+(35-\sqrt5)/20)$ 的比例。该比例不含所有批次的首次写入。
 
-回到读写总费，对手若在在线全并前最多给两批，则最优确定性常数恰为 $1+1/\sqrt2$。对[同一受限对手](scheduling/two_arrivals.md)，若正批等重，最优比严格降到 [17/11](research/EQUAL_WAIT.md)。若允许[每轮第三批](research/THREE_EQUAL.md)，等正重最优比严格提高到 1.648101285…，仍比[三批任意权重的精确值 1.753269722…](scheduling/three_prices.md)小。允许四批给出[超过 1.7754 的下界](scheduling/burst_lower.md)，适用于不限制到达的固定权、LSM 和 General。若允许每键再写一个零价版本，LSM 和 General 的[确定性下界进一步超过 1.79214](scheduling/carry_lower.md)，每批至多两个新正价键。另一构造仅用[五种正批总重，重量比小于 6.46](scheduling/flat_lower.md)。九次以内的等重插入给出的约 1.648101285 下界也适用于任意到达。在每轮一至三批的各个博弈中，[每个固定的有限正批重比都有严格收益](research/FINITE_SPREAD.md)，算法无须预知这个比值。另见[批重比的连续性和收敛界](research/SPREAD.md)、[LSM 与 General 最优比的等价输入类](research/NORMAL_FORMS.md)。
+回到读写总费，对手若在在线全并前最多给两批，则最优确定性常数恰为 $1+1/\sqrt2$。对[同一受限对手](scheduling/two_arrivals.md)，若正批等重，最优比严格降到 [17/11](research/EQUAL_WAIT.md)。若允许[每轮第三批](research/THREE_EQUAL.md)，等正重最优比严格提高到 1.648101285…，仍比[三批任意权重的精确值 1.753269722…](scheduling/three_prices.md)小。允许四批给出[超过 1.7754 的下界](scheduling/burst_lower.md)，适用于不限制到达的固定权、LSM 和 General。若允许每键再写一个零价版本，LSM 和 General 的[确定性下界进一步超过 1.79214](scheduling/carry_lower.md)，每批至多两个新正价键。放宽批数可得[严格超过 1.7925，正批总重比小于 6.31](scheduling/branch_lower.md)。九次以内的等重插入给出的约 1.648101285 下界也适用于任意到达。在每轮一至三批的各个博弈中，[每个固定的有限正批重比都有严格收益](research/FINITE_SPREAD.md)，算法无须预知这个比值。另见[批重比的连续性和收敛界](research/SPREAD.md)、[LSM 与 General 最优比的等价输入类](research/NORMAL_FORMS.md)。
 
 对于随机策略，存在[事先固定的有限输入](scheduling/hazard_lower.md)，使期望读写总费严格超过离线最优的 1.255 倍。只需至多 321 次正权单条插入，期间允许任意多的纯查询。下界也适用于 LSM 和 General。
 
