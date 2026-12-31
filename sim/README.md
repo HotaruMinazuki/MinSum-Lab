@@ -28,6 +28,8 @@ from sim.equal_wait import EqualWait
 print(run([8, 8, 8, 0] + [None]*20, EqualWait()).cost)
 ~~~
 
+[ThreePrices](three_prices.py)实现[任意批重每轮三批的最优策略](../scheduling/three_prices.md)，运行 `python -B -m sim.check_three_prices` 检查截距和逐帧费用。该控制器和回放只需标准库。
+
 [ThreeEqual](three_equal.py)达到[等正批重三批精确值](../research/THREE_EQUAL.md)。运行 `python -B -m sim.check_three_equal` 复算四次代数数上的分支证书、端点和回放。
 
 [ThreeWait](three_wait.py)用于[正批等重且每轮最多三批](../research/THREE_WAIT.md)。运行 `python -B -m sim.check_three_wait` 检查上界和下界。
