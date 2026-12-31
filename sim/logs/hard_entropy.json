@@ -1,0 +1,53 @@
+{
+  "seed": 481953,
+  "asymptotic": {
+    "counts": {
+      "inputs": 1395,
+      "split_batch_checks": 9,
+      "arbitrary_cover_cross_checks": 117,
+      "shift_cells": 6271,
+      "calls": 2365,
+      "suffix_checks": 13403,
+      "positive_steps": 5212,
+      "pairs": 12201,
+      "positive_duals": 819
+    },
+    "bound_ceiling_millionths": {
+      "1": 1000000,
+      "2": 5039281,
+      "3": 5717894,
+      "4": 6573293,
+      "5": 7761285,
+      "6": 7982359,
+      "7": 8160855,
+      "8": 13864380,
+      "9": 13988531
+    },
+    "largest_observed_expectation_ratio_ceiling_millionths": 1898179
+  },
+  "finite": {
+    "counts": {
+      "inputs": 1395,
+      "split_batch_checks": 9,
+      "arbitrary_cover_cross_checks": 117,
+      "shift_cells": 8141,
+      "calls": 2755,
+      "suffix_checks": 15491,
+      "positive_steps": 6129,
+      "pairs": 13652,
+      "positive_duals": 1635
+    },
+    "bound_ceiling_millionths": {
+      "1": 1000000,
+      "2": 3237232,
+      "3": 3761581,
+      "4": 4166800,
+      "5": 4499371,
+      "6": 4782186,
+      "7": 5028505,
+      "8": 5246799,
+      "9": 5442847
+    },
+    "largest_observed_expectation_ratio_ceiling_millionths": 1747951
+  }
+}
