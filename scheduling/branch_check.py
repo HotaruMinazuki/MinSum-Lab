@@ -14,7 +14,45 @@ def step(g, w, y, threshold):
     return base+y
 
 
+def replay():
+    """Check actual version sets around the decision and two ordinary steps."""
+    from collections import Counter
+    from .overwrite_check import witness
+    counts = Counter()
+    for delayed in (False, True):
+        third = U if delayed else u
+        prices = {0: F(1), 1: a, 2: V-a, 3: a+b-V,
+                  4: l, 5: third-l, 6: l, 7: k-l, 8: l, 9: k-l}
+        w = [0, a, b, third, k, k]
+        y = [0, 0, a, V if delayed else a+b, l, l]
+        live, frames = set(), []
+        for i, birth in enumerate(({1}, {2, 3}, {4, 5}, {6, 7}, {8, 9}), 1):
+            erased = set()
+            if i == 3 and delayed:
+                erased = {3}
+            if i >= 4:
+                erased = live-{2*i-4}
+            live = live - erased
+            assert sum(prices[j] for j in live) == y[i]
+            assert sum(prices[j] for j in birth) == w[i]
+            live = live | birth
+            frames.append((birth, erased, live))
+        for end in range(3, 6):
+            for join in ([True] if delayed else [False, True]):
+                for mode in ("stop", "split", "full"):
+                    reads = witness(prices, frames, w, y, end, mode, join, counts)
+                    if join:
+                        assert reads[2] == 2
+                        if end > 3:
+                            assert reads[3] <= 3
+                    if end >= 4:
+                        assert reads[end] <= 3
+    assert counts["literal_offline_paths"] == 27
+    print("Replayed 27 offline paths")
+
+
 def check():
+    replay()
     assert a < V < a+b and 0 < l < min(k, u, U)
     assert 1-(r-1)*a > d
     g = step(-(r-1)*a, b, a, t)
