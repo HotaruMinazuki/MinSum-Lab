@@ -1,6 +1,6 @@
 # MinSum-Lab
 
-**胡海波（Haibo Hu）** · [@HotaruMinazuki](https://github.com/HotaruMinazuki) · [首个核验版本 v1.0.0](https://github.com/HotaruMinazuki/MinSum-Lab/releases/tag/v1.0.0) · [引用与权利声明](NOTICE.md) · [CITATION.cff](CITATION.cff)
+**[HotaruMinazuki](https://github.com/HotaruMinazuki)** · [首个核验版本 v1.0.0](https://github.com/HotaruMinazuki/MinSum-Lab/releases/tag/v1.0.0) · [引用与权利声明](NOTICE.md) · [CITATION.cff](CITATION.cff)
 
 [四个 OPEN 的进度与缺口](research/PROGRESS.md) · [English guide](README.en.md) · [主证明](research/BALANCE.md) · [结论与边界](research/STATUS.md) · [Lean 复核](formal/README.md) · [运行指南](REPRODUCING.md) · [KV 实测](evaluation/RESULTS.md)
 
