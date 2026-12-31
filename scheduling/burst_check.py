@@ -11,10 +11,10 @@ def rows(data):
         yield target, [F(0), *weights]
 
 
-def run(r, data, h, g, join):
+def run(r, data, h, g, join, initial=F(0)):
     x = r - 1
     a = 2*x/r
-    d = F(0)
+    d = initial
     margins, starts = [], []
     cases = joins = 0
     bound, least = g, min(F(1), h-1, g-h)
@@ -78,6 +78,8 @@ def run(r, data, h, g, join):
     power = 0
     while 2**power * least < bound:
         power += 1
+    if initial:
+        print(f"Conditional on a continuation value of {initial}. Counts exclude that continuation.")
     print(f"r={r} ({float(r):.5f}), rounds={len(data.strip().splitlines())}, "
           f"insertions<={batches}, spread<=2^{power}")
     print(f"row comparisons={len(margins)}, min slack={min(margins)}, "

@@ -20,6 +20,15 @@ python -B -m scheduling.burst_check
 
 [连续到达证明](scheduling/burst_lower.md)的两张整数表共 41 行。预期得到 1.75326 和 1.7754，分别最多 51 和 97 次正权插入。检查器只用标准库分数运算，显示小数时才转浮点。
 
+### 任意批重每轮三批的最优比
+
+~~~powershell
+python -B -m scheduling.price_tail
+python -B -m scheduling.price_regions
+~~~
+
+[精确值证明](scheduling/three_prices.md)的第一条命令只需标准库，检查从 0.001 开始的十二行下界。第二条需 `z3-solver`（复算使用 5.5.0.0），以有理线性算术搜索四组不可行区，预期全部输出 `empty`。两个命令均不运行 Lean。
+
 ### 单独复核预先固定输入的随机下界
 
 ~~~powershell
