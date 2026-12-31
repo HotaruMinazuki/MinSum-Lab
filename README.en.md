@@ -14,7 +14,7 @@ At step $t$ an arbitrary finite batch of fresh IDs arrives. Maintain a family of
 |---|---:|---|
 | Nonnegative fixed real weights | 3 | [Measured.deterministic_fixed](real/MeterExact.lean) and [Pieces.fixed_three](real/MeterStream.lean) |
 | Exact rational weights, one observation at birth | 3 | [FractionThree.stream](real/FractionThree.lean) |
-| Exact nonincreasing prices and LSM, including current-head comparators | $(5+\sqrt5)/2$ | [Hand proof](scheduling/relay.md) and [exact audit](scheduling/check_relay.py) |
+| Exact nonincreasing prices and LSM, including current-head comparators | $(5+\sqrt5)/2$ | [Hand proof](scheduling/relay.md), [finite-precision extension](scheduling/measured_relay.md) and [exact audit](scheduling/check_relay.py) |
 | Nonincreasing weights or the paper's LSM cost | $2+\sqrt3$ | [Measured.deterministic](real/MeterExact.lean) and [Pieces.effective](real/MeterStream.lean) |
 | Comparator need only cover current heads, including deletion markers | $2+\sqrt3$ | [Pieces.live_real](real/MeterDisk.lean) |
 | Cold probes with ceiling rounding and an optional one-block minimum | 4 with probes and outputs, 7 including scans | [Packing.billed](real/BatchDisk.lean) |

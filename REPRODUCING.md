@@ -51,9 +51,10 @@ python -B scheduling/hazard_check.py
 
 ~~~powershell
 python -B scheduling/check_relay.py
+python -B scheduling/check_measured_relay.py
 ~~~
 
-[转交手证](scheduling/relay.md)配套程序会重算降权前缀、比较列、重叠覆盖最优值、连续转交轨迹和 LSM 查询，并与 [relay.json](scheduling/relay.json) 对照。这个命令不调用 Lean，独立于历史核验。
+[有限精度转交](scheduling/measured_relay.md)检查每步整数观测的两个极端和离线最优费用。[转交手证](scheduling/relay.md)配套程序会重算降权前缀、比较列、重叠覆盖最优值、连续转交轨迹和 LSM 查询，并与 [relay.json](scheduling/relay.json) 对照。这个命令不调用 Lean，独立于历史核验。
 
 ### 单独复核 General 的完整价表和区间询价算法
 
