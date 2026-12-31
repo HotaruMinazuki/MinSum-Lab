@@ -31,11 +31,47 @@ class PostReset(Layer):
     """Use the actual probability of skipping the child, including growth."""
 
 
+class HistoryReset(Layer):
+    """The last reset time determines the old mass of a child invocation."""
+
+    def saving(self, prefix, progress, t, z):
+        K = prefix[t]
+        w = prefix[t+1]-K
+        bw = (self.birth-self.growth)*w
+        if K*(1-z) <= self.growth*w+bw:
+            return bw
+        # The solution is below one. At final progress x the expected
+        # rebate equals f[0]+sum (f[a]-f[a-1])*min(1,x+past[a]).
+        last = max(F(0), bw-K+prefix[1])
+        intercept = K*z+self.growth*w+last
+        slope = F(0)
+        events = []
+        for a in range(1, t+1):
+            value = max(F(0), bw-K+prefix[a+1]) if a < t else bw
+            diff = value-last
+            last = value
+            if not diff:
+                continue
+            past = progress[t]-progress[a]
+            slope += diff
+            intercept += diff*past
+            events.append((1-past, diff))
+        for edge, diff in events:
+            if intercept <= (K-slope)*edge:
+                break
+            intercept += diff*edge
+            slope -= diff
+        x = intercept/(K-slope)
+        assert z <= x < 1
+        return K*(x-z)-self.growth*w
+
+
 class Refined(Progress):
     def __init__(self, k, lv):
         super().__init__(k, lv)
         self.l = lv[2].birth
         self.post_reset = isinstance(lv[k], PostReset)
+        self.history_reset = lv[k] if isinstance(lv[k], HistoryReset) else None
         self.saved = []
         self.allowances = []
 
@@ -63,6 +99,9 @@ class Refined(Progress):
                     audit(a, t, g, y, delta, K)
             if self.k == 2:
                 allowance = self.l * fee(K, w)
+            elif self.history_reset is not None:
+                saved = self.history_reset.saving(W, self.total, t, z)
+                allowance = self.q*w+saved
             elif self.post_reset:
                 b = self.c - 1
                 den = K-b*w

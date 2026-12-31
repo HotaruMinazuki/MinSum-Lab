@@ -77,10 +77,15 @@ def integrator(lv, stats):
         cuts = sorted({F(0), F(1)} | {(-x) % 1 for x in M})
         cost = W[n]+sum(W[t]*z[t] for t in range(n))
         child = [F(0)]*n
+        refunds = [F(0)]*n
         for lo, hi in zip(cuts, cuts[1:]):
             start, u = 1, (lo+hi)/2
             for t in range(1, n+1):
-                if t < n and floor(M[t]+u) == floor(M[t+1]+u):
+                merge = t == n or floor(M[t]+u) != floor(M[t+1]+u)
+                if p.history_reset and t < n:
+                    mass = F(0) if merge else W[t]-W[start]
+                    refunds[t] += (hi-lo)*max(0, lv[k-1].birth*ws[t]-mass)
+                if not merge:
                     continue
                 if start < t:
                     sub, growth = visit(ws[start:t], k-1)
@@ -91,6 +96,11 @@ def integrator(lv, stats):
             stats["cells"] += 1
         for t in range(n):
             assert p.saved[t]+child[t] <= lv[k-1].birth*ws[t]
+            if p.history_reset and t:
+                assert refunds[t] == p.saved[t]
+                assert z[t] == 1 or p.allowances[t] == g[t]
+                stats["exact_refunds"] += 1
+                stats["earlier_resets"] += int(refunds[t] > z[t]*lv[k-1].birth*ws[t])
             if k >= 4:
                 stats["capacities"] += 1
                 stats["positive_savings"] += int(p.saved[t] > 0)

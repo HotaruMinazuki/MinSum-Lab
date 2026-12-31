@@ -1,0 +1,22 @@
+{
+  "bound": "25613781774919555865051/10000000000000000000000",
+  "counts": {
+    "active_cuts": 837,
+    "capacities": 10755,
+    "cells": 8463,
+    "earlier_resets": 2320,
+    "exact_refunds": 4973,
+    "inputs": 1261,
+    "mixed_batches": 32,
+    "overlap_dp": 39,
+    "positive_pairs": 2169,
+    "positive_savings": 6795,
+    "positive_tail_terms": 603,
+    "suffix_inequalities": 8838
+  },
+  "inequalities": {
+    "cells": 6695,
+    "intervals": 1996,
+    "max_depth": 5
+  }
+}

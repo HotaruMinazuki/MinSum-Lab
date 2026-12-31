@@ -43,9 +43,9 @@ def constants():
     return [str(F(int(q*10**7)+1, 10**7)) for q in maxima]
 
 
-def suffix_ledger(ws, lv, count):
+def suffix_ledger(ws, lv, count, k=4):
     """Use an independent optimal stack, including at zero-weight insertions."""
-    p = Refined(4, lv)
+    p = Refined(k, lv)
     pairs = []
     def add(a, t, g, y, delta, K):
         alpha = K*delta/(p.c*(p.beta+y+delta))
@@ -66,14 +66,18 @@ def suffix_ledger(ws, lv, count):
         if T == s:
             continue
         vals = ws[s+1:T+1]
-        opt, offsets = _tree(vals, [1]*len(vals), 3, fast=False)
+        opt, offsets = _tree(vals, [1]*len(vals), k-1, fast=False)
         rewrites = [sum(start <= i < end for end, start in enumerate(offsets))
                     for i in range(len(vals))]
         right = [(g, x) for a, t, g, x in pairs if a > s and t <= T]
         assert all(g == x for g, x in right)
         assert sum(g for g, _ in right) == opt-sum(vals)
         assert sum(v*r for v, r in zip(vals, rewrites)) == opt-sum(vals)
-        assert rewrites.count(0) <= 3 and sum(x <= 1 for x in rewrites) <= 9
+        assert rewrites.count(0) <= k-1 and sum(x <= 1 for x in rewrites) <= k*(k+1)//2-1
+        for i in range(s+1, T+1):
+            g_mass = sum(g for a, t, g, _ in pairs if i <= a and t <= T)
+            assigned = sum(ws[a]*rewrites[a-s-1] for a in range(i, T+1))
+            assert g_mass <= assigned
         for j in (0, 1):
             h = next(i for i, r in enumerate(rewrites) if r <= j)
             assert offsets[h] == 0

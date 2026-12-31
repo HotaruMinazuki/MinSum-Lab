@@ -138,9 +138,10 @@ python -B -m sim.check_three_slots
 python -B -m sim.check_reset
 python -B -m sim.check_four_equal
 python -B -m sim.check_four_slots
+python -B -m sim.check_five_slots
 ~~~
 
-执行 `python -B verify.py --history --incremental --hard` 一并核对以上测试。前三组分别枚举逆重抽样的有理分支，核算按需推进的服务时钟和所有列区间，检查二项式总费、最小最大写入次数、切换与打包。第四组复核[分组下界](research/SHORT_LOWER.md)的宿主映射、短博弈、接手路径、补齐与有理参数证书。第五组复核[等正重下界](research/EQUAL_POSITIVE.md)的单位展开、临时件、两种零重叶段和重叠覆盖抽样。第六组精确积分[三件随机策略](research/THREE_SLOTS.md)的全部平移区间，逐切点核对点容量和每个子调用节省。第七组在四到八件上核对[多层增长费](research/RESET.md)。第八组核算[四件等正重](research/FOUR_EQUAL.md)证明的 321 个整数对。第九组核对[任意批重四件](research/FOUR_SLOTS.md)的有理数不等式、后缀分配和全部平移区间。支持 `--save` 的脚本省略该选项会对照已保存的结果。硬容量的审计会显式求解小规模离线问题，运行时间长于普通单元测试。理论范围见[论文问题清单](research/SECTION_51.md)。
+执行 `python -B verify.py --history --incremental --hard` 一并核对以上测试。前三组分别枚举逆重抽样的有理分支，核算按需推进的服务时钟和所有列区间，检查二项式总费、最小最大写入次数、切换与打包。第四组复核[分组下界](research/SHORT_LOWER.md)的宿主映射、短博弈、接手路径、补齐与有理参数证书。第五组复核[等正重下界](research/EQUAL_POSITIVE.md)的单位展开、临时件、两种零重叶段和重叠覆盖抽样。第六组精确积分[三件随机策略](research/THREE_SLOTS.md)的全部平移区间，逐切点核对点容量和每个子调用节省。第七组在四到八件上核对[多层增长费](research/RESET.md)。第八组核算[四件等正重](research/FOUR_EQUAL.md)证明的 321 个整数对。第九组核对[任意批重四件](research/FOUR_SLOTS.md)的有理数不等式、后缀分配和全部平移区间。第十组先核对[五件证明](research/FIVE_SLOTS.md)的三次多项式界，再按平移枚举核对每次节省。支持 `--save` 的脚本省略该选项会对照已保存的结果。硬容量的审计会显式求解小规模离线问题，运行时间长于普通单元测试。理论范围见[论文问题清单](research/SECTION_51.md)。
 
 ## 正批等重和最优比的等价输入
 
