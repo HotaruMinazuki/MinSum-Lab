@@ -138,6 +138,15 @@ python -B -m sim.check_expansion
 
 执行 `python -B verify.py --history --incremental --hard` 一并核对以上测试。前三组分别枚举逆重抽样的有理分支，核算按需推进的服务时钟和所有列区间，检查二项式总费、最小最大写入次数、切换与打包。第四组复核[分组下界](research/SHORT_LOWER.md)的宿主映射、短博弈、接手路径、补齐与有理参数证书。第五组复核[等正重下界](research/EQUAL_POSITIVE.md)的单位展开、临时件、两种零重叶段和重叠覆盖抽样。省略 `--save` 会对照已保存的结果。硬容量的审计会显式求解小规模离线问题，运行时间长于普通单元测试。理论范围见[论文问题清单](research/SECTION_51.md)。
 
+## 正批等重和最优比的等价输入
+
+~~~powershell
+python -B -m sim.check_equal_wait
+python -B -m sim.check_reductions
+~~~
+
+分别核对 [17/11 的六种停机分支](research/EQUAL_WAIT.md)、[输入化简](research/NORMAL_FORMS.md)和[批重比递推](research/SPREAD.md)。两个入口也包含在 `--hard` 中。保留断言，省略 `--save` 即对照存档。
+
 ## 增量搬运的两组前缀测试
 
 在仓库根目录运行，Python 3.11 或更高版本，保留断言。以下命令只读已有日志，核对确定性统计和轨迹摘要。

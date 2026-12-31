@@ -1,0 +1,82 @@
+{
+  "counts": {
+    "arbitrary_cover_dp": 699,
+    "frames": 47314,
+    "legal_traces": 2936,
+    "outside_game": 1051,
+    "piece_checks": 10204
+  },
+  "lower": {
+    "DD": [
+      8,
+      87,
+      [
+        17,
+        22,
+        22
+      ]
+    ],
+    "DF": [
+      7,
+      68,
+      [
+        17,
+        17,
+        34
+      ]
+    ],
+    "FDDD": [
+      18,
+      198,
+      [
+        17,
+        34,
+        22,
+        22,
+        22
+      ]
+    ],
+    "FDDF": [
+      17,
+      170,
+      [
+        17,
+        34,
+        17,
+        17,
+        34
+      ]
+    ],
+    "FDF": [
+      11,
+      102,
+      [
+        17,
+        34,
+        17,
+        34
+      ]
+    ],
+    "FF": [
+      6,
+      51,
+      [
+        17,
+        34,
+        51
+      ]
+    ]
+  },
+  "modes": {
+    "early-zero": 761,
+    "ordinary-defer": 2,
+    "ordinary-one": 802,
+    "ordinary-pair": 164,
+    "ordinary-two": 90,
+    "second-positive": 2006,
+    "special-defer": 78,
+    "special-one": 744,
+    "special-pair": 276,
+    "special-two": 43
+  }
+}

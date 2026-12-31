@@ -19,6 +19,17 @@ print(run(xs, RangePacking(3)).cost)
 
 [硬容量时钟](overflow.py)接收当帧，不接收比较方的容量。最后一行按建造加读取计费。零表示占槽的新对象，None 表示没有新对象。[无记忆策略](memoryless.py)的接口为 `step(k, current, batch)`，后两项使用冻结集合，元素为带权的 Row，当前覆盖是文件的集合。一次决策返回新的覆盖。用 `transitions` 可枚举所有分支。[分组下界测试](check_short_lower.py)另用精确的几何停时博弈、缩小的嵌套路径和有理参数上界。[等正重测试](check_expansion.py)逐帧核对单位展开、零重叶段和整批采样。五个回归入口见[复核指南](../REPRODUCING.md)。
 
+## 等重和输入化简
+
+~~~python
+from sim import run
+from sim.equal_wait import EqualWait
+
+print(run([8, 8, 8, 0] + [None]*20, EqualWait()).cost)
+~~~
+
+[EqualWait](equal_wait.py)只适用于[正批等重且每轮最多两批](../research/EQUAL_WAIT.md)的对手，不能替代任意输入下的通用算法。[计时核对](check_equal_wait.py)含 17 条路径的下界证书，[化简核对](check_reductions.py)检查克隆、取整和权比换算。
+
 ## 逐帧搬运
 
 ~~~python

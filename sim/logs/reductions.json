@@ -1,0 +1,68 @@
+{
+  "counts": {
+    "compression_cases": 625,
+    "frozen": 9207,
+    "frozen_frames": 7620,
+    "growth_steps": 206,
+    "invalid_binary_drop": 1,
+    "lsm_path_pairs": 120,
+    "microframes": 4760,
+    "proportional_decay": 818,
+    "representatives": 34968,
+    "sampled_frames": 1120,
+    "union_pairs": 406272,
+    "virtual_sets": 4392
+  },
+  "growth": [
+    {
+      "ratio": "38/25",
+      "rounds": 1,
+      "spread": 7
+    },
+    {
+      "ratio": "31/20",
+      "rounds": 1,
+      "spread": 7
+    },
+    {
+      "ratio": "8/5",
+      "rounds": 1,
+      "spread": 7
+    },
+    {
+      "ratio": "33/20",
+      "rounds": 3,
+      "spread": 27
+    },
+    {
+      "ratio": "169/100",
+      "rounds": 8,
+      "spread": 845
+    },
+    {
+      "ratio": "17/10",
+      "rounds": 13,
+      "spread": 27877
+    },
+    {
+      "ratio": "341/200",
+      "rounds": 20,
+      "spread": 4173535
+    },
+    {
+      "ratio": "1707/1000",
+      "rounds": 38,
+      "spread": 1361894207750
+    },
+    {
+      "ratio": "17071/10000",
+      "rounds": 54,
+      "spread": 112735574864916418
+    },
+    {
+      "ratio": "853553/500000",
+      "rounds": 67,
+      "spread": 1024264392525045424411
+    }
+  ]
+}

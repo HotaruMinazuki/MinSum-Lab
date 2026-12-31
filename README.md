@@ -51,7 +51,7 @@ $$
 
 **PROVED · 手证**　在 [v1.0.0](https://github.com/HotaruMinazuki/MinSum-Lab/releases/tag/v1.0.0) 之后的研究中，固定权、输入预先确定的随机算法在 $k=2$ 时有精确最优比 $e/(e-1)$。允许离线和在线双方使用任意重叠覆盖。一般 $k$ 的[下界](research/K_LOWER.md)为 $\ln k+\ln\ln k+o(1)$，[上界](research/K_UPPER.md)可取 $k/(\ln k+1-o(1))$，另有每个 $k>1$ 都优于 $k$ 的有限参数。这一问题不收读取费，与上表分开。推导沿用[SciDis 手稿](research/LITERATURE.md)的非负点对分解和随机平移。[精确期望检查](sim/check_hard_random.py)可复现，未作端到端形式化。
 
-回到读写总费，对手若在在线全并前最多给两批，则最优确定性常数恰为 $1+1/\sqrt2$。这个[受限对手的结果](scheduling/two_arrivals.md)说明提高一般下界需要什么样的到达序列。
+回到读写总费，对手若在在线全并前最多给两批，则最优确定性常数恰为 $1+1/\sqrt2$。对[同一受限对手](scheduling/two_arrivals.md)，若正批等重，最优比严格降到 [17/11](research/EQUAL_WAIT.md)。其五批下界也适用于任意到达。另见[批重比的连续性和收敛界](research/SPREAD.md)、[LSM 与 General 最优比的等价输入类](research/NORMAL_FORMS.md)。
 
 ## 为什么一次读费不会被重复花掉
 

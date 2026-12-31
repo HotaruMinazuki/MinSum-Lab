@@ -117,7 +117,7 @@ def main():
     if sys.version_info < (3, 11) or not __debug__:
         raise SystemExit("Use Python >=3.11 without -O.")
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--hard", action="store_true", help="rerun exact capacity and packing audits")
+    parser.add_argument("--hard", action="store_true", help="rerun capacity, packing, equal-weight and input-reduction audits")
     parser.add_argument("--incremental", action="store_true", help="rerun both incremental implementations and compare the saved audits")
     parser.add_argument("--history", action="store_true", help="verify Git blobs in a full clone")
     parser.add_argument("--fresh", type=Path, help="also compare a fresh full check.py report")
@@ -130,7 +130,8 @@ def main():
     subprocess.run(cmd + ["-m", "unittest", "sim.test_sim"], cwd=ROOT, check=True)
     if args.hard:
         for suite in ("sim.check_memoryless", "sim.check_overflow", "sim.check_pascal",
-                      "sim.check_short_lower", "sim.check_expansion"):
+                      "sim.check_short_lower", "sim.check_expansion",
+                      "sim.check_equal_wait", "sim.check_reductions"):
             subprocess.run(cmd + ["-m", suite], cwd=ROOT, check=True)
     if args.incremental:
         for suite in ("sim.check_incremental", "sim.check_buckets"):
