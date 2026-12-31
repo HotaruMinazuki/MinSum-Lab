@@ -180,6 +180,8 @@ python -B -m sim.check_reductions
 
 分别核对 [17/11 的六种停机分支](research/EQUAL_WAIT.md)、[输入化简](research/NORMAL_FORMS.md)和[批重比递推](research/SPREAD.md)。两个入口也包含在 `--hard` 中。保留断言，省略 `--save` 即对照存档。
 
+[第三批到来的情况](research/THREE_WAIT.md)另用 `python -B -m sim.check_three_wait`。它逐项计算六次插入的下界见证、三批上界的分区角点，并对照[运行记录](sim/logs/three_wait.json)。
+
 ## 增量搬运的两组前缀测试
 
 在仓库根目录运行，Python 3.11 或更高版本，保留断言。以下命令只读已有日志，核对确定性统计和轨迹摘要。

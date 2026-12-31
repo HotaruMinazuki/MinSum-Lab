@@ -20,6 +20,8 @@
 
 核对[活键转换](decline/general/STACK_TAGS.md)时，活标签按最早的原批归给辅助栈件，新键只有一次出生和至多一次删除。已沿用的物理文件不能随责任改变。
 
+复查[第三批到来时的两条界](research/THREE_WAIT.md)，下界要保留两种继续方式的共同等待时长，上界的分区要在所有角点选择同一种方案。执行 `python -B -m sim.check_three_wait`。
+
 复查[随机下界 1.255](scheduling/hazard_lower.md)时，先按上轮最大件核对末帧两件的全部情况，再看截断时间的读取积分和两个势函数的符号。运行 `python -B scheduling/hazard_check.py`。
 
 复核 [General 的 10.53 上界](decline/general/BOUNDARY.md)时，注意越界文件只能在预约真正到达时计费。区间版按整个块的最早责任批取旧后缀，实际建造见证可以覆盖额外记录。执行 `python -B -m decline.general.check_boundary`。
