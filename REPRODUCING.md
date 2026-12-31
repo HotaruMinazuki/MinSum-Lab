@@ -12,6 +12,14 @@ python -B verify.py --history
 
 下载 ZIP 或浅克隆时去掉 `--history`。不需网络、第三方 Python 包、数据库、Lean 或 Go。[verify.py](verify.py) 逐个核对本地证明、重放器和检查脚本的 SHA-256，重新计算声明总数，检查入口和公理白名单，运行模拟器单元测试，再从原始回放报告重建统计。校验摘要与报告全在同一仓库，离线审计可发现档案不一致，无法独立证明 Lean 曾经运行过或测量的外部环境可信。
 
+### 单独复核精确报价的 LSM 转交规则
+
+~~~powershell
+python -B scheduling/check_relay.py
+~~~
+
+[转交手证](scheduling/relay.md)配套程序会重算降权前缀、比较列、重叠覆盖最优值、连续转交轨迹和 LSM 查询，并与 [relay.json](scheduling/relay.json) 对照。这个命令不调用 Lean，独立于历史核验。
+
 ## 2　从源文件重建证明
 
 按[完整说明](formal/README.md)安装 Lean 4.19.0 和同版本 mathlib4，放到本仓库旁的 mathlib419。使用与原记录相同的样本数进行重放。所有本地 Lean 模块在空工作目录编译，mathlib 使用固定提交的预构建依赖。

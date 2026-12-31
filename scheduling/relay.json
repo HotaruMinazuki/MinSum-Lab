@@ -1,0 +1,72 @@
+{
+  "decreasing": {
+    "archived": 961,
+    "columns": 90776,
+    "cross": 1889,
+    "cut_piece": 2248,
+    "early_batches": 2763,
+    "events": 10036,
+    "exact_cover": 339,
+    "fired_cross": 689,
+    "fired_gap": 637,
+    "fired_solo": 2461,
+    "forward": 99,
+    "forward_live": 41,
+    "forward_paid": 61,
+    "gap": 2001,
+    "multi_stage": 10,
+    "normal_paid": 148,
+    "park": 636,
+    "park_early": 103,
+    "partial": 2182,
+    "physical_packs": 1327,
+    "positive": 12100,
+    "prefixes": 12893,
+    "rescan": 15,
+    "solo": 5280,
+    "swallowed_cross": 591,
+    "swallowed_gap": 738,
+    "swallowed_solo": 2395,
+    "tie_admitted": 3,
+    "traces": 1194
+  },
+  "lsm": {
+    "exact_cover": 128,
+    "gets": 10208,
+    "steps": 3985,
+    "traces": 365
+  },
+  "repeat": {
+    "cost": "358",
+    "events": [
+      [
+        "forward",
+        "71",
+        "30",
+        "29",
+        "1",
+        "1",
+        "29"
+      ],
+      [
+        "forward",
+        "90",
+        "11",
+        "10",
+        "3",
+        "1",
+        "10"
+      ],
+      [
+        "normal",
+        "97",
+        "4",
+        "4",
+        "5",
+        "0",
+        "4"
+      ]
+    ],
+    "loss": "8"
+  }
+}
