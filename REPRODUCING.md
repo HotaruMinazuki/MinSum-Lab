@@ -20,14 +20,15 @@ python -B scheduling/check_relay.py
 
 [转交手证](scheduling/relay.md)配套程序会重算降权前缀、比较列、重叠覆盖最优值、连续转交轨迹和 LSM 查询，并与 [relay.json](scheduling/relay.json) 对照。这个命令不调用 Lean，独立于历史核验。
 
-### 单独复核 General 的完整价表算法
+### 单独复核 General 的完整价表和区间询价算法
 
 ~~~powershell
+python -B -m decline.general.check_boundary
 python -B -m decline.general.check_prefix
 python -B -m decline.general.check_stack_tags
 ~~~
 
-[活键归约](decline/general/STACK_TAGS.md)核对从一般价格到 LSM 的在线映射和相反方向的离线费用。[前缀扫描](decline/general/PREFIX.md)逐笔核对任意覆盖路径上的建造和读取位置。脚本对比[精确结果](decline/general/prefix.json)，也会核对小型离线最优解和加速前后的费用。
+[到期文件预算](decline/general/BOUNDARY.md)同时检查完整价表和连续区间接口，重算[有理数结果](decline/general/boundary.json)。[活键归约](decline/general/STACK_TAGS.md)核对从一般价格到 LSM 的在线映射和相反方向的离线费用。[前缀扫描](decline/general/PREFIX.md)逐笔核对任意覆盖路径上的建造和读取位置。脚本对比[精确结果](decline/general/prefix.json)，也会核对小型离线最优解和加速前后的费用。
 
 ## 2　从源文件重建证明
 

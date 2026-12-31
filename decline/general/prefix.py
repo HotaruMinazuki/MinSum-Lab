@@ -70,6 +70,7 @@ class Pool:
     pending: Q
     packet: int = 0
     image: int = 0
+    crossing: Q = Q(0)
 
     @property
     def files(self):
@@ -92,6 +93,12 @@ class Pool:
 class Prefix:
     """Advance using a single price row indexed by subset masks."""
 
+    # The original parameters and policy remain the default. The two
+    # Boundary variants share the same event ordering and pool operations.
+    rate, extra, fund, kappa = RATE, EXTRA, FUND, KAPPA
+    grant, factor, floor = L, A, FLOOR
+    use_boundary = False
+
     def __init__(self, check=True, jumps=True):
         self.check, self.jumps = check, jumps
         self.pools = []
@@ -102,6 +109,7 @@ class Prefix:
         self.B0 = self.P = self.retired = self.built = self.paid = Q(0)
         self.writes = self.reads = self.expired = Q(0)
         self.universe = 0
+        self.boundary = self.boundary_loss = Q(0)
 
     @property
     def cost(self):
@@ -112,11 +120,13 @@ class Prefix:
 
     def check_bank(self):
         phi = sum(p.potential(self.now) for p in self.pools)
-        income = (L-EXTRA)*(self.H0+self.H1)+EXTRA*self.late
-        assert self.late <= self.H1 and self.loss <= self.expired <= self.H0
-        assert self.built+self.area+phi <= income+(RATE+EXTRA)*self.loss
-        assert RATE*self.H0 <= self.B0+self.P
-        assert KAPPA*self.P <= self.retired <= self.B0+self.P
+        income = (self.grant-self.extra)*(self.H0+self.H1)+self.extra*self.late
+        income += self.extra*(self.boundary+self.boundary_loss)
+        assert self.late+self.boundary <= self.H1
+        assert self.loss+self.boundary_loss <= self.expired <= self.H0
+        assert self.built+self.area+phi <= income+(self.rate+self.extra)*self.loss
+        assert self.rate*self.H0 <= self.B0+self.P
+        assert self.kappa*self.P <= self.retired <= self.B0+self.P
         assert self.paid <= self.built+self.P
 
     def tick(self, to):
@@ -132,14 +142,14 @@ class Prefix:
         return self.image[duty]
 
     def physical(self, parts, end):
-        limit = RATE*size(parts)
+        limit = self.rate*size(parts)
         self.built += limit
         f = File(self.write((x.block for x in parts), limit), end, parts)
         f.check(self.now)
         return f
 
     def new(self, block):
-        return Part(block, -1, self.now-self.c[block]/RATE, self.now)
+        return Part(block, -1, self.now-self.c[block]/self.rate, self.now)
 
     def issue(self, parts, start, late=False):
         result = []
@@ -165,7 +175,7 @@ class Prefix:
             for f in pool.files:
                 old = f.parts
                 f.parts = []
-                left = {x.block: self.c[x.block]/RATE for x in old}
+                left = {x.block: self.c[x.block]/self.rate for x in old}
                 for b in left:
                     assert b not in held
                     held[b] = pool
@@ -190,7 +200,7 @@ class Prefix:
                 ids = [b for b in held if not b & ~suffix]
                 retire = sum(self.c[b] for b in ids)
                 price = self.c[suffix]
-                if retire <= KAPPA*price:
+                if retire <= self.kappa*price:
                     continue
                 target = max((held[b] for b in ids), key=lambda p: p.cap)
                 assert not target.packet & ~suffix
@@ -199,7 +209,7 @@ class Prefix:
                 self.stats['several_sources'] += len({held[b] for b in ids}) > 1
                 self.P += price
                 self.retired += retire
-                self.expired += retire/RATE
+                self.expired += retire/self.rate
                 for b in ids:
                     del held[b]
                 for p in self.pools:
@@ -213,7 +223,7 @@ class Prefix:
             old = self.universe
             for first in self.batches:
                 if first:
-                    assert sum(self.c[b] for b in held if not b & ~old) <= KAPPA*self.c[old]
+                    assert sum(self.c[b] for b in held if not b & ~old) <= self.kappa*self.c[old]
                     old ^= first
 
     def take(self, end):
@@ -276,26 +286,26 @@ class Prefix:
         clear(packets)
         while True:
             rem.sort(key=lambda f: f.end)
-            T = A0+EXTRA*U
+            T = A0+self.extra*U
             j = 0
             mode = 'gap'
             for f0 in rem:
                 if e-T <= f0.end:
                     break
                 _, later = split(f0.parts, s)
-                cost = f0.end-s+EXTRA*size(later)
+                cost = f0.end-s+self.extra*size(later)
                 if T+cost >= e-f0.end:
                     mode = 'cross'
                     break
                 T += cost
                 j += 1
             f = rem[j].end if mode == 'cross' else e-T
-            assert s <= f <= e and T <= e-f <= T+(1+EXTRA)*(f-s)
+            assert s <= f <= e and T <= e-f <= T+(1+self.extra)*(f-s)
             outer = self.earliest()
             if outer and outer.wake < f:
                 h = outer.wake
                 lock(sum(g.end <= h for g in rem))
-                assert A0+EXTRA*U < e-h
+                assert A0+self.extra*U < e-h
                 if clear([]):
                     self.stats['rescan'] += 1
                     assert all(g.end >= h for g in rem)
@@ -310,24 +320,30 @@ class Prefix:
             break
         v, ell, c = e-f, f-s, E-e
         assert size(fresh) == c and size(waiting) == U <= A0
-        assert (1+EXTRA)*U <= A0+EXTRA*U <= v
+        assert (1+self.extra)*U <= A0+self.extra*U <= v
         assert all(f <= g.end <= E for g in rem)
         assert all(x.end <= f for x in waiting)
         root = None
+        crossing = Q(0)
         if locked:
             root = self.physical(waiting+fresh, E)
-            bank = FUND*D+A0+(1+FUND)*c-RATE*U
+            bank = self.fund*D+A0+(1+self.fund)*c-self.rate*U
             assert bank >= D+c+ell
+            if self.use_boundary and mode == 'cross':
+                assert rem and rem[0].end == f
+                crossing = size(split(rem[0].parts, s)[1])
+                self.stats["crossing_reserve"] += int(crossing > 0)
+                self.stats["reserve_needed"] += int(A0+self.extra*U+(self.fund-2)*ell < v)
             if mode != 'sleep':
-                assert A0+EXTRA*U+(FUND-2)*ell >= v
+                assert A0+self.extra*(U+crossing)+(self.fund-2)*ell >= v
             self.stats['partial'] += int(bool(c and U))
             self.stats['several_files'] += locked > 1
         else:
-            bank = FUND*D
+            bank = self.fund*D
             assert mode == 'sleep' or f > s
             self.stats['empty_cross'] += mode == 'cross'
         self.stats[mode] += 1
-        self.pools.append(Pool(base, rem, f, mode, root, s, bank, U))
+        self.pools.append(Pool(base, rem, f, mode, root, s, bank, U, crossing=crossing))
 
     def roll(self, files, packets):
         s = self.now
@@ -338,7 +354,9 @@ class Prefix:
             self.stats['remove'] += 1
             return
         plan, end = self.issue(all_parts, s)
+        before = self.paid
         base = self.physical(plan, end)
+        unit_cost = self.paid-before
         self.stats['roll'] += 1
         # A solitary renewal repeats until a frame or another appointment.
         # Before this cut no other pool can have an earlier cap. The
@@ -354,8 +372,8 @@ class Prefix:
                 self.H1 += dt
                 self.receipts.append((plan[0].block, self.t, self.t, s, s+dt))
                 self.area += 2*dt
-                self.built += RATE*dt
-                self.paid += rounds*self.c[union(x.block for x in plan)]
+                self.built += self.rate*dt
+                self.paid += rounds*unit_cost
                 self.tick(s+dt)
                 base.end += dt
                 base.parts = [Part(x.block, self.t, x.start+dt, x.end+dt) for x in plan]
@@ -368,6 +386,16 @@ class Prefix:
         base, rem = pool.base, pool.rest
         packets = [pool.packet] if pool.packet else []
         funds = pool.balance(f)
+        previous_regular = self.H1-self.late
+        due = Q(0)
+        if pool.crossing:
+            assert pool.root and rem and rem[0].end == f
+            due = min(pool.crossing, size(rem[0].parts))
+            self.boundary += due
+            self.boundary_loss += pool.crossing-due
+            funds += self.extra*pool.crossing
+            self.stats["boundary_paid"] += int(due > 0)
+            self.stats["boundary_expired"] += int(pool.crossing > due)
         if pool.root:
             ready, pending = split(pool.root.parts, f)
             w = size(ready)
@@ -375,7 +403,7 @@ class Prefix:
             assert d >= 0 and all(x.start >= base.end for x in pending)
             self.loss += d
             self.stats['fired_loss'] += d > 0
-            assert funds+L*w+(RATE+EXTRA)*d >= (1+FUND)*(pool.cap-f+w)
+            assert funds+self.grant*w+(self.rate+self.extra)*d >= (1+self.fund)*(pool.cap-f+w)
             plan, end = self.issue(ready, pool.cap, late=True)
             if end > base.end:
                 rem = [base]+rem
@@ -385,17 +413,19 @@ class Prefix:
                 assert not pool.root.parts
                 self.stats['drop_ghost'] += 1
         else:
-            assert funds >= FUND*(base.end-f)
+            assert funds >= self.fund*(base.end-f)
         if base.end == f:
             files, extra = self.take(f)
             self.roll([base]+rem+files, packets+extra)
         else:
             self.arrange(base, rem, packets)
+        # All surviving mass of the skipped file is due immediately.
+        assert self.H1-self.late >= previous_regular+due
 
     def advance(self, prices):
         self.t = len(self.rows)
         raw, _, _ = envelope(prices, self.rows[-1] if self.rows else (), check=self.check)
-        table = (Q(0),)+tuple(max(x, FLOOR) for x in raw[1:])
+        table = (Q(0),)+tuple(max(x, self.floor) for x in raw[1:])
         _, self.c, self.image = envelope(table, check=False)
         self.rows.append(raw)
         self.floor_rows.append(table)
@@ -403,6 +433,75 @@ class Prefix:
         batch = self.universe ^ (len(raw)-1)
         assert self.now == self.t
         self.screen(batch)
+        cover = self.finish_frame(batch)
+        prior = self.actual[-1] if self.actual else set()
+        self.writes += sum(raw[b] for b in cover-prior)
+        self.actual.append(frozenset(cover))
+        assert self.writes <= self.paid
+        return tuple(sorted(cover))
+
+    def jump_cycle(self, pool):
+        # A serial queue with one file due at a time. Require a canonical
+        # state and no changes in prices, holders or images during the jump.
+        if (pool.packet or pool.start != self.now or pool.mode == 'sleep'
+                or not pool.root or pool.pending):
+            return
+        s, e, end = self.now, pool.base.end, pool.cap
+        queue = pool.rest+[pool.base, pool.root]
+        if not s < e < end or pool.wake != queue[0].end:
+            return
+        period = end-s
+        limit = min([self.t+1]+[p.wake for p in self.pools if p is not pool])
+        rounds = (limit-end)//period-1  # exclude all contacts and frame changes
+        if rounds <= 0:
+            return
+        left = s
+        lengths = []
+        for f in queue:
+            if f.end <= left:
+                return
+            lengths.append(f.end-left)
+            for x in f.parts:
+                if x.issued != self.t or x.start != left:
+                    return
+                left = x.end
+            if left != f.end:
+                return
+        if len(queue) == 2:
+            if pool.mode != 'gap' or pool.crossing:
+                return
+        else:
+            if pool.mode != 'cross' or pool.crossing != lengths[0]:
+                return
+            if any((1+self.extra)*m < period-lengths[j-1]-m for j, m in enumerate(lengths)):
+                return
+        if pool.bank != self.fund*(e-s)+(1+self.fund)*(end-e):
+            return
+        # An inherited base may still have a stale physical superset.
+        old = self.paid
+        for f in queue:
+            image = self.write((x.block for x in f.parts), self.rate*size(f.parts))
+            if f.image != image:
+                self.paid = old
+                return
+        self.paid = old+rounds*(self.paid-old)
+        dt = rounds*period
+        self.H1 += dt
+        if pool.crossing:
+            self.boundary += dt
+        self.receipts.append((queue[0].parts[0].block, self.t, self.t, s, s+dt))
+        self.built += self.rate*dt
+        self.area += dt*sum(len(p.files)+1 for p in self.pools)
+        for f in queue:
+            f.end += dt
+            f.parts = [Part(x.block, self.t, x.start+dt, x.end+dt) for x in f.parts]
+        pool.start += dt
+        pool.wake += dt
+        self.now += dt
+        self.stats['cycles_'+str(len(queue))] += rounds
+        self.check_bank()
+
+    def finish_frame(self, batch):
         self.batches.append(batch)
         self.universe |= batch
         if batch:
@@ -414,6 +513,8 @@ class Prefix:
             p = self.earliest()
             if p.wake > self.t+1:
                 break
+            if self.jumps and self.use_boundary:
+                self.jump_cycle(p)
             self.tick(p.wake)
             self.settle(p)
             self.stats['events'] += 1
@@ -430,13 +531,10 @@ class Prefix:
                 for b in {x.block for x in f.parts}:
                     assert not b & seen and not b & ~f.image
                     seen |= b
-                    assert RATE*size(x for x in f.parts if x.block == b) == self.c[b]
+                    assert self.rate*size(x for x in f.parts if x.block == b) == self.c[b]
         cover.discard(0)
         assert union(cover) == seen == self.universe
-        prior = self.actual[-1] if self.actual else set()
-        self.writes += sum(raw[b] for b in cover-prior)
         self.reads += len(cover)
-        self.actual.append(frozenset(cover))
-        assert self.reads <= self.area and self.writes <= self.paid
-        assert self.cost <= (1+A)*(self.B0+self.P)+L*self.H1+self.P
-        return tuple(sorted(cover))
+        assert self.reads <= self.area
+        assert self.paid+self.reads <= (1+self.factor)*(self.B0+self.P)+self.grant*self.H1+self.P
+        return cover

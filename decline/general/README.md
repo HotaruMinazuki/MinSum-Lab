@@ -2,12 +2,15 @@
 
 [只撤销后缀的 LSM 归约](STACK_TAGS.md)适用于确定性和随机算法。执行 `python -B -m decline.general.check_stack_tags` 复查在线输出、离线比较和区间询价。
 
-精确给出完整价表时，[前缀扫描与独立等待](PREFIX.md)的确定性竞争比小于 10.62。以 `from decline.general.prefix import Prefix` 导入，然后在同一实例上逐步调用 `advance(row)`。执行 `python -B -m decline.general.check_prefix` 核对逐事件预算、任意覆盖路径及小规模离线最优。该上界由手证得到。
+[到期文件预算](BOUNDARY.md)给出确定性竞争比小于 10.53 的手证。`from decline.general.boundary import Boundary, Intervals` 导入完整价表和连续区间两个版本。执行 `python -B -m decline.general.check_boundary` 复查。
+
+精确给出完整价表时，旧版[前缀扫描与独立等待](PREFIX.md)的确定性竞争比小于 10.62。以 `from decline.general.prefix import Prefix` 导入，然后在同一实例上逐步调用 `advance(row)`。执行 `python -B -m decline.general.check_prefix` 核对逐事件预算、任意覆盖路径及小规模离线最优。该上界由手证得到。
 
 若按论文 General 同时保留 R1、R2、R3，可以只询当前的连续批次区间。下表各程序都允许历史价格下降。
 
 | 方案 | 询价保证 | 竞争比上界 |
 | --- | --- | --- |
+| [Intervals](BOUNDARY.md) | 累计 $O(m\log(m+1))$，仅精确报价，空批零次，无已付价反馈 | $<10.53$ |
 | [Few](FEW.md) | 总计 $O(m)$，空批也可能询价 | $11.962$ |
 | [Measured](FEW.md) | 同上，允许绝对误差 $1/128$ | $11.986$ |
 | [Representative](REPRESENTATIVE.md) | 任意前缀至多 $1777m$ 次，允许误差和空步询价 | $11.997$ |
@@ -20,13 +23,14 @@
 输出为按非空批编号的整数位掩码。程序可从项目根目录导入。回调参数为从零起算的非空批次半开区间，纯读步仍须向 Few、Measured 和 Representative 提供当前回调。下例由定重前缀和自动计算询价结果。
 
 ~~~python
+from decline.general.boundary import Intervals
 from decline.general.few import Few
 from decline.general.linear import Three
 from decline.general.one import Quoted
 from decline.general.blind import Blind
 from decline.general.representative import Representative
 
-algorithms = [Few(), Three(), Quoted(), Blind(), Representative()]
+algorithms = [Intervals(), Few(), Three(), Quoted(), Blind(), Representative()]
 prefix = [0]
 for fresh in (3, 5, None, 2):
     if fresh is not None:
