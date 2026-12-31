@@ -43,12 +43,14 @@ ORDER = ("Column Tickets Five Machine Order Funds Assembly Handoff "
          "WholeRouting Discard Reclaim Latest WholeRouted Width Batches Refresh Charged "
          "Retirement PhysicalInput WholeRepresentative RepresentativeInput ShadowController OracleScreen OracleLedger "
          "Runner LSMRunner PrecisionRunner HeapRunner").split()
-STD_ROOTS = ("PrunePool OnlyBatch FileSurface DescriptorRunner CurrentCausal Resident QuoteGrid TrimRunner HeadsRunner TSCDriver IntactPath GuardMetadata ThresholdRunner CurrentPrefix").split()
+STD_ROOTS = ("StageQueue CoverCode PrunePool OnlyBatch FileSurface DescriptorRunner CurrentCausal Resident QuoteGrid TrimRunner HeadsRunner TSCDriver IntactPath GuardMetadata ThresholdRunner CurrentPrefix").split()
 REAL = ("Approx RealFive Precision Effective Algorithm MainResult Heaped Coordinate Blocks "
         "QuickResult Reclaimed Optimal InputIO IoOptimal RouteIO DescriptorIO PhysicalPrice CurrentIO "
         "PhysicalPayload ThresholdReal OneQuote FractionThree Nine BalanceGrid Balance BalancePhysical MeterPrice MeterExact MeterResident MeterStream MeterIO MeterDisk MeterFast FilePadding FileIO FilePhysical "
-        "BatchPad BatchStream BatchBound BatchLift BatchDisk FreeAnswers FreeMiss FreeTrace").split()
-REQUIRED = {"Ticket.Threshold.Prune.transition", "Ticket.Threshold.Prune.safe",
+        "BatchPad BatchStream BatchBound BatchLift BatchDisk FreeAnswers FreeMiss FreeTrace "
+        "LaneEDF WindowMass LaneLoad StageBill WeightedWords BiasedCost PeakTraffic Publication Pivot PivotDrift OverflowBound").split()
+REQUIRED = {"Ticket.Staged.Reclaim.paid", "Ticket.Staged.Reclaim.paced",
+            "Ticket.Threshold.Prune.transition", "Ticket.Threshold.Prune.safe",
             "Ticket.Threshold.Prune.after_cut", "Ticket.Threshold.Prune.savings",
             "Ticket.Machine.Whole.Count.lean_step", "Ticket.Threshold.Changing.deposit_grid",
             "Ticket.Machine.Whole.Count.count", "Ticket.Machine.Whole.Count.comparison",
@@ -104,7 +106,43 @@ REQUIRED = {"Ticket.Threshold.Prune.transition", "Ticket.Threshold.Prune.safe",
             "Ticket.Threshold.Cursor.causal", "Ticket.Threshold.Once.grid", "Ticket.Threshold.Once.causal",
             "Ticket.Threshold.Once.reserve", "Ticket.LSM.Resident.covers", "Ticket.LSM.Resident.same_heads",
             "Ticket.LSM.Descriptor.exact_cost", "Ticket.LSM.Current.run_eq", "Ticket.LSM.Current.agree", "Ticket.LSM.Current.causal"}
-REAL_REQUIRED = {"Ticket.External.compress", "Ticket.External.many",
+REAL_REQUIRED = {"Ticket.Staged.edf",
+                 "Ticket.Staged.mass",
+                 "Ticket.Staged.source_prefix",
+                 "Ticket.Staged.carried",
+                 "Ticket.Staged.bucket_bound",
+                 "Ticket.Staged.window_cost",
+                 "Ticket.Staged.on_time",
+                 "Ticket.Staged.delay",
+                 "Ticket.Staged.geometric",
+                 "Ticket.Staged.staged_bill",
+                 "Ticket.Staged.forty_nine",
+                 "Ticket.Staged.forty_four",
+                 "Ticket.Staged.sixty_nine",
+                 "Ticket.Staged.Code.biased_kraft",
+                 "Ticket.Staged.Code.peak",
+                 "Ticket.Staged.Publication.advance",
+                 "Ticket.Staged.Publication.all_or_none",
+                 "Ticket.Pivot.lower",
+                 "Ticket.Pivot.picked",
+                 "Ticket.Pivot.absorbed",
+                 "Ticket.Pivot.straddle",
+                 "Ticket.Pivot.normalized",
+                 "Ticket.Pivot.per_column",
+                 "Ticket.Pivot.forward",
+                 "Ticket.Pivot.one_step",
+                 "Ticket.Pivot.prefix_bill",
+                 "Ticket.Overflow.sum_clock",
+                 "Ticket.Overflow.loss_at_row",
+                 "Ticket.Overflow.loss_at_life",
+                 "Ticket.Overflow.partial_time",
+                 "Ticket.Overflow.bounded_time",
+                 "Ticket.Overflow.augmented",
+                 "Ticket.Overflow.hard_cap",
+                 "Ticket.Overflow.no_drop",
+                 "Ticket.Overflow.twice",
+                 "Ticket.Staged.Publication.compressed_disjoint",
+                 "Ticket.External.compress", "Ticket.External.many",
                  "Ticket.External.quarter", "Ticket.External.permutation",
                  "Ticket.Threshold.Packing.local_bill", "Ticket.Threshold.Packing.paid",
                  "Ticket.Threshold.Packing.charge_from", "Ticket.Threshold.Packing.budget",
@@ -174,7 +212,7 @@ def proof_sources(extended,with_mathlib):
         missing.remove(mod)
         if not re.fullmatch("[a-zA-Z0-9_]+",mod):
             raise RuntimeError("unexpected project module "+mod)
-        candidates = [BASE/d/(mod+".lean") for d in ("formal","credit","scheduling")]
+        candidates = [BASE/d/(mod+".lean") for d in ("formal","credit","scheduling","bounds")]
         found = [f for f in candidates if f.is_file()]
         if len(found)!=1:
             raise RuntimeError("expected exactly one source for "+mod)

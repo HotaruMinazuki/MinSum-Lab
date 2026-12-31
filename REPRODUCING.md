@@ -126,6 +126,29 @@ python -B evaluation/settle.py --source $src --name $dest --profile rotating
 
 相同输入的 oracle 与结果摘要应一致。时间、空间、并行归并数、操作分位数和设备字节会变化。读取[观测与限制](evaluation/RESULTS.md)时区分逐调用吞吐、主循环墙钟吞吐、逻辑应用请求、文件分配、系统磁盘计数和引擎内部计数。仓库不包含用户数据库、构建缓存、机器凭据或外部论文全文。
 
+## 硬容量、二项式排程与范围分组
+
+~~~powershell
+python -B -m sim.check_memoryless
+python -B -m sim.check_overflow
+python -B -m sim.check_pascal
+python -B -m sim.check_short_lower
+python -B -m sim.check_expansion
+~~~
+
+执行 `python -B verify.py --history --incremental --hard` 一并核对以上测试。前三组分别枚举逆重抽样的有理分支，核算按需推进的服务时钟和所有列区间，检查二项式总费、最小最大写入次数、切换与打包。第四组复核[分组下界](research/SHORT_LOWER.md)的宿主映射、短博弈、接手路径、补齐与有理参数证书。第五组复核[等正重下界](research/EQUAL_POSITIVE.md)的单位展开、临时件、两种零重叶段和重叠覆盖抽样。省略 `--save` 会对照已保存的结果。硬容量的审计会显式求解小规模离线问题，运行时间长于普通单元测试。理论范围见[论文问题清单](research/SECTION_51.md)。
+
+## 增量搬运的两组前缀测试
+
+在仓库根目录运行，Python 3.11 或更高版本，保留断言。以下命令只读已有日志，核对确定性统计和轨迹摘要。
+
+~~~sh
+python -B -m sim.check_incremental
+python -B -m sim.check_buckets
+~~~
+
+也可执行 python -B verify.py --history --incremental 一并核对存档与历史。第一组核对逐次拷贝、工作窗口、未完工件数和一般覆盖最优。第二组核对不同级别之间的发布顺序、按键覆盖、墓碑、回收与分段切换。分别见[固定权搬运](research/INCREMENTAL.md)和[覆盖写](research/BUCKETS.md)。它们是 Python 测试，独立于 Lean 交叉测试帧数。两个脚本的 --save 选项会更新本地期望结果，只在主动重建样本时使用。
+
 ## 整页实验与当前键离线最优
 
 下面的检查均为独立命令。测试会建立临时文件，正常运行不更新已存档的结果。使用 Go 1.22 以上。

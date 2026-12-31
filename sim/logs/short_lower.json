@@ -1,0 +1,83 @@
+{
+  "counts": {
+    "buy": 248,
+    "game_states": 108,
+    "games": 6,
+    "lifted_steps": 4767,
+    "overlaps": 117,
+    "padded": 36,
+    "parameter_rows": 12,
+    "projections": 507,
+    "rent": 261,
+    "resets": 339,
+    "slots": 78,
+    "takeovers": 1321,
+    "two_host_pairs": 169,
+    "two_nonempty": 127,
+    "verified_snapshots": 27242,
+    "zero_host": 1047
+  },
+  "digest": "38f1f7d6af57d94b2fe7b05188b360dbb73e9a15d6d720714aeb8fa38dd60c9d",
+  "parameters": [
+    {
+      "k": 3,
+      "log2_length_at_most": 11009,
+      "ratio_at_least_millionths": 993151
+    },
+    {
+      "k": 4,
+      "log2_length_at_most": 120704,
+      "ratio_at_least_millionths": 1529726
+    },
+    {
+      "k": 5,
+      "log2_length_at_most": 752362,
+      "ratio_at_least_millionths": 1968800
+    },
+    {
+      "k": 8,
+      "log2_length_at_most": 28912772,
+      "ratio_at_least_millionths": 2814815
+    },
+    {
+      "k": 12,
+      "log2_length_at_most": 632330455,
+      "ratio_at_least_millionths": 3446661
+    },
+    {
+      "k": 16,
+      "log2_length_at_most": 5426503824,
+      "ratio_at_least_millionths": 3862463
+    },
+    {
+      "k": 32,
+      "log2_length_at_most": 902883884084,
+      "ratio_at_least_millionths": 4803406
+    },
+    {
+      "k": 64,
+      "log2_length_at_most": 140635494602392,
+      "ratio_at_least_millionths": 5690349
+    },
+    {
+      "k": 128,
+      "log2_length_at_most": 21059152473942428,
+      "ratio_at_least_millionths": 6544438
+    },
+    {
+      "k": 256,
+      "log2_length_at_most": 3074316975622179872,
+      "ratio_at_least_millionths": 7375984
+    },
+    {
+      "k": 512,
+      "log2_length_at_most": 440994164370831280676,
+      "ratio_at_least_millionths": 8190492
+    },
+    {
+      "k": 1024,
+      "log2_length_at_most": 62449205891307891783720,
+      "ratio_at_least_millionths": 8991391
+    }
+  ]
+}

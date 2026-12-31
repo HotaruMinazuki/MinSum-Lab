@@ -21,6 +21,22 @@ At step $t$ an arbitrary finite batch of fresh IDs arrives. Maintain a family of
 
 The mode is selected before execution. In the last row a file with payload $z$ costs an integer between $z$ and $z+1$ to write, and each visible file costs one probe per query. The algorithm pays for selected old inputs at their original block counts. The comparator gets input reads for free. These charges exclude routing, cache effects, WAL, CPU and temporary space.
 
+## Open questions in the original paper
+
+The [nine-question index](research/SECTION_51.md) distinguishes six written answers developed here from the earlier [SciDis result](research/LITERATURE.md) on sublinear randomization. Two questions remain partially answered, on best constants for LSM and General and on bounded batch weights across **both** objectives.
+
+[The first question has a negative answer](research/SHORT_LOWER.en.md). A grouped distribution with $\log m=O(k^7\log k)$ forces a ratio of at least $\ln k+\ln\ln k-o(1)$ on some fixed input, even for randomized algorithms told the length in advance. The arrivals are singletons of positive integer weight at most $m^3+1$. This rules out $O(\min\{k,\log^*m\})$.
+
+For build cost under a hard cap, [resource augmentation](research/AUGMENTATION.md) gives a deterministic $4(k+1)/(k-h+1)$ against every $h\le k$. A [memoryless randomized policy](research/MEMORYLESS.md) has expected ratio $k$ using only the unordered cover and the new weighted batch. With a fixed bound on the ratio of positive batch weights, [the randomized upper bound](research/BOUNDED_RATIO.md) and [the unit expansion lower bound](research/EQUAL_POSITIVE.md) give an optimal randomized ratio of $\ln k+\ln\ln k+o(1)$ and an exact deterministic optimum of $k$. Nonempty zero-weight batches are allowed. If all nonempty batches have positive weight, the deterministic bound is $2W$ for weight spread $W$. These are written proofs with exact finite audits. Some lemmas have [Lean proofs](formal/README.md). The hard cap applies to published covers, and the randomized claims assume fixed inputs.
+
+For Min-Sum with full scans and overlap depth at most $d$ on key ranges, [the tight order of the loss](research/RANGE_DEPTH.md) against unrestricted covers is the least $r$ with $\binom{d+r}d>m$. This includes algorithms that can change their partition at every step.
+
+## Incremental construction
+
+With one query per step and positive integral batch weights at most $B$, a [staged merger](research/INCREMENTAL.md) achieves a total ratio of 49 including source reads and partial work. Its worst per-step traffic is $O(B(1+\log_{B+1}m))$. Any constant-competitive strategy has a matching order lower bound on some inputs. The prefix may stop halfway through a merge. A separate [versioned construction](research/BUCKETS.md) supports updates and tombstones with a resident key directory and row addressing. Its phased variant has a ratio of 69, linear space and order-optimal worst transfer volume for single-row updates. For growing batches the versioned case still has a gap.
+
+The full arguments are written proofs. [Selected components](formal/README.md) have Lean proofs, including the deadline test and a discrete lower bound. The implementations meter payload movements and file probes. CPU and durable metadata I/O are outside these guarantees.
+
 ## Proof idea
 
 Schedule a service slot for each unit of internal weight. A merge must preserve a pending reservation. A new ticket for the same unit can only be issued after its previous service. Assign tickets injectively to construction or reading positions in the offline files' lifetimes. Unserved tickets can use birth positions. This bounds total issuance even against overlapping covers. Separate potentials pay for total cost and for construction alone. A reserve from the first nonempty query absorbs all rounding errors.
@@ -58,6 +74,6 @@ python -B formal/check.py --all-local --replay --jobs 3 --threshold 1200 --measu
 python -B verify.py --history --fresh checked.json
 ~~~
 
-The [archived run](formal/full.json) covers 313 modules and 11,483 replayed safe declarations, including 7,157 theorems. It records 1,291 axiom reports and 203,671 differential test frames. Replay uses the Lean kernel with each module's imports. Differential tests are finite checks of the implementations.
+The [archived run](formal/full.json) covers 325 modules and 11,847 replayed safe declarations, including 7,369 theorems. It records 1,356 axiom reports and 203,671 differential test frames. Replay uses the Lean kernel with each module's imports. Differential tests are finite checks of the implementations. Three supplemental modules for the grouped lower bound were compiled separately and are outside this archive.
 
 **CONDITIONAL.** The [Go KV prototype](engine/README.md) has separate engineering policies and no transferred competitive guarantee. Among 577 recorded engine trials, 222 use one Go client with Pebble, RocksDB and LMDB. The rotating workload shows lower write volume with delayed rewriting, but higher space use and a longer write tail. The sustained mixed run shows greater write amplification than RocksDB. The [report](evaluation/RESULTS.md) includes all configurations, repeat counts and 18 additional compaction-debt measurements. The large working set exceeds the process limit and fits in host memory.

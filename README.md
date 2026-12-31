@@ -2,7 +2,7 @@
 
 **[HotaruMinazuki](https://github.com/HotaruMinazuki)** · [首个核验版本 v1.0.0](https://github.com/HotaruMinazuki/MinSum-Lab/releases/tag/v1.0.0) · [引用与权利声明](NOTICE.md) · [CITATION.cff](CITATION.cff)
 
-[四个 OPEN 的进度与缺口](research/PROGRESS.md) · [English guide](README.en.md) · [主证明](research/BALANCE.md) · [结论与边界](research/STATUS.md) · [Lean 复核](formal/README.md) · [运行指南](REPRODUCING.md) · [KV 实测](evaluation/RESULTS.md)
+[原论文九问逐项对照](research/SECTION_51.md) · [项目四项任务](research/PROGRESS.md) · [English guide](README.en.md) · [主证明](research/BALANCE.md) · [结论与边界](research/STATUS.md) · [Lean 复核](formal/README.md) · [运行指南](REPRODUCING.md) · [KV 实测](evaluation/RESULTS.md)
 
 **在线算法不预知终点，仍能在每个前缀取得常数竞争比。** 对 [Mathieu、Rajaraman、Young、Yousefi 定义 1.1](https://www.cs.ucr.edu/~neal/publication/Mathieu24Competitive.pdf#page=4) 的一般 Min-Sum Dynamization，这里给出一个确定性算法和 Lean 4 证明。固定权时
 
@@ -26,13 +26,28 @@ $$
 
 各行是预先选定模型后的保证。固定权与允许未来变价的算法有不同的内部价格。冷探测要求载荷 $z$ 的写块数介于 $z$ 和 $z+1$。真实缓存、路由、WAL、CPU 和尾延迟没有包含在该比值内。大写 **General** 表示论文中允许非加性集合费用的另一变体，见[单独的算法与审计](decline/INDEX.md)。
 
+## 不能一口气写完一个大文件时
+
+* [固定权的逐步归并](research/INCREMENTAL.md)允许每帧到达至多 $B$ 个整数重量单位并执行一次查询。新批先写，旧件在合并期间一直可查。每个输入读、输出写和未完工的拷贝都计费。给出的确定性算法至多 49 倍，最坏单步搬运达到 $\Theta(B(1+\log_{B+1}m))$ 的最优阶。$B=1$ 时每次只并两件。
+* [覆盖写、墓碑和增量回收](research/BUCKETS.md)把当前版本按责任移交，允许较晚的任务先完成。按行寻址并常驻键目录时，两个算法分别为 44 倍和 69 倍，后者同时限制元数据与载荷为线性空间。单行更新的搬运峰值达到紧阶。
+* 这些是**手证与部分 Lean 核验**。[复制器](sim/incremental.py)和[按键调度器](sim/bucket_lsm.py)执行逐行搬运，实验包含中途终止。数据单位和比较方见各自的证明。上述数字不能与同步整页定理直接比较。
+
 ## 页存储、离线最优和外存下界
 
 [每键一个任务的 Go 原型](paged/README.md)直接读写 4 KiB 页。[离线求解器](research/OWNERS.md)按当前键的责任划分求精确最优，允许文件重叠。在六组同步更新的 1,024 次查询中，普通模式用了 10,165 页，打开稀疏回收后为 11,544 页，离线最优为 7,987 页。回收把峰值从 100 页降至 87 页。该原型只验证同步数据路径。
 
 **PROVED · 计数部分有 Lean 证明**　若内存命中免费且离线可付费按未来访问顺序重排，对于每页 $b$ 个四字槽、给在线方常数倍额外内存的一族字典实例，随机化的最坏期望竞争比至少为 $b/56$。见[模型与下界](research/LAYOUT.md)和[排序与连接的逐阶段计费](layout/README.md)。该模型和每件一探测不同。
 
+**动态分区。** 每帧全扫描，键区间最多重叠 $d$ 层，可任意重划边界和保留旧副本。相对不限重叠的比较方，[最坏损失的紧阶](research/RANGE_DEPTH.md)是满足 $\binom{d+r}{d}>m$ 的最小 $r$。点查询要单独分析。
+
 ## 最多保留 k 件，只计建造费用时
+
+[论文 §5.1 逐条对照](research/SECTION_51.md)列出本项目 6 项书面回答、1 项外部已有答案和 2 项部分进展。第 1 问的答案是否定的，第 2、4 问的答案是肯定的。下列均有手证和精确的小规模核验，部分引理有 Lean 证明。
+
+* [第 1 问的长度下界](research/SHORT_LOWER.md)（[English](research/SHORT_LOWER.en.md)）排除 $O(\min\{k,\log^*m\})$。每次只插一条正整数重量的记录，提前公布总长度，对预先固定输入的随机算法仍有 $\ln k+\ln\ln k-o(1)$ 下界，且 $\ln m=O(k^7\ln k)$。
+* [资源增强](research/AUGMENTATION.md)只在计划超限时走内部时钟，同一个确定性算法同时对每个 $h\le k$ 给出 $4(k+1)/(k-h+1)$ 倍。对手可以任意重叠。固定权、降权及定义 1.2 LSM 都适用。
+* [无记忆随机算法](research/MEMORYLESS.md)只读取无序的当前覆盖及新批。按重量逆比抽取文件，再向前合并，期望不超过 $k$ 倍。这里为固定权和预先固定的输入。
+* [正批次重量比有界](research/BOUNDED_RATIO.md)时，若允许零重非空批，[确定性最优值恰为 $k$，随机最优值为 $\ln k+\ln\ln k+o(1)$](research/EQUAL_POSITIVE.md)。若所有非空批均为正重，则有确定性 $2W$ 上界。另有[最大写入次数逐前缀最优](research/PASCAL.md)的排程，后者的目标与建造费总和不同。
 
 **PROVED · 手证**　在 [v1.0.0](https://github.com/HotaruMinazuki/MinSum-Lab/releases/tag/v1.0.0) 之后的研究中，固定权、输入预先确定的随机算法在 $k=2$ 时有精确最优比 $e/(e-1)$。允许离线和在线双方使用任意重叠覆盖。一般 $k$ 的[下界](research/K_LOWER.md)为 $\ln k+\ln\ln k+o(1)$，[上界](research/K_UPPER.md)可取 $k/(\ln k+1-o(1))$，另有每个 $k>1$ 都优于 $k$ 的有限参数。这一问题不收读取费，与上表分开。推导沿用[SciDis 手稿](research/LITERATURE.md)的非负点对分解和随机平移。[精确期望检查](sim/check_hard_random.py)可复现，未作端到端形式化。
 

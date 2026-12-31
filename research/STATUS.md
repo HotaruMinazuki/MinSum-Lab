@@ -18,6 +18,10 @@
 
 | 状态 | 范围 | 核验 |
 |---|---|---|
+| **DISPROVED** | $O(\min\{k,\log^*m\})$ 竞争比。预先固定长度、正整数权、单条插入时，随机算法也达不到 | [有限分组下界](SHORT_LOWER.md)、[投影与费用](HostPath.lean) |
+| **PROVED · 手证** | 容量 $k$ 同时对任意 $h\le k$ 有确定性 $4(k+1)/(k-h+1)$ 界。包括降权与定义 1.2 LSM | [资源增强](AUGMENTATION.md)、[收费引理](../real/OverflowBound.lean) |
+| **PROVED · 手证** | 固定权无记忆随机算法，预先固定的输入，期望不超过 $k$ 倍 | [证明](MEMORYLESS.md)、[一步期望](../real/PivotDrift.lean) |
+| **PROVED · 手证** | 正批次重量比 $W$ 固定时确定性最优值恰为 $k$，随机最优值为 $\ln k+\ln\ln k+o(1)$。无零重非空批另有确定性 $2W$ | [等正重下界](EQUAL_POSITIVE.md)、[切换证明](BOUNDED_RATIO.md)、[最大写入次数](PASCAL.md) |
 | **PROVED · 手证** | 固定权 $k=2$ 最优随机竞争比 $e/(e-1)$。下界允许在线任意覆盖。上界用新批与最近的若干件合并 | [一般下界](K_LOWER.md)、[算法与分数更新](K_UPPER.md) |
 | **PROVED · 手证** | $k\ge 2$ 均有严格小于 $k$ 的期望界，另有渐近上界 $k/(\ln k+1-o(1))$。下界 $\ln k+\ln\ln k+o(1)$ | [来源与范围](LITERATURE.md)、[精确枚举](../sim/check_hard_random.py) |
 | **OPEN** | 一般 $k>2$ 的最优随机竞争比、对逐版本降权和文件内去重的同阶推广 | 模型的容量逐路径保证。期望不针对能观察随机选择后再发输入的对手 |
@@ -26,10 +30,13 @@
 
 | 状态 | 具体结论 | 证据 |
 |---|---|---|
+| **PROVED · 手证** | 每帧全扫描，任意动态键区间、范围重叠深度 $d$ 的最坏竞争损失为 $\Theta(\min\{r:\binom{d+r}d>m\})$ | [上界与采样下界](RANGE_DEPTH.md)，比较方不限制深度 |
 | **PROVED · 手证** | 禁止空批新建时，即便写入步可重叠，任何确定性或对预先固定输入的随机算法也要付至少 $\tfrac12\log_2m$ 倍。严格 newest-first 有匹配首项的上界 | [定理 1 至 3](../bounds/README.md) |
 | **DISPROVED** | 在定义 1.6 的严格 newest-first 下达到 $O(\log^*m)$。降权或论文 LSM 离线总存在最优 newest-first 解 | [相同权输入及三版本反例](../bounds/README.md) |
 | **PROVED · 手证** | 允许空步，固定加性最轻优先有确定性 6 竞争。普通模型的在线方按完整旧件归并已足够得到 3，离线可拆分、重叠、任意多路 | [两种最轻前缀定义](../decline/lightest/PROOF.md)、[整件不变量](../formal/TrimWhole.lean) |
 | **PROVED · 手证** | 限定一次物化至多 $k\ge2$ 个输入，允许多步内操作且计全部中间写，相对一般覆盖的紧阶为 $\Theta(1+\log_k m)$ | [限扇入](LIMITS.md) |
+| **PROVED · 部分 Lean** | 固定权，非空批总重为正整数且至多 $B$。任意常数竞争要求下最坏峰值搬运的最优阶为 $\Theta(B(1+\log_{B+1}m))$。上界一次归并可有 $B+1$ 个源，逐行收合并源读、输出和逐件探测 | [时间窗和排程](INCREMENTAL.md)、[下界](../real/PeakTraffic.lean) |
+| **PROVED · 部分 Lean** | 每步至多 $B$ 行覆盖或墓碑，常驻目录、逐行寻址。增量 44 倍，分段版 69 倍且线性空间。$B=1$ 时最坏搬运阶紧 | [按版本发布](BUCKETS.md)、[合并与回收](../sim/bucket_lsm.py)、[分段](../sim/phased.py) |
 | **PROVED · 手证** | 固定 $c\ge8$，固定权 $c$ 竞争所需的最坏峰值文件数为 $\Theta_c(m^{1/\lfloor c\rfloor})$。较小常数仍有下界 | [文件数与竞争常数](CAPS.md) |
 | **PROVED · 手证** | 已知当步非负查询需求时，允许零需求的版本有 5 倍上界。固定分区与分区内单独比较需要可加费用 | [不同读写强度与按键分区](LIMITS.md)、[稀疏执行](STREAM.md) |
 | **DISPROVED** | 多件简单攒够租金就全并的若干规则，或重复绕过大件的几种规则均不具一般常数保证 | [自动缩减](../sim/logs/failures.json)、[推广反例](../sim/PROOFS.md) |

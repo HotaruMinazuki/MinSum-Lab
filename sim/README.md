@@ -1,5 +1,45 @@
 # Min-Sum 数学模拟器
 
+## 硬容量、无记忆策略与范围深度
+
+~~~python
+from sim.model import frames, run, score
+from sim.overflow import Overflow
+from sim.bounded_ratio import BoundedRatio
+from sim.pascal import Minimax, RangePacking
+
+xs = [7, 3, 0, None, 1, 0, 4]
+machine = Overflow(3)
+path = [machine.step(f) for f in frames(xs)]
+print(score(xs, path, 3).cost, machine.t)
+print(run(xs, BoundedRatio(3), 3).cost)
+print(run(xs, Minimax(3), 3).build)
+print(run(xs, RangePacking(3)).cost)
+~~~
+
+[硬容量时钟](overflow.py)接收当帧，不接收比较方的容量。最后一行按建造加读取计费。零表示占槽的新对象，None 表示没有新对象。[无记忆策略](memoryless.py)的接口为 `step(k, current, batch)`，后两项使用冻结集合，元素为带权的 Row，当前覆盖是文件的集合。一次决策返回新的覆盖。用 `transitions` 可枚举所有分支。[分组下界测试](check_short_lower.py)另用精确的几何停时博弈、缩小的嵌套路径和有理参数上界。[等正重测试](check_expansion.py)逐帧核对单位展开、零重叶段和整批采样。五个回归入口见[复核指南](../REPRODUCING.md)。
+
+## 逐帧搬运
+
+~~~python
+from sim.incremental import Incremental
+from sim.phased import Phased
+
+runs = Incremental(2)
+for rows in ([2, 4], [1, 3], [], []):
+    payment = runs.tick(rows)
+    print(payment.moved, payment.files, payment.pending)
+
+db = Phased(2)
+db.tick([(1, 72), (2, 80)])
+db.tick([(1, None)])
+assert db.scan() == [(2, 80)]
+~~~
+
+第一种输入是排好序的单位行，保留重复值。第二种输入以整数为键，值为整数或墓碑 None。每次 tick 都回答一次探测计费的查询。额外的 scan 用于验证。运行 [check_incremental](check_incremental.py) 与 [check_buckets](check_buckets.py) 重放测试。详见[增量归并](../research/INCREMENTAL.md)和[按键版本](../research/BUCKETS.md)。
+
+## 其他入口
+
 [当前键责任划分 DP](../research/OWNERS.md)允许不可变文件重叠，支持整数块费。运行 python -B -m sim.check_owners 核对固定样本和页实验全部前缀。[Cold](cold.py) 是[标准 7 倍和宽泛块费模式](../research/FILE_COUNT.md)的参考实现。
 
 这是独立的 Python 3.11+ 研究模拟器。除可选 SciPy 交叉检查外只用标准库。工作目录为上一级 MinSum-Lab。公式、适用范围和反例见 [PROOFS.md](PROOFS.md)，因果下界与离线取整见 [DUAL.md](DUAL.md)。

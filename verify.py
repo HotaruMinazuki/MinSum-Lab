@@ -28,6 +28,24 @@ ENTRY = {
     "Ticket.Threshold.Packing.rounded",
     "Ticket.Threshold.Prune.transition",
     "Ticket.External.permutation",
+    "Ticket.Staged.on_time",
+    "Ticket.Staged.bucket_bound",
+    "Ticket.Staged.Publication.all_or_none",
+    "Ticket.Staged.Reclaim.paid",
+    "Ticket.Staged.forty_nine",
+    "Ticket.Staged.forty_four",
+    "Ticket.Staged.sixty_nine",
+    "Ticket.Pivot.absorbed",
+    "Ticket.Pivot.straddle",
+    "Ticket.Pivot.per_column",
+    "Ticket.Pivot.one_step",
+    "Ticket.Pivot.prefix_bill",
+    "Ticket.Overflow.sum_clock",
+    "Ticket.Overflow.augmented",
+    "Ticket.Overflow.hard_cap",
+    "Ticket.Overflow.no_drop",
+    "Ticket.Overflow.twice",
+    "Ticket.Staged.Code.peak",
     "Ticket.LSM.Resident.measured",
 }
 SUITES = ("execution", "lsm", "dyadic", "threshold", "measured", "heads", "cold", "packed")
@@ -99,6 +117,8 @@ def main():
     if sys.version_info < (3, 11) or not __debug__:
         raise SystemExit("Use Python >=3.11 without -O.")
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--hard", action="store_true", help="rerun exact capacity and packing audits")
+    parser.add_argument("--incremental", action="store_true", help="rerun both incremental implementations and compare the saved audits")
     parser.add_argument("--history", action="store_true", help="verify Git blobs in a full clone")
     parser.add_argument("--fresh", type=Path, help="also compare a fresh full check.py report")
     args = parser.parse_args()
@@ -108,6 +128,13 @@ def main():
     sys.stdout.flush()
     cmd = [sys.executable, "-B"]
     subprocess.run(cmd + ["-m", "unittest", "sim.test_sim"], cwd=ROOT, check=True)
+    if args.hard:
+        for suite in ("sim.check_memoryless", "sim.check_overflow", "sim.check_pascal",
+                      "sim.check_short_lower", "sim.check_expansion"):
+            subprocess.run(cmd + ["-m", suite], cwd=ROOT, check=True)
+    if args.incremental:
+        for suite in ("sim.check_incremental", "sim.check_buckets"):
+            subprocess.run(cmd + ["-m", suite], cwd=ROOT, check=True)
     flags = ["--history"] if args.history else []
     subprocess.run(cmd + ["evaluation/verify_outputs.py", *flags], cwd=ROOT, check=True)
     print("Offline audit passed.")

@@ -1,0 +1,57 @@
+{
+  "counts": {
+    "branches": 36256,
+    "comparisons": 5644,
+    "direct_optima": 1880,
+    "forced_absorptions": 10453,
+    "prefixes": 30604,
+    "sampler_endpoints": 8246,
+    "states": 33954,
+    "zero_pivots": 1829
+  },
+  "prefix_digest": "2c1970fe970e96a9ff16ef07977489b4d08110a05d9bdbb633367ae42a96585f",
+  "tails": [
+    {
+      "expected": "6196106384/387420489",
+      "k": 2,
+      "opt": 10
+    },
+    {
+      "expected": "41252365659661700/1628413597910449",
+      "k": 3,
+      "opt": 18
+    },
+    {
+      "expected": "65026990519978484439724/1477891880035400390625",
+      "k": 4,
+      "opt": 34
+    },
+    {
+      "expected": "55364965479220861694404607516/699053619999045038539170241",
+      "k": 5,
+      "opt": 66
+    }
+  ],
+  "worst_complete_examples": {
+    "1": {
+      "ratio": "1",
+      "trace": "(None, None, None, None, 1)"
+    },
+    "2": {
+      "ratio": "3/2",
+      "trace": "(None, None, None, 1, 1)"
+    },
+    "3": {
+      "ratio": "22/13",
+      "trace": "(1, 1, 3, 3, 3)"
+    },
+    "4": {
+      "ratio": "2",
+      "trace": "(None, 1, 1, 1, 1)"
+    },
+    "5": {
+      "ratio": "99/47",
+      "trace": "(2, (0, 0), 0, 1, 1, 0, Fraction(1, 23), (0, 0), 0, 2, Fraction(1, 23), 2, None)"
+    }
+  }
+}

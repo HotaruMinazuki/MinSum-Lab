@@ -8,6 +8,37 @@
 
 **PROVED**　另一套有堆工作量保证的 5 倍算法，其[主定理](../real/MainResult.lean) 的标识是 **Ticket.MinSum.deterministic_five**。量词次序是先选一个前缀因果策略，再给输入、模式、真价及任意覆盖对手。该策略输出合法，任意有限输入的建造费与读费之和至多为该对手的 5 倍，不加常数。允许空批、零价、任意有限批大小、任意非负实数初值和逐版本降权，也包括组件内部按键保留最新版本的 LSM 模式。成本更强或不同的手工结论要看各自的证明状态。
 
+## 硬容量的局部引理
+
+[分组下界](../research/SHORT_LOWER.md)有三组局部证明。下表三个补充模块位于 `research/`，分别通过了单模块编译，未纳入 [325 模块重放存档](full.json)。它们的依赖顺序是先 `real/Pivot`，再 `TwoHost`，最后 `HostPath` 和 `ShortBound`。
+
+| 文件 | 结论 | 与通用下界的接口 |
+|---|---|---|
+| [TwoHost](../research/TwoHost.lean) | 两条指定记录携带旧物、保覆盖、件数不增、相邻帧新建费至多增至原来的 $1+\varepsilon$ 倍 | 代码中的 B 是旧主件**除主记录外**的材料。应用时需由组内几何比例限制额外重量 |
+| [HostPath](../research/HostPath.lean) | 整条路径的映射费用，任意重叠族的投影保覆盖、投影费用不增、空像至少释放一个槽 | 子调用第一次重写前拥有一件投影为空的旧主件 |
+| [ShortBound](../research/ShortBound.lean) | 组内残留重量递推、无主记录方案计价、截断几何停时的一步下界、购买与租用的误差、从有限分布取出坏输入 | 输入分布的构造、独立性、条件化、定长填充、误差渐近分析仍为手证 |
+
+
+[无记忆算法](../research/MEMORYLESS.md)的 [Pivot](../real/Pivot.lean) 处理秩、吸收循环、区间唯一性与逆重抽样，[PivotDrift](../real/PivotDrift.lean) 处理每列平均收费、带条件的一步不等式和求和。[资源增强](../research/AUGMENTATION.md)的 [OverflowBound](../real/OverflowBound.lean) 核对时钟求和、服务亏损、有限前缀时长和一般及固定权系数。
+
+把任意集合覆盖路径解释成这些引理的分块、责任区间和列，证明程序满足这些条件，以及随机历史的条件期望，均由手证给出。这里没有完整形式化两个算法，也没有形式化二项式排程或有界批重的随机切换。没有使用模拟结果代替缺失的 Lean 前提。
+
+## 增量归并的核验边界
+
+[固定权峰值](../research/INCREMENTAL.md)和[覆盖写的部分移交](../research/BUCKETS.md)以手证连接算法与下列已核验引理。这些引理不构成两个 Python 调度器的端到端 Lean 精化证明。
+
+| 代码 | 核验的内容 | 依赖的输入事实 |
+|---|---|---|
+| [WindowMass](../real/WindowMass.lean) | 继承基座与前缀的凭据区间，按旧服务位置和新出生行计数，窗口 $18Bq$ | 为每个标称单位指定唯一出生位置，旧凭据满足服务分离 |
+| [LaneEDF](../real/LaneEDF.lean) | 任意有限前缀中，单向传输按最早截止优先处理、区间容量充足时均按时完成 | 每个未完成的到期候选前均已用足更早或相同优先级的预算 |
+| [LaneLoad](../real/LaneLoad.lean) | 等级组内的区间需求算式和 $480kG$ 预算，连接 EDF | 手证给出源前缀与时间分段的局部见证 |
+| [StageBill](../real/StageBill.lean) | 延期读费求和，递归减半，49、44、69 及参数界 | 虚拟发行量、每项费用和实际任务间的对应由手证给出 |
+| [StageQueue](StageQueue.lean) | 回收队列势能、累计复制、剩余窗口均摊 | 每次撤销的已复制数不大于被清除的失效槽数 |
+| [Publication](../real/Publication.lean) | 嵌套支撑下责任整体切换、旧任务跳过、失效投影和探测差 | 版本身份固定，祖先编号更大，发布前重新查当前版本 |
+| [WeightedWords](../real/WeightedWords.lean)、[BiasedCost](../real/BiasedCost.lean)、[PeakTraffic](../real/PeakTraffic.lean) | 从任意两两分离的出现模式推出纯整数峰值下界 | 从不可变文件出现段抽取模式，逐次发布费付清 |
+
+整数形式中取 $L=\lfloor\log_2m\rfloor\ge2$，$D=16\lceil c\rceil B$，$r=\lceil\log_2(2D)\rceil$。模式的真位合计 $A$ 是到达前件数之和，假位合计 $J$ 是含到达行的出现段总数。比较路径给出 $4A\le DmL$ 时，[peak](../real/PeakTraffic.lean) 推出 $BL\le4r$ 倍单步峰值。模式中真位有 $2D-1$ 种编码，假位一种。随机算法对固定输入时只对 [uncertainty](../real/PeakTraffic.lean) 的线性不等式取期望，再用期望查询预算；不假设每条路径都满足期望预算。
+
 ## 如何读定理
 
 1. [RawInput](../credit/RawInput.lean) 中的 valid 仅要求把输入批次拼起来后版本 ID 无重复。arrived 取到当前步为止的批。ID 是自然数，有限输入总能重新编号。Covers 要求同样的步数、各文件集合和各版本集合内无重复、并集恰为已到版本。**文件相互之间没有不交要求**。对手还可保留无用副本或空集。每个文件按成员相等判同，见 [Trajectory](../credit/Trajectory.lean) 中的 Same、Seen、New。

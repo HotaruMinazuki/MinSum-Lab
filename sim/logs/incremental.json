@@ -1,0 +1,370 @@
+{
+  "actions_sha256": "bc0c0b0c0d3d6bb53aaf9ccc0fc9d8e118a3228c14fdfe25b3108051d668f3ba",
+  "counts": {
+    "arbitrary_cover_checks": 7488,
+    "exact_prefixes": 23493,
+    "exact_traces": 1881,
+    "frames": 107169,
+    "intermediate_jobs": 13362,
+    "jobs": 38151,
+    "packing_tests": 59860,
+    "partial_copy_prefixes": 43724,
+    "traces": 1888,
+    "unfinished_prefixes": 43757,
+    "window_tests": 26368
+  },
+  "largest_in_small_suites": {
+    "B": 31,
+    "cost": 3692,
+    "opt": 1203,
+    "pace": 6,
+    "speed": 4,
+    "width": 2,
+    "xs": [
+      31,
+      31,
+      31,
+      null,
+      31,
+      31,
+      null,
+      null,
+      31,
+      1,
+      null,
+      null,
+      24,
+      1,
+      31,
+      null,
+      1,
+      null,
+      19,
+      1,
+      null,
+      null,
+      null,
+      1,
+      null,
+      null,
+      31,
+      28,
+      null,
+      null,
+      20,
+      1,
+      5,
+      null,
+      null,
+      1,
+      null,
+      22,
+      1,
+      null,
+      11,
+      27,
+      31,
+      null,
+      31,
+      21,
+      1,
+      31,
+      1,
+      1,
+      null,
+      22,
+      null,
+      null,
+      1,
+      31,
+      1,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "runs": {
+    "bursts": {
+      "final_pending": 1,
+      "incomplete_copies": 6826,
+      "jobs": 1658,
+      "peaks": {
+        "lane": 56,
+        "moves": 219,
+        "pending": 4,
+        "scratch": 14840,
+        "virtual_peak_write": 44542,
+        "visible": 33
+      },
+      "totals": {
+        "births": 47520,
+        "cost": 705314,
+        "merge_writes": 253643,
+        "probes": 150502,
+        "source_reads": 253649,
+        "steps": 12672,
+        "virtual_build": 319983,
+        "virtual_files": 102461
+      }
+    },
+    "dense_first": {
+      "final_pending": 0,
+      "incomplete_copies": 9629,
+      "jobs": 6999,
+      "peaks": {
+        "lane": 8,
+        "moves": 53,
+        "pending": 10,
+        "scratch": 6996,
+        "virtual_peak_write": 7000,
+        "visible": 12
+      },
+      "totals": {
+        "births": 7000,
+        "cost": 272524,
+        "merge_writes": 90024,
+        "probes": 85476,
+        "source_reads": 90024,
+        "steps": 17000,
+        "virtual_build": 54372,
+        "virtual_files": 56397
+      }
+    },
+    "dense_stopped": {
+      "final_pending": 4,
+      "incomplete_copies": 6701,
+      "jobs": 6993,
+      "peaks": {
+        "lane": 8,
+        "moves": 53,
+        "pending": 10,
+        "scratch": 4104,
+        "virtual_peak_write": 4096,
+        "visible": 12
+      },
+      "totals": {
+        "births": 7000,
+        "cost": 231998,
+        "merge_writes": 78038,
+        "probes": 68918,
+        "source_reads": 78042,
+        "steps": 7000,
+        "virtual_build": 46404,
+        "virtual_files": 43635
+      }
+    },
+    "dense_unpaced": {
+      "final_pending": 0,
+      "incomplete_copies": 163,
+      "jobs": 6999,
+      "peaks": {
+        "lane": 480,
+        "moves": 989,
+        "pending": 5,
+        "scratch": 6960,
+        "virtual_peak_write": 7000,
+        "visible": 12
+      },
+      "totals": {
+        "births": 7000,
+        "cost": 243688,
+        "merge_writes": 90024,
+        "probes": 56640,
+        "source_reads": 90024,
+        "steps": 17000,
+        "virtual_build": 54372,
+        "virtual_files": 56397
+      }
+    },
+    "forced_catchup": {
+      "final_pending": 0,
+      "incomplete_copies": 7179,
+      "jobs": 3999,
+      "peaks": {
+        "lane": 480,
+        "moves": 494,
+        "pending": 20,
+        "scratch": 3885,
+        "virtual_peak_write": 4000,
+        "visible": 21
+      },
+      "totals": {
+        "births": 4000,
+        "cost": 180608,
+        "merge_writes": 47936,
+        "probes": 80736,
+        "source_reads": 47936,
+        "steps": 9000,
+        "virtual_build": 28240,
+        "virtual_files": 29209
+      }
+    },
+    "spaced": {
+      "final_pending": 1,
+      "incomplete_copies": 10865,
+      "jobs": 3397,
+      "peaks": {
+        "lane": 8,
+        "moves": 25,
+        "pending": 4,
+        "scratch": 2984,
+        "virtual_peak_write": 2947,
+        "visible": 6
+      },
+      "totals": {
+        "births": 3400,
+        "cost": 195422,
+        "merge_writes": 60206,
+        "probes": 71608,
+        "source_reads": 60208,
+        "steps": 17000,
+        "virtual_build": 56775,
+        "virtual_files": 57142
+      }
+    },
+    "tail_1": {
+      "final_pending": 0,
+      "incomplete_copies": 121,
+      "jobs": 126,
+      "opt": 1397,
+      "peaks": {
+        "lane": 8,
+        "moves": 29,
+        "pending": 5,
+        "scratch": 124,
+        "virtual_peak_write": 127,
+        "visible": 7
+      },
+      "totals": {
+        "births": 127,
+        "cost": 2933,
+        "merge_writes": 888,
+        "probes": 1030,
+        "source_reads": 888,
+        "steps": 508,
+        "virtual_build": 575,
+        "virtual_files": 829
+      }
+    },
+    "tail_160": {
+      "final_pending": 0,
+      "incomplete_copies": 50,
+      "jobs": 15,
+      "opt": 34115,
+      "peaks": {
+        "lane": 1280,
+        "moves": 1280,
+        "pending": 1,
+        "scratch": 16000,
+        "virtual_peak_write": 16010,
+        "visible": 100
+      },
+      "totals": {
+        "births": 16010,
+        "cost": 100754,
+        "merge_writes": 34272,
+        "probes": 16200,
+        "source_reads": 34272,
+        "steps": 440,
+        "virtual_build": 48682,
+        "virtual_files": 14588
+      }
+    },
+    "tail_2": {
+      "final_pending": 0,
+      "incomplete_copies": 184,
+      "jobs": 110,
+      "opt": 2988,
+      "peaks": {
+        "lane": 16,
+        "moves": 46,
+        "pending": 3,
+        "scratch": 360,
+        "virtual_peak_write": 366,
+        "visible": 9
+      },
+      "totals": {
+        "births": 366,
+        "cost": 6550,
+        "merge_writes": 2125,
+        "probes": 1934,
+        "source_reads": 2125,
+        "steps": 768,
+        "virtual_build": 2051,
+        "virtual_files": 1511
+      }
+    },
+    "tail_32": {
+      "final_pending": 0,
+      "incomplete_copies": 76,
+      "jobs": 26,
+      "opt": 16166,
+      "peaks": {
+        "lane": 256,
+        "moves": 418,
+        "pending": 1,
+        "scratch": 2305,
+        "virtual_peak_write": 2344,
+        "visible": 42
+      },
+      "totals": {
+        "births": 5233,
+        "cost": 33468,
+        "merge_writes": 10898,
+        "probes": 6439,
+        "source_reads": 10898,
+        "steps": 720,
+        "virtual_build": 15363,
+        "virtual_files": 5002
+      }
+    },
+    "tail_7": {
+      "final_pending": 0,
+      "incomplete_copies": 143,
+      "jobs": 48,
+      "opt": 6051,
+      "peaks": {
+        "lane": 56,
+        "moves": 119,
+        "pending": 2,
+        "scratch": 1232,
+        "virtual_peak_write": 1236,
+        "visible": 17
+      },
+      "totals": {
+        "births": 1236,
+        "cost": 13547,
+        "merge_writes": 4654,
+        "probes": 3003,
+        "source_reads": 4654,
+        "steps": 768,
+        "virtual_build": 5580,
+        "virtual_files": 2341
+      }
+    },
+    "tall": {
+      "final_pending": 0,
+      "incomplete_copies": 57,
+      "jobs": 645,
+      "peaks": {
+        "lane": 4096,
+        "moves": 6654,
+        "pending": 1,
+        "scratch": 63490,
+        "virtual_peak_write": 65473,
+        "visible": 77
+      },
+      "totals": {
+        "births": 76797,
+        "cost": 603191,
+        "merge_writes": 247422,
+        "probes": 31550,
+        "source_reads": 247422,
+        "steps": 800,
+        "virtual_build": 259331,
+        "virtual_files": 29551
+      }
+    }
+  }
+}

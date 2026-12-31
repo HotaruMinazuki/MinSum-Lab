@@ -145,6 +145,7 @@
     "ServedAudit",
     "ShadowAudit",
     "Single",
+    "StageQueue",
     "TSLog",
     "Tail",
     "ThresholdAudit",
@@ -314,9 +315,20 @@
     "BatchDisk",
     "FreeAnswers",
     "FreeMiss",
-    "FreeTrace"
+    "FreeTrace",
+    "LaneEDF",
+    "WindowMass",
+    "LaneLoad",
+    "StageBill",
+    "WeightedWords",
+    "BiasedCost",
+    "PeakTraffic",
+    "Publication",
+    "Pivot",
+    "PivotDrift",
+    "OverflowBound"
   ],
-  "source_sha256": "0b6260cc6ff26d4976526c899a3908f584dd309935bcae51702a044d78ea00a7",
+  "source_sha256": "6e3c440569a3b790ba6d81343df0e1ec546f5cd0441fdf709612530789889e45",
   "manifest": {
     "formal/Column.lean": "dfc6accf5ac1adb3f5bd0230bfb441972665a8709c4190871c42b6dfe00f56b3",
     "formal/Tickets.lean": "d921af12b6b4523f2e30f7e3545ac56aaf5ea2e558f23ff5a66d6315ed9a7b35",
@@ -461,6 +473,7 @@
     "scheduling/ServedAudit.lean": "9284dc28bf55b3ced9bba6a1adf868d9ff4f3ae91de755eca698d45164318d74",
     "credit/ShadowAudit.lean": "bf9b7e2bcc8c95bcb8c6c89032ce9fae386ad3cd4fd20708877bf85099fbfb36",
     "decline/general/Single.lean": "a2ff25fa105f703f37c38963ced5e60348ea7226d4ee9f4e5c7bbdc77b6a0c3e",
+    "formal/StageQueue.lean": "8d1a68274e0b7ce28676b2eba970197fec5e94dfa5a8d31efd46230d8e1b4c35",
     "scheduling/TSLog.lean": "87dea4c62b305263792747bc65ed4125a9c93edcfab79ac19bc252f320624e72",
     "decline/lightest/Tail.lean": "ee7e49aee4c5d608d7be35ba40569f4d41f9b0c75241ef28997c849b92c68cb0",
     "scheduling/ThresholdAudit.lean": "d26e01c8302d69ae9cc21b41e0775eaf13390ad9efaad743c86fd9b697648486",
@@ -630,10 +643,21 @@
     "real/BatchDisk.lean": "b2d94d46fec9c2363fd4a377d1c7f7e904a5d224752e4c8c221f49dd19d7d189",
     "real/FreeAnswers.lean": "7e15d778ad2dba985ce12f14b1c51adc2e2236e06e9cb2452b7ce98b0c2e570f",
     "real/FreeMiss.lean": "f771249b29645566783663cacbfbb4c891df8b894081d4a164f1d633ee61fc71",
-    "real/FreeTrace.lean": "31813d03311086f2d44915695e902223086ae74c8ff473c5ed53e2fb938cb9b9"
+    "real/FreeTrace.lean": "31813d03311086f2d44915695e902223086ae74c8ff473c5ed53e2fb938cb9b9",
+    "real/LaneEDF.lean": "3d058cc263a63b1fff63f2462c3ecca48496b5cd7e206b182dc1e67ad7d7be84",
+    "real/WindowMass.lean": "74e8a57e6a87783768a2b4de731156b5bc0e4de118f52458cc5a1cbed3c4581f",
+    "real/LaneLoad.lean": "09a63ca37041ca945c92a728d7ee86c2fc8840b9ac4136bbc57231df57a674ef",
+    "real/StageBill.lean": "b3b45eb1a2026a658f5a7896a0b20eaecd9f4993f595c0b0665b4eef783646e1",
+    "real/WeightedWords.lean": "ff522ed3911b5feb3c79c96fd078b8b9352fe443a36861f130e9b7c028c16f3e",
+    "real/BiasedCost.lean": "4d2d8c67de9a55907206aef72fd37d179a087a999351402146ec23c191bea8e7",
+    "real/PeakTraffic.lean": "97d55395d61a934e399501a54b11344f0fc31ad06d4d5ba1f5d73823f87658a8",
+    "real/Publication.lean": "961e7c83dd746152a18689e229a3f96e945b3dbcf4384cba51a16d5ccfba151b",
+    "real/Pivot.lean": "fe948442e372a5e0e14c8ea4ccc1a3825a2f0d1cc0a231805d5ef9be6d74f233",
+    "real/PivotDrift.lean": "56fa65b89d761cdb0349626471d507bcb97dddb767307b1792db520b179641c8",
+    "real/OverflowBound.lean": "1a14a637b12822b1d94302daec89bbaaf8ce7f4b242f2a14b2d9b94eec1e8909"
   },
   "check_sha256": {
-    "formal/check.py": "f6778ff86b71760f56fee64f28b744ffe222cdf89baea9454d621f4eb3ebad33",
+    "formal/check.py": "0087439da02d9f30bd2d1669460ad6179be7e762979ae06738191587e681dbe1",
     "formal/check_lsm.py": "f2fae624a0e22c1bb540edeb767c90bf281b0de9292bc5e3e00452e79ba73636",
     "formal/check_dyadic.py": "20c2e293ac8f0a064bf3c9b2654aec558814a2ad5cdc06410d1acf4f3cba5f4f",
     "formal/check_three.py": "a2f50721026e2baf835d9f6e33ff590fb85f3bfe5f90a9aed525a9d06c5572db",
@@ -4792,6 +4816,51 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Ticket.Overflow.augmented": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Overflow.bounded_time": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Overflow.hard_cap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Overflow.loss_at_life": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Overflow.loss_at_row": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Overflow.no_drop": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Overflow.partial_time": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Overflow.sum_clock": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Overflow.twice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Ticket.Path.Examples.overlap_scaled": [
       "propext",
       "Classical.choice",
@@ -4926,6 +4995,255 @@
       "Quot.sound"
     ],
     "Ticket.Path.unit_dual": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Pivot.absorbed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Pivot.forward": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Pivot.lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Pivot.normalized": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Pivot.one_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Pivot.per_column": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Pivot.picked": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Pivot.prefix_bill": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Pivot.snoc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Pivot.straddle": [],
+    "Ticket.Staged.Code.add_charges": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Staged.Code.biased_kraft": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Ticket.Staged.Code.blocks": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Staged.Code.charge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Staged.Code.cylinders": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Ticket.Staged.Code.force_writes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Staged.Code.half": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Staged.Code.peak": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Staged.Code.uncertainty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Staged.Code.unit_cost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Staged.Publication.advance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Staged.Publication.all_or_none": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Ticket.Staged.Publication.compressed_disjoint": [],
+    "Ticket.Staged.Publication.covered": [],
+    "Ticket.Staged.Publication.expire": [],
+    "Ticket.Staged.Publication.exposure": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Ticket.Staged.Publication.reduce": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Staged.Publication.take_all": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Ticket.Staged.Reclaim.init": [
+      "propext"
+    ],
+    "Ticket.Staged.Reclaim.paced": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Staged.Reclaim.paid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Staged.Reclaim.quota": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Ticket.Staged.Reclaim.retire": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Ticket.Staged.Reclaim.step": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Ticket.Staged.add_prefix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Staged.boundary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Staged.bucket_bill": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Ticket.Staged.bucket_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Staged.carried": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Staged.delay": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Staged.earlier_child": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Ticket.Staged.edf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Staged.following": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Staged.forty_four": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Ticket.Staged.forty_nine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Staged.geometric": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Ticket.Staged.inherit_clock": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Staged.intermediate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Staged.mass": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Staged.median": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Staged.on_time": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Staged.sixty_nine": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Ticket.Staged.source_prefix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Staged.staged_bill": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Staged.terminal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ticket.Staged.window_cost": [
       "propext",
       "Classical.choice",
       "Quot.sound"
@@ -6536,10 +6854,10 @@
   "replay": {
     "driver_sha256": "7986303f1d457487d1efe4da9b01759ff458cd1551bb6b0dcc5e11ea03747a2b",
     "total": {
-      "declarations": 11483,
-      "theorems": 7157,
+      "declarations": 11847,
+      "theorems": 7369,
       "duplicates": 0,
-      "compiler_only": 5578
+      "compiler_only": 5657
     },
     "modules": {
       "Column": {
@@ -7399,6 +7717,12 @@
         "theorems": 18,
         "duplicates": 0,
         "compiler_only": 0
+      },
+      "StageQueue": {
+        "declarations": 76,
+        "theorems": 34,
+        "duplicates": 0,
+        "compiler_only": 3
       },
       "TSLog": {
         "declarations": 55,
@@ -8419,6 +8743,72 @@
         "theorems": 9,
         "duplicates": 0,
         "compiler_only": 16
+      },
+      "LaneEDF": {
+        "declarations": 12,
+        "theorems": 8,
+        "duplicates": 0,
+        "compiler_only": 24
+      },
+      "WindowMass": {
+        "declarations": 48,
+        "theorems": 26,
+        "duplicates": 0,
+        "compiler_only": 0
+      },
+      "LaneLoad": {
+        "declarations": 45,
+        "theorems": 26,
+        "duplicates": 0,
+        "compiler_only": 0
+      },
+      "StageBill": {
+        "declarations": 24,
+        "theorems": 13,
+        "duplicates": 0,
+        "compiler_only": 0
+      },
+      "WeightedWords": {
+        "declarations": 41,
+        "theorems": 28,
+        "duplicates": 0,
+        "compiler_only": 23
+      },
+      "BiasedCost": {
+        "declarations": 14,
+        "theorems": 14,
+        "duplicates": 0,
+        "compiler_only": 0
+      },
+      "PeakTraffic": {
+        "declarations": 7,
+        "theorems": 7,
+        "duplicates": 0,
+        "compiler_only": 0
+      },
+      "Publication": {
+        "declarations": 37,
+        "theorems": 16,
+        "duplicates": 0,
+        "compiler_only": 0
+      },
+      "Pivot": {
+        "declarations": 30,
+        "theorems": 19,
+        "duplicates": 0,
+        "compiler_only": 19
+      },
+      "PivotDrift": {
+        "declarations": 4,
+        "theorems": 3,
+        "duplicates": 0,
+        "compiler_only": 10
+      },
+      "OverflowBound": {
+        "declarations": 26,
+        "theorems": 18,
+        "duplicates": 0,
+        "compiler_only": 0
       }
     }
   },

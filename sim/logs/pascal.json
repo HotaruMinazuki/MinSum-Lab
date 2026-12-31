@@ -1,0 +1,20 @@
+{
+  "counts": {
+    "boundary_tests": 17276,
+    "calls": 311,
+    "capacities": 80,
+    "minimax_prefixes": 10240,
+    "packing_extended": 90,
+    "packing_fixed": 1280,
+    "packing_long": 50,
+    "pairs": 2777,
+    "point_capacities": 1188,
+    "portfolio_switches": 1,
+    "positive_duals": 156,
+    "shift_averages": 125,
+    "shift_cells": 805,
+    "switches": 122,
+    "unit_dp": 480
+  },
+  "digest": "54b78924a391cf4c5d73efad6e1b0b08fe9e9167c0e4eacfccb754e13b351dc8"
+}

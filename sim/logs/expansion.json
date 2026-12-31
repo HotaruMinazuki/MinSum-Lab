@@ -1,0 +1,19 @@
+{
+  "counts": {
+    "arbitrary_frames": 8268,
+    "arbitrary_samples": 2520,
+    "carry_first": 86,
+    "free_leaf": 383,
+    "overlaps": 6438,
+    "rent_leaf": 202,
+    "resets": 90,
+    "same_frame_purchase": 299,
+    "samples": 860,
+    "split_frames": 256,
+    "temporary": 32,
+    "trees": 34,
+    "unit_steps": 92032,
+    "zero_steps": 585
+  },
+  "digest": "e616777d7460f6ee9de3518906462a90d82a679c19db7138145d0bc024ab7299"
+}
