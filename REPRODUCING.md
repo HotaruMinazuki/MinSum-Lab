@@ -18,6 +18,7 @@ python -B verify.py --history
 python -B -m scheduling.burst_check
 python -B -m scheduling.overwrite_check
 python -B -m scheduling.carry_check
+python -B -m scheduling.flat_check
 ~~~
 
 [两个分支均继续](scheduling/carry_lower.md)复算 30 行，得到 1.79214，另核对 377 个可继续的两件出口。见[新摘要](scheduling/carry_result.json)。
