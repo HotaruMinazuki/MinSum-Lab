@@ -27,10 +27,15 @@ def fee(previous, w):
     return 3*previous*w/(3*previous+w) if previous and w else F(0)
 
 
+class PostReset(Layer):
+    """Use the actual probability of skipping the child, including growth."""
+
+
 class Refined(Progress):
     def __init__(self, k, lv):
         super().__init__(k, lv)
         self.l = lv[2].birth
+        self.post_reset = isinstance(lv[k], PostReset)
         self.saved = []
         self.allowances = []
 
@@ -58,6 +63,13 @@ class Refined(Progress):
                     audit(a, t, g, y, delta, K)
             if self.k == 2:
                 allowance = self.l * fee(K, w)
+            elif self.post_reset:
+                b = self.c - 1
+                den = K-b*w
+                extra = 1-z if den <= 0 else min(1-z, (self.q+b*z)*w/den)
+                saved = b*w*(z+extra)
+                allowance = self.q*w+saved
+                assert min(1-z, allowance/K) == extra
             else:
                 for s in range(1, t+1):
                     y = min(F(1), self.total[t]+z-self.total[s])

@@ -49,7 +49,7 @@ $$
 * [无记忆随机算法](research/MEMORYLESS.md)只读取无序的当前覆盖及新批。按重量逆比抽取文件，再向前合并，期望不超过 $k$ 倍。这里为固定权和预先固定的输入。
 * [正批次重量比有界](research/BOUNDED_RATIO.md)时，若允许零重非空批，[确定性最优值恰为 $k$，随机最优值为 $\ln k+\ln\ln k+o(1)$](research/EQUAL_POSITIVE.md)。若所有非空批均为正重，则有确定性 $2W$ 上界。另有[最大写入次数逐前缀最优](research/PASCAL.md)的排程，后者的目标与建造费总和不同。
 
-**PROVED · 手证**　在 [v1.0.0](https://github.com/HotaruMinazuki/MinSum-Lab/releases/tag/v1.0.0) 之后的研究中，固定权、输入预先确定的随机算法在 $k=2$ 时有精确最优比 $e/(e-1)$。在 [$k=3$ 时](research/THREE_SLOTS.md)，精确值为 $d_3=d_2/(1-\exp(-d_2))\approx1.99133141637$。允许离线和在线双方使用任意重叠覆盖。一般 $k$ 的[下界](research/K_LOWER.md)为 $\ln k+\ln\ln k+o(1)$，[上界](research/K_UPPER.md)可取 $k/(\ln k+1-o(1))$，另有每个 $k>1$ 都优于 $k$ 的有限参数。这一问题不收读取费，与上表分开。推导沿用[SciDis 手稿](research/LITERATURE.md)的非负点对分解和随机平移。[精确期望检查](sim/check_hard_random.py)可复现，未作端到端形式化。
+**PROVED · 手证**　在 [v1.0.0](https://github.com/HotaruMinazuki/MinSum-Lab/releases/tag/v1.0.0) 之后的研究中，固定权、输入预先确定的随机算法在 $k=2$ 时有精确最优比 $e/(e-1)$。在 [$k=3$ 时](research/THREE_SLOTS.md)，精确值为 $d_3=d_2/(1-\exp(-d_2))\approx1.99133141637$。[四件的精确值](research/FOUR_SLOTS.md)为 $d_4\approx2.30615247270$，与批重比无关。允许离线和在线双方使用任意重叠覆盖。一般 $k$ 的[下界](research/K_LOWER.md)为 $\ln k+\ln\ln k+o(1)$，[上界](research/K_UPPER.md)可取 $k/(\ln k+1-o(1))$，另有每个 $k>1$ 都优于 $k$ 的有限参数。这一问题不收读取费，与上表分开。推导沿用[SciDis 手稿](research/LITERATURE.md)的非负点对分解和随机平移。[精确期望检查](sim/check_hard_random.py)可复现，未作端到端形式化。
 
 回到读写总费，对手若在在线全并前最多给两批，则最优确定性常数恰为 $1+1/\sqrt2$。对[同一受限对手](scheduling/two_arrivals.md)，若正批等重，最优比严格降到 [17/11](research/EQUAL_WAIT.md)。其五批下界也适用于任意到达。另见[批重比的连续性和收敛界](research/SPREAD.md)、[LSM 与 General 最优比的等价输入类](research/NORMAL_FORMS.md)。
 

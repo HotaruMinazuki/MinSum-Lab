@@ -1,0 +1,19 @@
+{
+  "bound": "23061524727019555865051/10000000000000000000000",
+  "counts": {
+    "active_cuts": 1166,
+    "capacities": 5732,
+    "cells": 7989,
+    "inputs": 1261,
+    "mixed_batches": 32,
+    "overlap_dp": 39,
+    "positive_pairs": 3367,
+    "positive_savings": 3521,
+    "positive_tail_terms": 690,
+    "suffix_inequalities": 9656
+  },
+  "upper_grid_scores": [
+    "334207/5000000",
+    "8153/10000000"
+  ]
+}

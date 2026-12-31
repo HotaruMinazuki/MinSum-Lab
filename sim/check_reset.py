@@ -42,6 +42,11 @@ def audit():
     assert exp_below(F(52, 100)) > F(5, 3)
     assert lv[4].bound < F(238962, 100000)
 
+    visit = integrator(lv, stats)
+    return run_grid(lv, stats, rng, visit)
+
+
+def integrator(lv, stats):
     @lru_cache(None)
     def visit(ws, k):
         n = len(ws)
@@ -95,6 +100,10 @@ def audit():
         assert cost <= lv[k].bound*opt
         return cost, tuple(g)
 
+    return visit
+
+
+def run_grid(lv, stats, rng, visit):
     def trial(ws, k):
         visit(tuple(map(F, ws)), k)
         pol = ThreeSlots(rng, _k=k, _lv=lv)
