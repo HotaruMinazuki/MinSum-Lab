@@ -23,7 +23,7 @@ def coefficients(eps):
 assert max(coefficients(EPS)) < Q(51, 5)
 
 
-def remaining_reserve(f, now):
+def remaining_reserve(f, now, extra=EXTRA):
     """Maximum future shortfall at a knot of the piecewise linear profile."""
     knots = {now, f.end}
     for piece in f.parts:
@@ -33,7 +33,7 @@ def remaining_reserve(f, now):
             knots.add(piece.end)
     def required(u):
         pending = sum(max(0, x.end-max(u, x.start)) for x in f.parts)
-        return (1+EXTRA)*pending-(f.end-u)
+        return (1+extra)*pending-(f.end-u)
     return max(required(u) for u in knots)
 
 
@@ -44,24 +44,25 @@ class Reserve(Boundary):
     reserve_units = True
 
     def check_bank(self):
+        rate, extra, grant, kappa = self.rate, self.extra, self.grant, self.kappa
         phi = sum(p.potential(self.now) for p in self.pools)
         protected = Q(0)
         for pool in self.pools:
             for f in pool.files:
-                need = remaining_reserve(f, self.now)
+                need = remaining_reserve(f, self.now, extra)
                 if pool.crossing and f is pool.rest[0]:
-                    promised = (1+EXTRA)*pool.crossing-(pool.wake-pool.start)
+                    promised = (1+extra)*pool.crossing-(pool.wake-pool.start)
                     need = max(need, promised)
                 assert need >= 0
                 protected += need
         H = self.H0+self.H1
-        assert self.advanced+protected <= EXTRA*H
+        assert self.advanced+protected <= extra*H
         assert self.late+self.boundary <= self.H1
         assert self.loss+self.boundary_loss <= self.expired <= self.H0
-        available = (L-EXTRA)*H+self.advanced+RATE*self.loss
+        available = (grant-extra)*H+self.advanced+rate*self.loss
         assert self.built+self.area+phi <= available
-        assert RATE*self.H0 <= self.B0+self.P
-        assert KAPPA*self.P <= self.retired <= self.B0+self.P
+        assert rate*self.H0 <= self.B0+self.P
+        assert kappa*self.P <= self.retired <= self.B0+self.P
         assert self.paid <= self.built+self.P
 
 

@@ -1,0 +1,121 @@
+{
+  "checks": {
+    "arbitrary_cover_dp": 491,
+    "full_frames": 7866,
+    "full_inputs": 942,
+    "interval_frames": 3639,
+    "interval_inputs": 448,
+    "interval_queries": 3302,
+    "jump_checks": 64,
+    "old_contacts": 10270,
+    "old_price_tight": 0,
+    "paths": 6317,
+    "real_episodes": 37757,
+    "rotation_checks": 32,
+    "through_read": 118066,
+    "through_write": 11774,
+    "two_contacts": 2708
+  },
+  "edge_checks": [
+    [
+      "23444158699991273/8727000000000",
+      "cross"
+    ],
+    [
+      "234441587/87270",
+      "cross"
+    ],
+    [
+      "23444158700008727/8727000000000",
+      "absorb"
+    ],
+    [
+      "26776999999991273/8727000000000",
+      "absorb"
+    ],
+    [
+      "26777000/8727",
+      "absorb"
+    ],
+    [
+      "26777000000008727/8727000000000",
+      "gap"
+    ]
+  ],
+  "full": {
+    "absorb": 137,
+    "boundary_expired": 67,
+    "boundary_paid": 341,
+    "cross": 1136,
+    "crossing_reserve": 490,
+    "cycles_2": 3400425,
+    "drop_ghost": 52,
+    "edge_draws": 339,
+    "empty_cross": 646,
+    "events": 4854,
+    "final_packet": 9,
+    "fired_loss": 179,
+    "gap": 7197,
+    "jump": 48373197,
+    "kept_ghost": 92,
+    "packet_chain": 48,
+    "packets": 240,
+    "partial": 1856,
+    "pending_draws": 1831,
+    "pending_without_draw": 334,
+    "released": 150,
+    "replace": 1,
+    "rescan": 24,
+    "reserve_needed": 240,
+    "roll": 1990,
+    "several_files": 1098,
+    "several_sources": 160,
+    "sleep": 719,
+    "take_absorb": 3,
+    "take_cross": 117,
+    "take_gap": 2056,
+    "take_sleep": 667,
+    "takeover_needs_draw": 34
+  },
+  "interval": {
+    "absorb": 89,
+    "boundary_expired": 3,
+    "boundary_paid": 137,
+    "cross": 553,
+    "crossing_reserve": 149,
+    "cycles_2": 28645630,
+    "drop_ghost": 46,
+    "edge_draws": 139,
+    "empty_cross": 404,
+    "events": 8020,
+    "final_packet": 3,
+    "fired_loss": 24,
+    "gap": 8499,
+    "jump": 121889975,
+    "kept_ghost": 79,
+    "packet_chain": 174,
+    "packets": 285,
+    "partial": 962,
+    "pending_draws": 1070,
+    "pending_without_draw": 43,
+    "released": 261,
+    "replace": 0,
+    "reserve_needed": 87,
+    "roll": 2536,
+    "several_files": 536,
+    "several_sources": 10,
+    "sleep": 185,
+    "take_cross": 9,
+    "take_gap": 630,
+    "take_sleep": 183,
+    "takeover_needs_draw": 23
+  },
+  "interval_coefficients": [
+    "1801374446464084663229/178326147819110400000",
+    "118054592898777541994535869/11686782423473219174400000"
+  ],
+  "table_coefficients": [
+    "27486526301724317/2721041073900000",
+    "1801370130635357478557/178326147819110400000"
+  ]
+}

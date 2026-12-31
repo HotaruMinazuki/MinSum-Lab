@@ -2,6 +2,8 @@
 
 [只撤销后缀的 LSM 归约](STACK_TAGS.md)适用于确定性和随机算法。执行 `python -B -m decline.general.check_stack_tags` 复查在线输出、离线比较和区间询价。
 
+[合入边界件](ABSORB.md)把上界降到 10.1016 以下。使用 `from decline.general.absorb import Absorb, AbsorbIntervals`。执行 `python -B -m decline.general.check_absorb` 核对边界和接管情况。
+
 [按未完成量扫描](RESERVE.md)给出确定性竞争比小于 10.20 的手证。`from decline.general.reserve import Reserve, ReserveIntervals` 可导入两个版本。执行 `python -B -m decline.general.check_reserve` 核对预留额和比较路径。
 
 [到期文件预算](BOUNDARY.md)给出此前小于 10.53 的手证。`from decline.general.boundary import Boundary, Intervals` 导入完整价表和连续区间两个版本。执行 `python -B -m decline.general.check_boundary` 复查。
@@ -12,6 +14,7 @@
 
 | 方案 | 询价保证 | 竞争比上界 |
 | --- | --- | --- |
+| [AbsorbIntervals](ABSORB.md) | 累计 $O(m\log(m+1))$，仅精确报价，空批零次，无已付价反馈 | $<10.1016$ |
 | [ReserveIntervals](RESERVE.md) | 累计 $O(m\log(m+1))$，仅精确报价，空批零次，无已付价反馈 | $<10.20$ |
 | [Intervals](BOUNDARY.md) | 累计 $O(m\log(m+1))$，仅精确报价，空批零次，无已付价反馈 | $<10.53$ |
 | [Few](FEW.md) | 总计 $O(m)$，空批也可能询价 | $11.962$ |

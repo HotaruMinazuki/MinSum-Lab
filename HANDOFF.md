@@ -26,7 +26,7 @@
 
 复查[随机下界 1.255](scheduling/hazard_lower.md)时，先按上轮最大件核对末帧两件的全部情况，再看截断时间的读取积分和两个势函数的符号。运行 `python -B scheduling/hazard_check.py`。
 
-复核 [General 的 10.20 上界](decline/general/RESERVE.md)时，注意锁定文件从预留额提取，边界文件先冻结待付额，只能在预约真正到达时计费。区间版按整个块的最早责任批取旧后缀，实际建造见证可以覆盖额外记录。执行 `python -B -m decline.general.check_reserve`。
+复核 [General 的 10.1016 上界](decline/general/ABSORB.md)时，先按式 (2) 区分是否合入边界文件。合入时使用原截止约束，外留时冻结待付额直到兑现或取消。区间版按整个块的最早责任批取旧后缀，实际建造见证可以覆盖额外记录。执行 `python -B -m decline.general.check_absorb`。
 
 复核 [General 的前缀扫描](decline/general/PREFIX.md)时，先检查临时包在接管后立即释放，再检查独立休眠池的接管顺序。对同一价格块的连续两次发放，跨辅助栈写入时按筛查后的活单位计费，否则用上一轮真实执行的读区间。执行 `python -B -m decline.general.check_prefix`。
 

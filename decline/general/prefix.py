@@ -248,6 +248,10 @@ class Prefix:
             return (1+self.extra)*pending
         return span+self.extra*pending
 
+    def absorb_edge(self, gap, span, pending):
+        """Whether to lock the crossing file at its current deadline."""
+        return False
+
     def arrange(self, base, rem, packets):
         s, e = self.now, base.end
         D = e-s
@@ -326,6 +330,11 @@ class Prefix:
                 f, mode = h, 'sleep'
                 assert outer.cap > E
             else:
+                if mode == 'cross':
+                    edge = size(split(rem[j].parts, s)[1])
+                    if self.absorb_edge(e-f-T, f-s, edge):
+                        mode = 'absorb'
+                        j += 1
                 lock(j)
                 before = locked
                 clear([])
@@ -333,7 +342,12 @@ class Prefix:
             break
         v, ell, c = e-f, f-s, E-e
         assert size(fresh) == c and size(waiting) == U <= A0
-        assert (1+self.extra)*U <= self.scan_amount(A0, U) <= v
+        if mode == 'absorb':
+            short = (1+self.extra)*U-v
+            assert 0 <= short <= min(edge, (3-self.fund)*ell)
+            assert (self.fund-1)*short <= (self.fund-2)*ell
+        else:
+            assert (1+self.extra)*U <= self.scan_amount(A0, U) <= v
         assert all(f <= g.end <= E for g in rem)
         assert all(x.end <= f for x in waiting)
         root = None
@@ -501,8 +515,10 @@ class Prefix:
         else:
             if pool.mode != 'cross' or pool.crossing != lengths[0]:
                 return
-            if any((1+self.extra)*m < period-lengths[j-1]-m for j, m in enumerate(lengths)):
-                return
+            for j, m in enumerate(lengths):
+                gap = period-lengths[j-1]-m
+                if (1+self.extra)*m < gap or self.absorb_edge(gap, m, m):
+                    return
         if pool.bank != self.fund*(e-s)+(1+self.fund)*(end-e):
             return
         # An inherited base may still have a stale physical superset.
