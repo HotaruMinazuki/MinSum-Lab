@@ -1,5 +1,7 @@
 # General Min-Sum 的确定性算法
 
+精确给出完整价表时，[前缀扫描与独立等待](PREFIX.md)的确定性竞争比小于 10.62。以 `from decline.general.prefix import Prefix` 导入，然后在同一实例上逐步调用 `advance(row)`。执行 `python -B -m decline.general.check_prefix` 核对逐事件预算、任意覆盖路径及小规模离线最优。该上界由手证得到。
+
 若按论文 General 同时保留 R1、R2、R3，可以只询当前的连续批次区间。下表各程序都允许历史价格下降。
 
 | 方案 | 询价保证 | 竞争比上界 |

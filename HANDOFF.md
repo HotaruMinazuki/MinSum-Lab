@@ -18,6 +18,8 @@
 
 复核[降权转交](scheduling/relay.md)时，先区分实发和名义服务，再核对转交时的基准件读费仍独立保留，最后只在正常结算时累计名义段。另行执行 `python -B scheduling/check_relay.py`。
 
+复核 [General 的前缀扫描](decline/general/PREFIX.md)时，先检查临时包在接管后立即释放，再检查独立休眠池的接管顺序。对同一价格块的连续两次发放，跨辅助栈写入时按筛查后的活单位计费，否则用上一轮真实执行的读区间。执行 `python -B -m decline.general.check_prefix`。
+
 ## 增量模型的独立复核
 
 [固定权构造](research/INCREMENTAL.md)的关键检查是同一批数据能否落入两个事件的同等级组前缀、合并堆首次读取是否计费、窗口临界时是否允许后继提前使用未完工的前驱。[覆盖写构造](research/BUCKETS.md)允许乱序完成，关键是按版本筛掉过时槽，回收必须保留原逻辑编号。常驻键目录和可分散存放的行是该构造的实际假设。两个实现的前缀检查可运行 python -B verify.py --incremental。

@@ -20,6 +20,14 @@ python -B scheduling/check_relay.py
 
 [转交手证](scheduling/relay.md)配套程序会重算降权前缀、比较列、重叠覆盖最优值、连续转交轨迹和 LSM 查询，并与 [relay.json](scheduling/relay.json) 对照。这个命令不调用 Lean，独立于历史核验。
 
+### 单独复核 General 的完整价表算法
+
+~~~powershell
+python -B -m decline.general.check_prefix
+~~~
+
+[前缀扫描](decline/general/PREFIX.md)逐笔核对任意覆盖路径上的建造和读取位置。脚本对比[精确结果](decline/general/prefix.json)，也会核对小型离线最优解和加速前后的费用。
+
 ## 2　从源文件重建证明
 
 按[完整说明](formal/README.md)安装 Lean 4.19.0 和同版本 mathlib4，放到本仓库旁的 mathlib419。使用与原记录相同的样本数进行重放。所有本地 Lean 模块在空工作目录编译，mathlib 使用固定提交的预构建依赖。

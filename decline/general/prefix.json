@@ -1,0 +1,43 @@
+{
+  "build": "679061/63948",
+  "checks": {
+    "arbitrary_cover_dp": 294,
+    "cases": 942,
+    "direct_vs_jumps": 64,
+    "frames": 7866,
+    "old_contacts": 8127,
+    "old_price_tight": 0,
+    "paths": 5224,
+    "real_episodes": 33370,
+    "superset": 4528,
+    "through_read": 118743,
+    "through_write": 8610,
+    "two_contacts": 2671,
+    "zero": 1719
+  },
+  "events": {
+    "cross": 1755,
+    "drop_ghost": 115,
+    "empty_cross": 803,
+    "events": 18609,
+    "final_packet": 8,
+    "fired_loss": 183,
+    "gap": 20418,
+    "jump": 758275,
+    "kept_ghost": 94,
+    "packet_chain": 47,
+    "packets": 246,
+    "partial": 1806,
+    "released": 151,
+    "replace": 1,
+    "rescan": 22,
+    "roll": 1928,
+    "several_files": 1037,
+    "several_sources": 170,
+    "sleep": 771,
+    "take_cross": 169,
+    "take_gap": 1975,
+    "take_sleep": 715
+  },
+  "read": "679103393/63948000"
+}

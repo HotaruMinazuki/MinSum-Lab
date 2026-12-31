@@ -22,6 +22,8 @@ At step $t$ an arbitrary finite batch of fresh IDs arrives. Maintain a family of
 
 The mode is selected before execution. In the last row a file with payload $z$ costs an integer between $z$ and $z+1$ to write, and each visible file costs one probe per query. The algorithm pays for selected old inputs at their original block counts. The comparator gets input reads for free. These charges exclude routing, cache effects, WAL, CPU and temporary space.
 
+With a full table of subadditive set prices that never increase for an existing set, the [General algorithm](decline/general/PREFIX.md) is deterministic with ratio below $10.62$. This is a hand proof with an [exact rational audit](decline/general/check_prefix.py). The table can be exponentially large.
+
 ## Open questions in the original paper
 
 The [nine-question index](research/SECTION_51.md) distinguishes six written answers developed here from the earlier [SciDis result](research/LITERATURE.md) on sublinear randomization. Two questions remain partially answered, on best constants for LSM and General and on bounded batch weights across **both** objectives.
