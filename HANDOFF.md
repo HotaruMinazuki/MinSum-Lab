@@ -14,7 +14,7 @@
 
 ## 论文问题的复核顺序
 
-请按[§5.1 九问](research/SECTION_51.md)区分本项目手证、端到端形式化、局部引理和外部结果。复查[短输入下界](research/SHORT_LOWER.md)时，应区分每组只付一次的主记录重写、组内每件各自支付的附加旧重，以及固定末尾补零后的同一公开长度。复查[资源增强](research/AUGMENTATION.md)时，先在虚拟时钟任意中止点核对列容量，再证明终止。复查[无记忆策略](research/MEMORYLESS.md)时，列分配应在抽签前固定，已抽枢轴随后被吸收也必须记账。[批次重量比](research/BOUNDED_RATIO.md)只对正批约束，零批必须保留。[等正重下界](research/EQUAL_POSITIVE.md)要分别核对全触及之前的投影、购买后的临时文件、最后一个单位到达时的槽数和组首预付。复查 [17/11](research/EQUAL_WAIT.md)时，第一批正记录的额外写只从第二次正到达开始计。复查[最优比输入化简](research/NORMAL_FORMS.md)时，代表的选取必须独立于虚拟路径，到期前后的正价副本必须同比降权。全部新增测试可用 `python -B verify.py --history --incremental --hard` 运行。
+请按[§5.1 九问](research/SECTION_51.md)区分本项目手证、端到端形式化、局部引理和外部结果。复查[短输入下界](research/SHORT_LOWER.md)时，应区分每组只付一次的主记录重写、组内每件各自支付的附加旧重，以及固定末尾补零后的同一公开长度。复查[资源增强](research/AUGMENTATION.md)时，先在虚拟时钟任意中止点核对列容量，再证明终止。复查[无记忆策略](research/MEMORYLESS.md)时，列分配应在抽签前固定，已抽枢轴随后被吸收也必须记账。[批次重量比](research/BOUNDED_RATIO.md)只对正批约束，零批必须保留。[等正重下界](research/EQUAL_POSITIVE.md)要分别核对全触及之前的投影、购买后的临时文件、最后一个单位到达时的槽数和组首预付。[三件精确最优比](research/THREE_SLOTS.md)的关键是同帧点对按左端降序处理，父层从子层节省中只提一次最大值，势只统计到最后一笔正跨越分配。复查 [17/11](research/EQUAL_WAIT.md)时，第一批正记录的额外写只从第二次正到达开始计。复查[最优比输入化简](research/NORMAL_FORMS.md)时，代表的选取必须独立于虚拟路径，到期前后的正价副本必须同比降权。全部新增测试可用 `python -B verify.py --history --incremental --hard` 运行。
 
 ## 增量模型的独立复核
 

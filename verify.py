@@ -131,7 +131,8 @@ def main():
     if args.hard:
         for suite in ("sim.check_memoryless", "sim.check_overflow", "sim.check_pascal",
                       "sim.check_short_lower", "sim.check_expansion",
-                      "sim.check_equal_wait", "sim.check_reductions"):
+                      "sim.check_equal_wait", "sim.check_reductions",
+                      "sim.check_three_slots"):
             subprocess.run(cmd + ["-m", suite], cwd=ROOT, check=True)
     if args.incremental:
         for suite in ("sim.check_incremental", "sim.check_buckets"):

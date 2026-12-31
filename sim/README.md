@@ -17,7 +17,7 @@ print(run(xs, Minimax(3), 3).build)
 print(run(xs, RangePacking(3)).cost)
 ~~~
 
-[硬容量时钟](overflow.py)接收当帧，不接收比较方的容量。最后一行按建造加读取计费。零表示占槽的新对象，None 表示没有新对象。[无记忆策略](memoryless.py)的接口为 `step(k, current, batch)`，后两项使用冻结集合，元素为带权的 Row，当前覆盖是文件的集合。一次决策返回新的覆盖。用 `transitions` 可枚举所有分支。[分组下界测试](check_short_lower.py)另用精确的几何停时博弈、缩小的嵌套路径和有理参数上界。[等正重测试](check_expansion.py)逐帧核对单位展开、零重叶段和整批采样。五个回归入口见[复核指南](../REPRODUCING.md)。
+[硬容量时钟](overflow.py)接收当帧，不接收比较方的容量。最后一行按建造加读取计费。零表示占槽的新对象，None 表示没有新对象。[无记忆策略](memoryless.py)的接口为 `step(k, current, batch)`，后两项使用冻结集合，元素为带权的 Row，当前覆盖是文件的集合。一次决策返回新的覆盖。用 `transitions` 可枚举所有分支。[分组下界测试](check_short_lower.py)另用精确的几何停时博弈、缩小的嵌套路径和有理参数上界。[等正重测试](check_expansion.py)逐帧核对单位展开、零重叶段和整批采样。[三文件精确界](three_slots.py)有独立的[全平移检查](check_three_slots.py)，可用 `run(xs, ThreeSlots())` 运行策略。硬容量回归入口见[复核指南](../REPRODUCING.md)。
 
 ## 等重和输入化简
 
