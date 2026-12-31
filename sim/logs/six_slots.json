@@ -1,0 +1,35 @@
+{
+  "bound": "27756538656159555865051/10000000000000000000000",
+  "counts": {
+    "active_cuts": 889,
+    "curve_steps": 10013,
+    "history_terms": 3116,
+    "inputs": 1260,
+    "mixed_batches": 24,
+    "overlap_dp": 39,
+    "positive_pairs": 4642,
+    "positive_tail_terms": 809,
+    "shift_intervals": 10221,
+    "strict_curves": 1404,
+    "suffix_inequalities": 8156
+  },
+  "curves": {
+    "3": {
+      "cells": 318,
+      "max_depth": 6
+    },
+    "4": {
+      "cells": 6707,
+      "max_depth": 14
+    },
+    "5": {
+      "cells": 1980,
+      "max_depth": 13
+    }
+  },
+  "losses": {
+    "cells": 12568,
+    "max_depth": 20,
+    "r_intervals": 428
+  }
+}

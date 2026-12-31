@@ -8,12 +8,12 @@
 |---|---|---|---|
 | 1 | 硬 $k$，能否同时控制在 $O(\min(k,\log^*m))$ | **否** | [分组构造](SHORT_LOWER.md)在 $\ln m=O(k^7\ln k)$ 的固定长度上仍迫使任意随机策略遇到期望比至少 $\ln k+\ln\ln k-o(1)$ 的输入。单条正整数插入，手证及[局部 Lean](HostPath.lean) |
 | 2 | 用 $k$ 件与最多 $h\le k$ 件的最优方案比，能否达到 $O(k/(k-h+1))$ | **是** | [超限才推进时钟](AUGMENTATION.md)，确定性 $4(k+1)/(k-h+1)$，同一条路径同时比较全部 $h$。降权及定义 1.2 LSM 也适用。确定性有匹配阶下界。手证、[局部 Lean](../real/OverflowBound.lean) |
-| 3 | 硬 $k$ 的随机比能否为 $o(k)$ | **外部已有肯定答案** | [SciDis 固定稿 §4](https://github.com/OleSpjeldnas/scidis-discoveries/blob/8c189fd0b65ea12c058050cc675c7ad297bac36b/discoveries/randomized-k-component-dynamization-k-over-log-k/paper.md) 已给渐近界。本项目给出[分开计价和有限参数](K_UPPER.md)、[所有策略的下界](K_LOWER.md)及 $k=2$、[$k=3$](THREE_SLOTS.md)、[$k=4$](FOUR_SLOTS.md)、[$k=5$](FIVE_SLOTS.md) 精确值，以及[更高容量的改进上界](RESET.md)，不把原答案计为本项目独立解决 |
+| 3 | 硬 $k$ 的随机比能否为 $o(k)$ | **外部已有肯定答案** | [SciDis 固定稿 §4](https://github.com/OleSpjeldnas/scidis-discoveries/blob/8c189fd0b65ea12c058050cc675c7ad297bac36b/discoveries/randomized-k-component-dynamization-k-over-log-k/paper.md) 已给渐近界。本项目给出[分开计价和有限参数](K_UPPER.md)、[所有策略的下界](K_LOWER.md)及 $k=2$、[$k=3$](THREE_SLOTS.md)、[$k=4$](FOUR_SLOTS.md)、[$k=5$](FIVE_SLOTS.md)、[$k=6$](SIX_SLOTS.md) 精确值，以及[更高容量的改进上界](RESET.md)，不把原答案计为本项目独立解决 |
 | 4 | 无记忆随机算法能否达到 $O(k)$ | **是** | [逆重抽样与强制吸收](MEMORYLESS.md)，期望至多 $k$ 倍。只读当前无序覆盖及新批，固定权、预先固定输入。手证、[局部 Lean](../real/PivotDrift.lean) |
 | 5 | 一般 Min-Sum 能否常数竞争 | **是** | [确定性 3 倍](BALANCE.md)，包括空批重建和一般覆盖对手。[实数及前缀因果 Lean](../real/MeterExact.lean) |
 | 6 | 定义 1.6 的严格 newest-first 能否达 $O(\log^*m)$ | **否** | [禁止空批重建时的下界](../bounds/README.md)为 $\tfrac12\log_2 m$，相同正重亦成立，随机化也不能达到所问目标 |
 | 7 | LSM 和 General 的最佳竞争比 | **部分** | [精确报价 LSM](../scheduling/relay.md) $(5+\sqrt5)/2$ 手证，[有限精度](BALANCE.md) $2+\sqrt3$ Lean，[General 完整价表](../decline/general/PREFIX.md) 小于 10.62（手证）。[整数价格等价与有限博弈](NORMAL_FORMS.md)缩小了候选输入类，最佳常数没有闭合。若仅问渐近阶则两者均为常数阶 |
-| 8 | 限制正批重量比后两种目标可否改进 | **部分** | 硬容量、固定 $W$、允许零重非空批时，[确定性精确 $k$、随机 $\ln k+\ln\ln k+o(1)$](EQUAL_POSITIVE.md)。[四件](FOUR_SLOTS.md)与[五件](FIVE_SLOTS.md)在任意批重及等正重时随机最优值相同。无零重非空批另有[确定性 $2W$](BOUNDED_RATIO.md)。Min-Sum 每轮最多两批时从 $1+1/\sqrt2$ 降到 [17/11](EQUAL_WAIT.md)（正批等重）。[任意到达](SPREAD.md)是否严格改进、$k\ge6$ 的一般硬容量随机比是否严格更大，仍待定 |
+| 8 | 限制正批重量比后两种目标可否改进 | **部分** | 硬容量、固定 $W$、允许零重非空批时，[确定性精确 $k$、随机 $\ln k+\ln\ln k+o(1)$](EQUAL_POSITIVE.md)。[四件](FOUR_SLOTS.md)、[五件](FIVE_SLOTS.md)与[六件](SIX_SLOTS.md)在任意批重及等正重时随机最优值相同。无零重非空批另有[确定性 $2W$](BOUNDED_RATIO.md)。Min-Sum 每轮最多两批时从 $1+1/\sqrt2$ 降到 [17/11](EQUAL_WAIT.md)（正批等重）。[任意到达](SPREAD.md)是否严格改进、$k\ge7$ 的一般硬容量随机比是否严格更大，仍待定 |
 | 9 | 降权及 LSM 两种模型离线是否总有最优 newest-first 方案 | **否** | [三次插入反例，命题 4](../bounds/README.md)，对 Min-Sum 和硬容量均成立。转成该形式的建造损失另有上界 |
 
 前四条只收建造费并执行文件数硬上限。第 5 到 7 条每步另收显示文件数。第 8、9 条同时涉及两种目标。随机界均以预先固定输入为准。$m$ 只计非空批次，重量为零的非空批次仍计入。
