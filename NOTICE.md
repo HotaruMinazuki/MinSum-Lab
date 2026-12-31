@@ -1,6 +1,6 @@
 # MinSum-Lab · Attribution and rights / 署名与权利
 
-**[HotaruMinazuki](https://github.com/HotaruMinazuki)** · [Citation metadata](CITATION.cff) · [Verified snapshot](https://github.com/HotaruMinazuki/MinSum-Lab/tree/v1.0.0)
+**[HotaruMinazuki](https://github.com/HotaruMinazuki)** · [Citation metadata](CITATION.cff) · [Research snapshot](https://github.com/HotaruMinazuki/MinSum-Lab/tree/v2.0.0) · [First verified snapshot](https://github.com/HotaruMinazuki/MinSum-Lab/tree/v1.0.0)
 
 Copyright © 2026 HotaruMinazuki. All rights reserved to the extent held in original, copyrightable contributions to this project, including its proof exposition, formalizations, source code and documentation. This notice grants no open-source license. Applicable law, the [GitHub Terms of Service](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service), statutory exceptions, and existing third-party rights and licenses remain in force. The notice makes no exclusive claim to mathematical facts, theorems, algorithms or methods as such. Prior work, external dependencies and their authors retain their own attribution.
 
@@ -9,6 +9,28 @@ Copyright © 2026 HotaruMinazuki. All rights reserved to the extent held in orig
 The project used OpenAI Codex for research, proof development, implementation, testing and editing. This record identifies the project and version for attribution. It does not assert sole human authorship, legal registration, independent peer review or priority over prior research.
 
 项目使用了 OpenAI Codex 辅助研究、推导、形式化、编程、测试和编辑。这里记录的是项目署名与版本，不代表全部工作由个人手写、版权登记、独立同行评审或首创权认证。
+
+## 第二份研究快照 / Research snapshot v2.0.0
+
+> HotaruMinazuki. (2026). *MinSum-Lab: Online Min-Sum Dynamization, Lean Proofs and KV Experiments* (v2.0.0). [GitHub](https://github.com/HotaruMinazuki/MinSum-Lab/releases/tag/v2.0.0). Commit `dcebf3079a8489dd6039567dbeec7d360d727d55`.
+
+GitHub 于 2026 年 12 月 31 日 13:45:44 UTC 发布了不可变版本。项目归档包含 3,024 个文件、带有 40 次提交及两个附注标签的离线 Git 包、版本引用信息和核验工具。引用第二版时用归档根目录的 CITATION.cff。原始源码内的 CITATION.cff 仍记录第一版，源码按提交原样保留。
+
+The [project archive](https://github.com/HotaruMinazuki/MinSum-Lab/releases/download/v2.0.0/MinSum-Lab-v2.0.0-HotaruMinazuki.zip) contains a source ZIP, two annotated tags, the public history, a citation file and a verifier. The [file manifest](v2.0.0.sha256) uses original Git bytes. The GitHub-generated source downloads only include the tagged tree. The newer hard-capacity result and the General and LSM bounds are hand proofs with computational checks. See the [question-by-question scope](https://github.com/HotaruMinazuki/MinSum-Lab/blob/v2.0.0/research/SECTION_51.md) and [prior work](https://github.com/HotaruMinazuki/MinSum-Lab/blob/v2.0.0/research/LITERATURE.md). No end-to-end Lean verification is claimed for these new results.
+
+| v2.0.0 | Identifier |
+|---|---|
+| Annotated tag object | `a2d64945170dcbbff21e6953462e77fed6f371dc` |
+| [Original commit](https://github.com/HotaruMinazuki/MinSum-Lab/commit/dcebf3079a8489dd6039567dbeec7d360d727d55) | `dcebf3079a8489dd6039567dbeec7d360d727d55` |
+| Git tree | `6e603d0060e69617934d8e047a4c037a9d76b400` |
+| Project archive SHA-256 | `a28e87b416bd5d9ca106b6f4ab97683532ebed664578369966ec75a8159b6b93` |
+| Manifest SHA-256 | `779b1cfeb75572b1f6627d9fedbac32fcbd054f92cdcaa30ddb7ec8149ba92b3` |
+
+解压项目归档后，按包内 README.md 的说明恢复。若已将内层源码包解压至当前目录，可直接运行以下文件检查。
+
+~~~sh
+python -B verify_snapshot.py MinSum-Lab-2.0.0
+~~~
 
 ## Citing the first verified version / 引用首个核验版本
 

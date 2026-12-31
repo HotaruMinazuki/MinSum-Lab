@@ -1,6 +1,6 @@
 # MinSum-Lab
 
-**[HotaruMinazuki](https://github.com/HotaruMinazuki)** · [首个核验版本 v1.0.0](https://github.com/HotaruMinazuki/MinSum-Lab/releases/tag/v1.0.0) · [引用与权利声明](NOTICE.md) · [CITATION.cff](CITATION.cff)
+**[HotaruMinazuki](https://github.com/HotaruMinazuki)** · [研究快照 v2.0.0](https://github.com/HotaruMinazuki/MinSum-Lab/releases/tag/v2.0.0) · [首个核验版本 v1.0.0](https://github.com/HotaruMinazuki/MinSum-Lab/releases/tag/v1.0.0) · [引用与权利声明](NOTICE.md) · [CITATION.cff](CITATION.cff)
 
 [原论文九问逐项对照](research/SECTION_51.md) · [项目四项任务](research/PROGRESS.md) · [English guide](README.en.md) · [主证明](research/BALANCE.md) · [结论与边界](research/STATUS.md) · [Lean 复核](formal/README.md) · [运行指南](REPRODUCING.md) · [KV 实测](evaluation/RESULTS.md)
 
