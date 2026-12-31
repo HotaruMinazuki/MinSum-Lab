@@ -54,7 +54,7 @@ $$
 
 The coefficients agree at $a=\sqrt3-1$. At fixed prices a final potential cancels the birth charge. The general implementation uses repeated finite approximations to current prices. The integer scheduler never needs a comparison of two arbitrary real numbers. See the [construction](research/BALANCE.md) and [finite-precision controller](formal/TrimDevice.lean).
 
-**OPEN.** The best deterministic factor is between $1+1/\sqrt2$ and 3 for fixed prices. See the [hand proof of the lower bound](scheduling/general_lower.md) and [randomized certificate](scheduling/affine_lower.md). [Restricted merge bounds](bounds/README.md) depend on the exact rules for empty batches.
+**OPEN.** The best deterministic factor is between $1+1/\sqrt2$ and 3 for fixed prices. See the [hand proof of the lower bound](scheduling/general_lower.md) and the [randomized lower bound](scheduling/hazard_lower.md). Every randomized algorithm has a fixed finite input with at most 321 positive insertions on which its expected cost exceeds $1.255$ times the offline optimum. This bound also applies to LSM and General. [Restricted merge bounds](bounds/README.md) depend on the exact rules for empty batches.
 
 ## Page transfers and offline comparison
 

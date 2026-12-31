@@ -12,6 +12,14 @@ python -B verify.py --history
 
 下载 ZIP 或浅克隆时去掉 `--history`。不需网络、第三方 Python 包、数据库、Lean 或 Go。[verify.py](verify.py) 逐个核对本地证明、重放器和检查脚本的 SHA-256，重新计算声明总数，检查入口和公理白名单，运行模拟器单元测试，再从原始回放报告重建统计。校验摘要与报告全在同一仓库，离线审计可发现档案不一致，无法独立证明 Lean 曾经运行过或测量的外部环境可信。
 
+### 单独复核预先固定输入的随机下界
+
+~~~powershell
+python -B scheduling/hazard_check.py
+~~~
+
+[随机下界](scheduling/hazard_lower.md)的程序用有理数核对 [19 个状态](scheduling/hazard.json)，并枚举小规模覆盖及离线分块。预期输出见[核对记录](scheduling/hazard_check.log)。不需要运行浮点搜索。
+
 ### 单独复核精确报价的 LSM 转交规则
 
 ~~~powershell

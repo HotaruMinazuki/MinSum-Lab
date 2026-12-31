@@ -11,7 +11,7 @@
 | **PROVED · 手证** | 精确的逐版本非增权、论文 LSM 及仅覆盖当前头的对手，确定性上界 $(5+\sqrt5)/2$ | [转交规则](../scheduling/relay.md)、[有理数核验](../scheduling/check_relay.py) |
 | **PROVED · Lean** | 逐版本非负非增权、定义 1.2 的文件内去重 LSM 均有 $2+\sqrt3$ 上界。每次只给当前的有限精度近似即可 | [动态定价](BALANCE.md)、[实数及前缀因果](../real/MeterExact.lean) |
 | **PROVED · Lean** | 允许对手只覆盖全局当前版本、保留或抛弃过时行，同样达到 $2+\sqrt3$。删除与过期只保留必要标记，不能让旧值复活 | [比较路径](PHYSICAL.md)、[当前头](../real/MeterDisk.lean) |
-| **PROVED · 手证** | 任意确定性算法下界 $1+1/\sqrt2$。任意预先固定输入上的最坏期望比，对随机算法严格大于 1.249。均允许任意覆盖和空步重建 | [确定性](../scheduling/general_lower.md)、[随机化与有理证书](../scheduling/affine_lower.md) |
+| **PROVED · 手证** | 任意确定性算法下界 $1+1/\sqrt2$。每个随机算法都存在预先固定的有限输入，使期望比严格大于 1.255。均允许任意覆盖和空步重建 | [确定性](../scheduling/general_lower.md)、[随机化与有理证书](../scheduling/hazard_lower.md) |
 | **PROVED · 手证** | 固定权 Min-Sum，若每次在线全并前至多有两个非空到达，确定性最优比恰为 $1+1/\sqrt2$ | [受限对手](../scheduling/two_arrivals.md)，输入许可取决于在线输出 |
 | **PROVED · 手证** | 正批等重时五批足以迫使确定性比至少 $17/11$。每轮最多两次非空到达时精确为 $17/11$ | [一次打断](EQUAL_WAIT.md)、[权比界](SPREAD.md) |
 | **PROVED · 手证** | LSM 和 General 求最优值可限整数价格。随机 General 只需整数单调且单元素恒为 1，随机 LSM 只需二值初价、有理墓碑费 | [等价输入与有限博弈](NORMAL_FORMS.md) |

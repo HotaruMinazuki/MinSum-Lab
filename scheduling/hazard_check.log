@@ -1,0 +1,12 @@
+{
+  "target": "251/200",
+  "states": 19,
+  "transitions": 210,
+  "bins": 969,
+  "minimum_slack": "7323680545714050154466342838673784033463552701633067191924338433/5698266943359375000000000000000000000000000000000000000000000000000",
+  "floor_in_millionths": 1285,
+  "terminal_bound_in_millionths": 139830,
+  "finite_margin": "217406767/16000000000",
+  "cover_checks": 441450,
+  "offline_checks": 5120
+}
