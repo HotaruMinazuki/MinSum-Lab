@@ -22,7 +22,7 @@ At step $t$ an arbitrary finite batch of fresh IDs arrives. Maintain a family of
 
 The mode is selected before execution. In the last row a file with payload $z$ costs an integer between $z$ and $z+1$ to write, and each visible file costs one probe per query. The algorithm pays for selected old inputs at their original block counts. The comparator gets input reads for free. These charges exclude routing, cache effects, WAL, CPU and temporary space.
 
-With a full table of subadditive set prices that never increase for an existing set, the [General algorithm](decline/general/PREFIX.md) is deterministic with ratio below $10.62$. This is a hand proof with an [exact rational audit](decline/general/check_prefix.py). The table can be exponentially large.
+With a full table of subadditive set prices that never increase for an existing set, the [General algorithm](decline/general/PREFIX.md) is deterministic with ratio below $10.62$. This is a hand proof with an [exact rational audit](decline/general/check_prefix.py). The table can be exponentially large. A separate [reduction to suffix deletions](decline/general/STACK_TAGS.md) puts the optimal General ratio within a factor of four of an LSM class with one fresh key per nonempty batch and at most one deletion per key. It applies separately to deterministic and oblivious-input randomized ratios.
 
 ## Open questions in the original paper
 

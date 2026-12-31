@@ -18,6 +18,8 @@
 
 复核[降权转交](scheduling/relay.md)时，先区分实发和名义服务，再核对转交时的基准件读费仍独立保留，最后只在正常结算时累计名义段。另行执行 `python -B scheduling/check_relay.py`。
 
+核对[活键转换](decline/general/STACK_TAGS.md)时，活标签按最早的原批归给辅助栈件，新键只有一次出生和至多一次删除。已沿用的物理文件不能随责任改变。
+
 复核 [General 的前缀扫描](decline/general/PREFIX.md)时，先检查临时包在接管后立即释放，再检查独立休眠池的接管顺序。对同一价格块的连续两次发放，跨辅助栈写入时按筛查后的活单位计费，否则用上一轮真实执行的读区间。执行 `python -B -m decline.general.check_prefix`。
 
 ## 增量模型的独立复核

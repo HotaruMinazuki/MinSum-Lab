@@ -1,0 +1,23 @@
+{
+  "attached_to_survivor": 2152,
+  "both_optima": 269,
+  "cases": 945,
+  "comparison_paths": 5227,
+  "extra_file": 70,
+  "frames": 7878,
+  "long_series_queries_1/64": 204387,
+  "long_series_queries_1/8": 47317,
+  "old_contacts": 8823,
+  "old_price_tight": 1,
+  "online_paths": 1890,
+  "original_cover_dp": 294,
+  "popped": 2407,
+  "range_comparisons": 408,
+  "range_deletions": 362,
+  "range_full_exception": 123,
+  "range_quotes": 2553,
+  "range_runs": 408,
+  "real_episodes": 34493,
+  "relay_runs": 104,
+  "two_contacts": 2672
+}

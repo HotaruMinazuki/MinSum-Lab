@@ -24,9 +24,10 @@ python -B scheduling/check_relay.py
 
 ~~~powershell
 python -B -m decline.general.check_prefix
+python -B -m decline.general.check_stack_tags
 ~~~
 
-[前缀扫描](decline/general/PREFIX.md)逐笔核对任意覆盖路径上的建造和读取位置。脚本对比[精确结果](decline/general/prefix.json)，也会核对小型离线最优解和加速前后的费用。
+[活键归约](decline/general/STACK_TAGS.md)核对从一般价格到 LSM 的在线映射和相反方向的离线费用。[前缀扫描](decline/general/PREFIX.md)逐笔核对任意覆盖路径上的建造和读取位置。脚本对比[精确结果](decline/general/prefix.json)，也会核对小型离线最优解和加速前后的费用。
 
 ## 2　从源文件重建证明
 
