@@ -27,7 +27,7 @@
 * [How to Grow an LSM-tree?](https://arxiv.org/abs/2504.17178)（[SIGMOD 2025](https://doi.org/10.1145/3725310)）研究层数与容量增长以及 Vertiorizon。它处理空间与读写权衡，不能凭基准提升推出逐输入对任意覆盖 OPT 的定理。
 * [The Price of Order in the Logarithmic Method](https://arxiv.org/abs/2608.06388)（2026）在插入型强物化栈、顺序合并和前向扫描下分析累计写量与最坏单次读量的乘积。成员查询和有序查询的最优乘积分属 $\Theta(n\log^2 n)$ 与 $\Theta(n\log^3 n)$。计费与操作集合均有变化，不能推得这里总和竞争比的超常数下界。
 * [随机化硬容量手稿网页](https://www.alphaxiv.org/abs/2612.randomized-k-component-dynamization)及 [SciDis 2026-12-25 固定版本原文](https://github.com/OleSpjeldnas/scidis-discoveries/blob/8c189fd0b65ea12c058050cc675c7ad297bac36b/discoveries/randomized-k-component-dynamization-k-over-log-k/paper.md)。已按 Git 对象逐字节核对原文（paper.md 对象 b70a8b7de8cdd44599cd1b90a074feedcaa69b62）。该文 §4 给出预先固定输入、非负固定权、硬 $k$、只计建造的期望界 $(1+o(1))k/\ln k$。原文自述为 AI 辅助研究，未经外部评审和机器证明。其 §5 所列 166 是文中那组参数首次优于 $k$ 的数值位置，不是所有算法的下界。页面别名不当作普通 arXiv 编号。
-* 再推导了该稿 §4.1 至 §4.3 的投影、区间递推、混合差分非负性和 §4.7 的平移覆盖概率。采用同一思路后，本项目在[另文](K_UPPER.md)给出不同的全并计价与进度更新，并用[分布下界](K_LOWER.md)对任意覆盖算法处理 §5 的随机下界问题。在[剩余重量与熵分析](HARD_ENTROPY.md)中，利用同一平移的后缀命中概率控制传给各子层的旧重，再用离线写入次数计数，得到 $(1+6/\pi^2+o(1))\ln k$ 的上界。此为项目手证，不作优先权断言。这几项结论只涉及对应的硬容量问题。固定文件数且不计读的策略不能直接用作一般 Min-Sum 的上界。
+* 再推导了该稿 §4.1 至 §4.3 的投影、区间递推、混合差分非负性和 §4.7 的平移覆盖概率。采用同一思路后，本项目在[另文](K_UPPER.md)给出不同的全并计价与进度更新，并用[分布下界](K_LOWER.md)对任意覆盖算法处理 §5 的随机下界问题。在[剩余重量与熵分析](HARD_ENTROPY.md)中，利用同一平移的后缀命中概率控制传给各子层的旧重，再用离线写入次数计数，得到 $(1+6/\pi^2+o(1))\ln k$ 的上界。[子调用重量上限](HARD_BUDGET.md)进一步按几何门槛强制全并，用上限的收缩将主项系数降到 1。两项均为项目手证，不作优先权断言。这几项结论只涉及对应的硬容量问题。固定文件数且不计读的策略不能直接用作一般 Min-Sum 的上界。
 
 ## 3　相邻理论及迁移条件
 

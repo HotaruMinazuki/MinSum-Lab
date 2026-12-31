@@ -218,6 +218,7 @@ python -B -m sim.oracle12_audit --small 1100 --large 1850 --buckets 15000 --spar
 ## 两个不同的受限问题
 
 * [硬容量随机化](../research/K_UPPER.md)只计建造，输入须预先固定。传入可复现随机数发生器只用于实验。理论使用独立均匀位。[对数上界](../research/HARD_ENTROPY.md)用 `sim.hard_entropy.policy(k)`，有限容量参数可选 `finite=True`。调用 `competitive_bound(parameters(k))` 时，两个函数都从 `sim.hard_entropy` 导入。`Layer.bound` 保留早期逐层相加的界。
+* [渐近主项](../research/HARD_BUDGET.md)用 `sim.hard_budget.BudgetK(k)`。逐次全并后向子调用传递严格重量上限，根层无大小限制。可传入 `factor=3` 等整数核对特定门槛。
 * [全并前最多两次到达](../scheduling/two_arrivals.md)仍计 Min-Sum，第三次提前到达会抛出异常。接受何种输入与策略的输出有关。
 
 ~~~python
@@ -237,5 +238,6 @@ print(parameters(2)[2].bound)
 ~~~powershell
 python -B -m sim.check_hard_random
 python -B -m sim.check_hard_entropy
+python -B -m sim.check_hard_budget
 python -B -m sim.check_two_arrivals
 ~~~

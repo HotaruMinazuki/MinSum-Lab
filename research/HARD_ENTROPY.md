@@ -5,7 +5,7 @@ $$
 \boxed{\quad \ln k+\ln\ln k+o(1)=d_k\le R_k
 \le (1+6/\pi^2+o(1))\ln k.\quad}
 $$
-下界见[递归输入分布](K_LOWER.md)。这确定了任意固定权下的阶 $\Theta(\ln k)$。上界主项系数约为 1.608，未确定最优系数。和[限制正批重比](EQUAL_POSITIVE.md)对照，允许零重非空批时，限制正批重比不改变随机最优比的阶。若同时去掉零重非空批，见[另一结论](BOUNDED_RATIO.md)。这里不涉及逐步收查询费的 Min-Sum 或随时间降价的模型。
+下界见[递归输入分布](K_LOWER.md)。这确定了任意固定权下的阶 $\Theta(\ln k)$。本页上界主项系数约为 1.608。[后续算法](HARD_BUDGET.md)给子调用传递重量上限，已经把主项系数降到最优的 1。和[限制正批重比](EQUAL_POSITIVE.md)对照，允许零重非空批时，限制正批重比不改变随机最优比的阶。若同时去掉零重非空批，见[另一结论](BOUNDED_RATIO.md)。这里不涉及逐步收查询费的 Min-Sum 或随时间降价的模型。
 
 [SciDis 固定稿 §4](https://github.com/OleSpjeldnas/scidis-discoveries/blob/8c189fd0b65ea12c058050cc675c7ad297bac36b/discoveries/randomized-k-component-dynamization-k-over-log-k/paper.md#4-method-construction-and-evidence)已用区间四边形不等式、非负点对分解和递归随机平移给出 $o(k)$。以下沿用这三项工具及本项目的[分开计价算法](K_UPPER.md)。改进在于跟踪每个新批进入下一层后还能看见多少旧重量，再利用离线写入次数控制批重熵。证明不依赖各层的无条件全并事件相互独立。
 

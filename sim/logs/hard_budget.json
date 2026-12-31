@@ -1,0 +1,23 @@
+{
+  "seed": 108845,
+  "counts": {
+    "grid_checks": 48,
+    "inputs": 3915,
+    "split_batch_checks": 24,
+    "cover_cross_checks": 351,
+    "calls": 6638,
+    "shift_cells": 12529,
+    "strict_caps": 13879,
+    "root_crossings": 4099,
+    "exact_hits": 1825,
+    "multi_hits": 1159,
+    "positive_duals": 1656,
+    "per_batch_grid_bounds": 19805,
+    "child_crossings": 2687
+  },
+  "largest_observed_expectation_ratio_ceiling_millionths_by_factor": {
+    "2": 2343750,
+    "3": 2291667,
+    "7": 2403370
+  }
+}
