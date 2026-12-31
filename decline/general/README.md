@@ -14,6 +14,7 @@
 
 | 方案 | 询价保证 | 竞争比上界 |
 | --- | --- | --- |
+| [MeasuredIntervals](MEASURED.md) | 累计 $O(m\log(m+1))$，绝对误差至多 $2^{-17}$，空批零次，无已付价反馈 | $<10.1016$ |
 | [AbsorbIntervals](ABSORB.md) | 累计 $O(m\log(m+1))$，仅精确报价，空批零次，无已付价反馈 | $<10.1016$ |
 | [ReserveIntervals](RESERVE.md) | 累计 $O(m\log(m+1))$，仅精确报价，空批零次，无已付价反馈 | $<10.20$ |
 | [Intervals](BOUNDARY.md) | 累计 $O(m\log(m+1))$，仅精确报价，空批零次，无已付价反馈 | $<10.53$ |

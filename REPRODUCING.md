@@ -62,11 +62,12 @@ python -B scheduling/check_measured_relay.py
 python -B -m decline.general.check_boundary
 python -B -m decline.general.check_reserve
 python -B -m decline.general.check_absorb
+python -B -m decline.general.check_measured
 python -B -m decline.general.check_prefix
 python -B -m decline.general.check_stack_tags
 ~~~
 
-[合入边界件](decline/general/ABSORB.md)检查两侧阈值、提前接管和[完整结果](decline/general/absorb.json)。[按未完成量扫描](decline/general/RESERVE.md)额外核对所有服务折点上的预留、边界文件待付额和提前接管轨迹，见[结果](decline/general/reserve.json)。[到期文件预算](decline/general/BOUNDARY.md)同时检查完整价表和连续区间接口，重算[有理数结果](decline/general/boundary.json)。[活键归约](decline/general/STACK_TAGS.md)核对从一般价格到 LSM 的在线映射和相反方向的离线费用。[前缀扫描](decline/general/PREFIX.md)逐笔核对任意覆盖路径上的建造和读取位置。脚本对比[精确结果](decline/general/prefix.json)，也会核对小型离线最优解和加速前后的费用。
+[固定精度区间](decline/general/MEASURED.md)检查非单调报价、各后缀负载与实际建造费。[合入边界件](decline/general/ABSORB.md)检查两侧阈值、提前接管和[完整结果](decline/general/absorb.json)。[按未完成量扫描](decline/general/RESERVE.md)额外核对所有服务折点上的预留、边界文件待付额和提前接管轨迹，见[结果](decline/general/reserve.json)。[到期文件预算](decline/general/BOUNDARY.md)同时检查完整价表和连续区间接口，重算[有理数结果](decline/general/boundary.json)。[活键归约](decline/general/STACK_TAGS.md)核对从一般价格到 LSM 的在线映射和相反方向的离线费用。[前缀扫描](decline/general/PREFIX.md)逐笔核对任意覆盖路径上的建造和读取位置。脚本对比[精确结果](decline/general/prefix.json)，也会核对小型离线最优解和加速前后的费用。
 
 ## 2　从源文件重建证明
 
