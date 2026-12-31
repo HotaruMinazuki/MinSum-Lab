@@ -16,7 +16,10 @@ python -B verify.py --history
 
 ~~~powershell
 python -B -m scheduling.burst_check
+python -B -m scheduling.overwrite_check
 ~~~
+
+[两版覆盖下界](scheduling/overwrite_lower.md)复算 59 行，预期得到 1.7898、1,631 个行不等式、668 个延迟端点和 2,358 条离线见证。结果见[分数摘要](scheduling/overwrite_result.json)。
 
 [连续到达证明](scheduling/burst_lower.md)的两张整数表共 41 行。预期得到 1.75326 和 1.7754，分别最多 51 和 97 次正权插入。检查器只用标准库分数运算，显示小数时才转浮点。
 
