@@ -17,6 +17,7 @@ namespace pick_lab {
 struct LabState {
   std::mutex mutex;
   int policy = 0;
+  int planned = -1;  // Only the separate clairvoyant control reads this.
   size_t slots = 0;
   uint64_t eligible = 0, rejected = 0, changed = 0;
   Payload payload;
@@ -38,10 +39,11 @@ void Configure(int policy, size_t capacity, const std::vector<int>& counts) {
   s.payload.Setup(counts, capacity);
 }
 
-void Observe(int x) {
+void Observe(int x, int plan) {
   auto& s = State();
   std::lock_guard<std::mutex> guard(s.mutex);
-  if (s.policy >= 4) s.payload.Observe(x, s.policy);
+  s.planned = plan;
+  if (s.policy >= 4 && s.policy <= 8) s.payload.Observe(x, s.policy);
 }
 
 void Report(uint64_t& eligible, uint64_t& rejected, uint64_t& changed) {
@@ -111,7 +113,8 @@ inline void Rank(VersionStorageInfo* info, const std::vector<int>& order,
       observed.insert(band);
       indexes.emplace(band, static_cast<int>(j));
     }
-    int chosen = s.payload.Select(observed, s.policy);
+    int chosen =
+        s.policy == 9 ? s.planned : s.payload.Select(observed, s.policy);
     if (!indexes.count(chosen)) return reject();
     pick = indexes[chosen];
   } else if (s.policy == 1) {

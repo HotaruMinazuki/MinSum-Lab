@@ -57,7 +57,9 @@ def holdout():
             yield kind + "_" + str(seed), sizes, 5, trace
 
 
-def run(bindir, case, mode, temp=None):
+def run(bindir, case, mode, temp=None, *, meter=False, plan=None):
+    if (plan is not None) != (mode == "oracle") or (plan is not None and not meter):
+        raise ValueError("future actions are restricted to the metered offline control")
     name, sizes, k, trace = case
     binary = "pick_stock" if mode in {"stock", "rr"} else "pick_lab"
     path = Path(bindir) / binary
@@ -73,6 +75,8 @@ def run(bindir, case, mode, temp=None):
                 str(k),
                 ",".join(map(str, sizes)),
                 ",".join(map(str, trace)),
+                *(["--meter"] if meter else []),
+                *([",".join(map(str, plan))] if plan is not None else []),
             ],
             capture_output=True,
             timeout=200,

@@ -91,7 +91,7 @@ python -B verify.py --history
 
 ## 实际 KV 系统
 
-[RocksDB 自动选文件实验](picking/engine/README.md)在固定上游提交上比较八条路径。自适应规则在另留的 20 条合成输入上合计少写 14.68%，其中 6 条多写。[相对参照策略的精确保证](picking/GUARD.md)限于稳定区间固定费用，不能直接作为真实 SST 字节上限。
+[RocksDB 自动选文件实验](picking/engine/README.md)在固定上游提交上比较八条路径。自适应规则在另留的 20 条合成输入上合计少写 14.68%，其中 6 条多写。[相对参照策略的精确保证](picking/GUARD.md)限于稳定区间固定费用，不能直接作为真实 SST 字节上限。[逐步字节预算版](picking/engine/BYTES.md)在 24 条新输入上合计少写 18.97%，其中 2 条多写。5% 上限依赖各版本的价格区间与可行选件条件。
 
 [Go 原型](engine/README.md)提供 WAL、批写、TTL、点查、范围和前缀扫描、并发访问、崩溃恢复与可取消的分块归并。[回放客户端](bench/README.md)在同一二进制内接入 RocksDB、Pebble 和 LMDB。共保留 577 次引擎运行、另 18 次补做归并，其中 222 次为共用 Go 客户端的主对照。
 
