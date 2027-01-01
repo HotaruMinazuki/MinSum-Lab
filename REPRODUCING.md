@@ -32,7 +32,7 @@ python -B -m scheduling.branch_check
 
 [LSM 的单正权随机下界](scheduling/survival_tree.md)以有理数复算五组参数，枚举小例的等待时长，对照[两种更新、800 条在线执行](scheduling/survival_tree_check.json)。[分组等待的匹配策略](scheduling/survival_policy.md)核对 23,000 个门槛及 [779,833 个模拟帧](scheduling/survival_policy_check.json)。
 
-[General 的下界 2](scheduling/hidden_tree.md)按文件与时刻核查写费和读费，并对照[616 条路径和六组参数](scheduling/hidden_tree_check.json)。大树仅用分数计算理论保证。
+[General 的下界 2](scheduling/hidden_tree.md)按文件与时刻核查写费和读费，并对照[616 条路径和六组参数](scheduling/hidden_tree_check.json)。大树仅用分数计算理论保证。[每批一条的扩展](scheduling/singleton_tree.md)另核对[共享记录、整列揭晓和读费拆分](scheduling/singleton_tree_check.json)。
 
 [连续到达证明](scheduling/burst_lower.md)的两张整数表共 41 行。预期得到 1.75326 和 1.7754，分别最多 51 和 97 次正权插入。检查器只用标准库分数运算，显示小数时才转浮点。
 
@@ -100,6 +100,7 @@ python -B -m scheduling.survival_tree_check
 python -B -m scheduling.survival_policy_check
 python -B -m scheduling.hidden_subset_check
 python -B -m scheduling.hidden_tree_check
+python -B -m scheduling.singleton_tree_check
 python -B -m scheduling.check_two_total
 python -B scheduling/branch_discount_check.py
 python -B -m scheduling.persistent_check

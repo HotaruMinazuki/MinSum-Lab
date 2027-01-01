@@ -31,7 +31,7 @@
 | **PROVED · 手证** | LSM 和 General 求最优值可限整数价格。随机 General 只需整数单调且单元素恒为 1，随机 LSM 只需二值初价、有理墓碑费 | [等价输入与有限博弈](NORMAL_FORMS.md) |
 | **PROVED · 手证** | 固定权 Min-Sum，每轮限制为一、二或三批时，每个固定有限正批重比均严格改善最优比，无需预知权比 | [显式差距](FINITE_SPREAD.md)，不限到达的情况仍未定 |
 | **PROVED · 手证与代数核算** | LSM 的确定性最优比严格超过 1.804101，限定追加方式的单锚博弈的精确值 1.792511658875336… 更小 | [逐日插入和两种布局](../scheduling/patient.md) · [五种正批重超过 1.8](../scheduling/compact_prefix.md) · [分日插入](../scheduling/prelude.md) · [保留幸存键](../scheduling/persistent.md) · [单锚博弈和七次方程](../scheduling/gate_lower.md) |
-| **PROVED · 手证** | General 的随机和确定性最优比均至少为 2。输入可事先固定，已出现集合可维持恒价。确定性时每批至多两条记录。依赖跨记录折扣 | [多层隐藏选择](../scheduling/hidden_tree.md) · [逐笔核查](../scheduling/hidden_tree_check.json) |
+| **PROVED · 手证** | General 的随机和确定性最优比均至少为 2。输入可事先固定，已出现集合可维持恒价。即使每个非空批只插入一条记录也成立。依赖跨记录折扣 | [单记录构造](../scheduling/singleton_tree.md) · [多层隐藏选择](../scheduling/hidden_tree.md) · [逐笔核查](../scheduling/hidden_tree_check.json) |
 | **PROVED · 手证与有理核算** | 单层隐藏选择使 General 随机比严格超过 1.312897，固定集合报价也适用，至多 17 个非空批次仍超过 1.30 | [隐藏子集](../scheduling/hidden_subset.md) · [分数核算](../scheduling/hidden_subset_check.json) |
 | **PROVED · 手证与有理核算** | LSM 随机最优比至少为 $1/c$，其中 $2(1-c)e^c=1$ 且 $0<c<1$。仅一种正权和零价后继，严格超过 1.30201713 | [随机等待与晋级](../scheduling/survival_tree.md) · [有理复算](../scheduling/survival_tree_check.json) |
 | **PROVED · 手证** | 限分组等待的 LSM 随机最优比在分离参数 $F$ 增大时趋于 $1/c$，误差至多 $2/F+1/(F-1)$。不需要分组标记 | [策略](../scheduling/survival_policy.md) · [逐帧核查](../scheduling/survival_policy_check.json) |
