@@ -21,6 +21,7 @@
 | **PROVED · 手证与精确代数证书** | 正批等重时九次以内的插入迫使确定性比至少 $1.648101285\ldots$。这是每轮最多三次非空到达的精确值，最多两次时精确为 $17/11$ | [三批](THREE_EQUAL.md)、[两批](EQUAL_WAIT.md)、[权比界](SPREAD.md) |
 | **PROVED · 手证与有理证书** | 正批等重且每轮至多四、五、六批时的确定性上界分别为 1.75、1.76、1.775，均严格低于任意批重四批的下界 | [动作树与多轮复算](EQUAL_TREE.md) |
 | **PROVED · 手证与有理证书** | 等重时第四批严格提高确定性最优比。每轮最多六批、至多十二次等重插入就能排除 1.6503 | [分支证书](EQUAL_BURSTS.md) |
+| **PROVED · 手证** | 固定记录总数，时间与价格无界。确定性 LSM 最优比为可计算的实代数数，General 及两者随机比可计算到任意指定误差。记录总数无界时仍有 $2m-1$ 次建造的等价策略（$m>0$） | [有限动作归约](FINITE_ACTIONS.md) · [分数复核](../sim/check_action_game.json) |
 | **PROVED · 手证** | LSM 和 General 求最优值可限整数价格。随机 General 只需整数单调且单元素恒为 1，随机 LSM 只需二值初价、有理墓碑费 | [等价输入与有限博弈](NORMAL_FORMS.md) |
 | **PROVED · 手证** | 固定权 Min-Sum，每轮限制为一、二或三批时，每个固定有限正批重比均严格改善最优比，无需预知权比 | [显式差距](FINITE_SPREAD.md)，不限到达的情况仍未定 |
 | **PROVED · 手证与代数核算** | LSM 的确定性最优比严格超过 1.804101，限定追加方式的单锚博弈的精确值 1.792511658875336… 更小 | [逐日插入和两种布局](../scheduling/patient.md) · [五种正批重超过 1.8](../scheduling/compact_prefix.md) · [分日插入](../scheduling/prelude.md) · [保留幸存键](../scheduling/persistent.md) · [单锚博弈和七次方程](../scheduling/gate_lower.md) |

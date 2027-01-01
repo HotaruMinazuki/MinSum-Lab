@@ -19,7 +19,7 @@
 
 * **构造更好的算法。** LSM 的[调度证明](../scheduling/couple.md)和[长轨迹核查](../scheduling/scan_opt.md)处理逐版本降价。General 的[区间询价算法](../decline/general/THIN.md)还需处理无法按记录相加的折扣。
 * **找出对任何算法都困难的输入。** LSM 的[逐日插入](../scheduling/prelude.md)与[两种离线布局](../scheduling/patient.md)给确定性下界。随机下界只能使用不观察在线实际行动的输入。General 的[隐藏子集](../scheduling/hidden_subset.md)在最多 17 个非空批次时已能超过 1.30，但依赖普通 LSM 没有的报价自由度。
-* **控制有限问题与无限问题之间的误差。** [整数价格与有限博弈](NORMAL_FORMS.md)说明最佳比可以写成有限值的上确界。[受限 LSM 与 General 的归约](../decline/general/STACK_TAGS.md)给出跨模型的四倍关系。目前仍缺少适用于任意规模的紧致上下界。
+* **控制有限问题与无限问题之间的误差。** [整数价格与有限博弈](NORMAL_FORMS.md)说明最佳比可以写成有限值的上确界。[受限 LSM 与 General 的归约](../decline/general/STACK_TAGS.md)给出跨模型的四倍关系。固定记录总数后，[有限动作归约](FINITE_ACTIONS.md)能精确描述确定性 LSM 的最优代数数，并把 General 和随机情形算到给定误差。当记录总数也不受限，仍缺少收敛速度。
 
 ## 证据范围
 

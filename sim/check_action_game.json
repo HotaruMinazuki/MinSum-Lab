@@ -1,0 +1,14 @@
+{
+  "path_prefixes": 117857,
+  "exhaustive_paths": 15625,
+  "silent_transfers": 6541,
+  "silent_full": 6529,
+  "skipped_growth": 46698,
+  "version_paths": 700,
+  "clock_samples": 176400,
+  "announcements": 5040,
+  "price_pairs": 612000,
+  "price_traces": 120,
+  "cdf_tests": 144928,
+  "mixtures": 300
+}
