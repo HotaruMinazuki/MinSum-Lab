@@ -280,9 +280,12 @@ python -B -m sim.check_equal_wait
 python -B -m sim.check_reductions
 python -B -m sim.check_action_game
 python -B -m sim.check_batch_atoms
+python -B -m sim.check_full_quote
 ~~~
 
 分别核对 [17/11 的六种停机分支](research/EQUAL_WAIT.md)、[输入化简](research/NORMAL_FORMS.md)和[批重比递推](research/SPREAD.md)。两个入口也包含在 `--hard` 中。保留断言，省略 `--save` 即对照存档。
+
+[三帧策略](research/THREE_FRAMES.md)、[有界全量写价](research/FULL_PRICE.md)和[随机分段](research/RANDOM_RESTART.md)共用 `python -B -m sim.check_full_quote`。核对含重叠的离线动态规划、合成帧开支、超几何抽样和死亡取整。可选安装 `z3-solver` 后运行 `python -B -m sim.check_three_frame_z3`，查找 18 类实数代数反例。这两个脚本不执行通用的博弈消元。
 
 [等正批重三批精确值](research/THREE_EQUAL.md)使用 `python -B -m sim.check_three_equal`。标准库即可。核验 74 个分支、384 个见证、274 个区域和 1,096 个角点，并回放 2,449 条合法轨迹。
 
