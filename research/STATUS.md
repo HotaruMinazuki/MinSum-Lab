@@ -32,7 +32,7 @@
 | **PROVED · 手证** | 固定权无记忆随机算法，预先固定的输入，期望不超过 $k$ 倍 | [证明](MEMORYLESS.md)、[一步期望](../real/PivotDrift.lean) |
 | **PROVED · 手证** | 从 $d$ 件到 $d+1$ 件时，离线重写费至少减少 $1/(\binom{d+1}{2}-1+(35-\sqrt5)/20)$ 的比例，常数最优 | [证明和紧例](SPARE_SLOT.md)、[构造](../sim/spare_slot.py) |
 | **PROVED · 手证** | 正批次重量比 $W$ 固定时确定性最优值恰为 $k$，随机最优值为 $\ln k+\ln\ln k+o(1)$。无零重非空批另有确定性 $2W$ | [等正重下界](EQUAL_POSITIVE.md)、[切换证明](BOUNDED_RATIO.md)、[最大写入次数](PASCAL.md) |
-| **PROVED · 手证** | 允许零重非空批时，每个固定 $W$ 和充分大的 $k$ 都有 $P_k(W)=d_k$，包括 $k\ge128,\ W\le1024$。任意权比的精确值未定 | [精确等式及范围](LARGE_SPREAD.md) |
+| **PROVED · 手证** | 允许零重非空批时，每个固定 $W$ 和充分大的 $k$ 都有 $P_k(W)=d_k$，包括 $k\ge128,\ W\le1024$ 以及[$k\ge4096,\ W\le e^{k/512}$](EXPONENTIAL_SPREAD.md)。任意权比的精确值未定 | [精确等式及范围](LARGE_SPREAD.md) |
 | **PROVED · 手证** | 固定权 $k=2$ 最优随机竞争比 $e/(e-1)$。下界允许在线任意覆盖。上界用新批与最近的若干件合并 | [一般下界](K_LOWER.md)、[算法与分数更新](K_UPPER.md) |
 | **PROVED · 手证** | $k\ge 2$ 均有严格小于 $k$ 的期望界，[子调用重量上限](HARD_BUDGET.md)给出 $\ln k+(1+o(1))\ln k/\ln\ln k$，与下界 $\ln k+\ln\ln k+o(1)$ 的主项相同 | [来源与范围](LITERATURE.md)、[逐层精确积分](../sim/check_hard_budget.py) |
 | **PROVED · 手证** | 固定权 $k=3$ 最优随机竞争比 $d_3=d_2/(1-\exp(-d_2))$，$d_2=e/(e-1)$。只许单条零或单位重到达时仍然相同 | [三件精确上界](THREE_SLOTS.md)、[等正重下界](EQUAL_POSITIVE.md) |
