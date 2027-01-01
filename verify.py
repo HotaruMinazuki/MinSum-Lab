@@ -166,6 +166,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--hard", action="store_true", help="rerun capacity, packing, equal-weight and input-reduction audits")
     parser.add_argument("--incremental", action="store_true", help="rerun both incremental implementations and compare the saved audits")
+    parser.add_argument("--open7", action="store_true", help="rerun the standard-library checks for Open 7")
     parser.add_argument("--history", action="store_true", help="verify Git blobs in a full clone")
     parser.add_argument("--fresh", type=Path, help="also compare a fresh full check.py report")
     args = parser.parse_args()
@@ -177,6 +178,25 @@ def main():
     sys.stdout.flush()
     cmd = [sys.executable, "-B"]
     subprocess.run(cmd + ["-m", "unittest", "sim.test_sim"], cwd=ROOT, check=True)
+    if args.open7:
+        suites = (
+            "scheduling.patient_check",
+            "scheduling.hidden_tree_check",
+            "scheduling.singleton_tree_check",
+            "scheduling.survival_tree_check",
+            "scheduling.survival_policy_check",
+            "scheduling.check_two_total",
+            "sim.check_full_quote",
+            "sim.check_five_frames",
+            "sim.check_arrival_phases",
+            "sim.check_action_game",
+            "sim.check_batch_atoms",
+            "sim.check_general_products",
+        )
+        for suite in suites:
+            print(f"Checking {suite}", flush=True)
+            subprocess.run(cmd + ["-m", suite], cwd=ROOT, check=True)
+        print(f"Open 7 checks passed ({len(suites)} suites).", flush=True)
     if args.hard:
         for suite in ("sim.check_memoryless", "sim.check_overflow", "sim.check_pascal",
                       "sim.check_short_lower", "sim.check_expansion",

@@ -14,6 +14,22 @@ python -B verify.py --history
 
 下载 ZIP 或浅克隆时去掉 `--history`。不需网络、第三方 Python 包、数据库、Lean 或 Go。[verify.py](verify.py) 逐个核对本地证明、重放器和检查脚本的 SHA-256，重新计算声明总数，检查入口和公理白名单，运行模拟器单元测试，再从原始回放报告重建统计。校验摘要与报告全在同一仓库，离线审计可发现档案不一致，无法独立证明 Lean 曾经运行过或测量的外部环境可信。
 
+### 一次复核第 7 问的主要数值
+
+~~~sh
+python -B verify.py --open7
+~~~
+
+在普通离线审计之外，此选项依次运行 12 组仅依赖 Python 标准库的核查，覆盖[第 7 问](research/OPEN7.md)的 LSM 与 General 下界、分组等待策略、两批与全量价格公式、单旧批和有限博弈归约。任一脚本失败即停止。预期看到 `Open 7 checks passed (12 suites).` 和最后的 `Offline audit passed.`。这些是分数、有限分类与实现核对。手证中的通用推理仍须单独阅读，没有新增 Lean 编译或数据库压测。
+
+可选的实数不等式检查需要安装 `z3-solver`，另行运行。
+
+~~~sh
+python -B -m sim.check_three_frame_z3
+python -B -m sim.check_five_frame_z3
+python -B -m sim.check_overlap_z3
+~~~
+
 ### 单独复核确定性三批和四批下界
 
 ~~~powershell
