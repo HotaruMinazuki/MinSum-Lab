@@ -7,8 +7,18 @@ from fractions import Fraction as Q
 from functools import lru_cache
 from math import floor, ceil
 from random import Random
-from .lazy import LazyIntervals, LazyMeasured, RATE, EPS, L, coefficients
+import sys
 from sim.model import union
+
+carry = __name__ == "__main__" and "--carry" in sys.argv
+if carry:
+    from .carry import (
+        CarryIntervals as LazyIntervals,
+        CarryMeasured as LazyMeasured,
+        RATE, EPS, L, coefficients,
+    )
+else:
+    from .lazy import LazyIntervals, LazyMeasured, RATE, EPS, L, coefficients
 
 rng = Random(297725)
 stats = Counter()
@@ -25,6 +35,14 @@ def cost_files(pools):
 
 
 class Track:
+    def jump_cycle(self, pool):
+        before = self.now
+        super().jump_cycle(pool)
+        if self.now > before:
+            stats["jumps"] += 1
+            if carry:
+                assert not pool.debt
+
     def inspect(self):
         self.ordered()
         assert union(cost_files(self.pools)) == self.universe
@@ -157,7 +175,7 @@ def run(tid):
             "built",
             "paid",
             "loss",
-            "advanced",
+            *(("late", "boundary_loss") if carry else ("advanced",)),
             "boundary",
             "retired",
             "dead",
@@ -184,8 +202,6 @@ def run(tid):
 
 
 if __name__ == "__main__":
-    import sys
-
     if not __debug__:
         raise RuntimeError("enable assertions")
     print([float(x) for x in coefficients(EPS)], flush=True)

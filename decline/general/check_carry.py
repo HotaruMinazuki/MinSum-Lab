@@ -1,0 +1,146 @@
+"""Replay complete and interval inputs, including nonmonotone measurement errors."""
+
+from collections import Counter
+from math import ceil, floor
+from random import Random
+import argparse
+import json
+from pathlib import Path
+
+from . import carry as model
+from decline.general.check_prefix import histories
+from decline.general.check_boundary import compare
+from sim.general import envelope
+from sim.model import union, members
+from sim.oracle12_audit import check_rows, deals
+from sim.setopt import evaluate, set_dp
+
+
+def replay(rows, paths, counts, events, *, full=False, noisy=None, eps=model.EPS):
+    machine = model.CarryIntervals if noisy is None else model.CarryMeasured
+    a = machine(audit=True, eps=eps)
+    virtual, proxy, out, images, pieces, offsets = [], [], [], {}, [], [0]
+    for t, row in enumerate(rows):
+        if full:
+            _, prices, witness = envelope(row, rows[t - 1] if t else ())
+        else:
+            prices = row
+        proxy.append(
+            prices if noisy is None else (0,) + tuple(x + model.FLOOR for x in prices[1:])
+        )
+        n = len(row).bit_length() - 1
+        fresh = n > offsets[-1]
+        if fresh:
+            pieces.append((1 << n) - (1 << offsets[-1]))
+            offsets.append(n)
+
+        def quote(i, j):
+            assert fresh and 0 <= i < j < len(offsets)
+            v = prices[(1 << offsets[j]) - (1 << offsets[i])]
+            if noisy is None:
+                return v
+            y = v * (1 << 17)
+            return ceil(y - 1) if (noisy + t + i) % 2 else floor(y + 1)
+
+        files = a.advance(fresh, quote)
+        online = {union(pieces[x.bit_length() - 1] for x in members(f)) for f in files}
+        virtual.append(tuple(sorted(online)))
+        if full:
+            images = {x: images.get(x, witness[x]) for x in online}
+            out.append(tuple(sorted(set(images.values()))))
+        else:
+            out.append(virtual[-1])
+        if fresh:
+            for i in range(len(pieces) - 1):
+                end = len(pieces) - 1
+                suffix = (1 << end) - (1 << i)
+                q = max(model.FLOOR, proxy[t][(1 << offsets[end]) - (1 << offsets[i])])
+                fee = sum(w for b, w in a.snapshots[t].items() if not b & ~suffix)
+                assert fee <= max(a.budgets[t], model.KAPPA * (1 + eps) * q)
+                counts["suffixes"] += 1
+        counts["frames"] += 1
+    actual = evaluate(rows, out)
+    assert actual.cost <= a.cost_upper and actual.build <= a.paid
+    if full:
+        assert actual.cost <= evaluate(proxy, virtual).cost <= a.cost_upper
+    paths = list(paths)
+    if len(rows[-1]) <= 8:
+        paths.append(set_dp(rows).covers)
+        counts["arbitrary_cover_dp"] += 1
+    cb, cr = model.coefficients(eps)
+    for path in paths:
+        compare(a, proxy, path, actual, counts, pieces, model=model)
+        raw, via = evaluate(rows, path), evaluate(proxy, path)
+        assert actual.cost <= cb * raw.build + cr * raw.read
+        if noisy is not None:
+            assert (
+                actual.cost
+                <= cb * via.build + model.L * via.read
+                <= cb * raw.build + cr * raw.read
+            )
+    counts["inputs"] += 1
+    counts["queries"] += a.queries
+    events.update(a.stats)
+    return a
+
+
+def audit_release():
+    # A physical file appears when a purely logical package is released.
+    a = model.CarryIntervals()
+    got = []
+    for t, row in enumerate(([6], [6, 5], [1, 1, 2], [1, 1, 2])):
+        files = a.advance(t < 3, lambda i, j: model.RATE * sum(row[i:j]))
+        got.append((files, a.logical_count()))
+    assert got == [((1,), 1), ((1, 2), 2), ((1, 2, 4), 4), ((1, 2, 3, 4), 4)]
+
+
+def audit():
+    audit_release()
+    result = {}
+    counts, events = Counter(), Counter()
+    for rows, paths in histories():
+        replay(rows, paths, counts, events, full=True)
+    result["full"] = [dict(counts), dict(events)]
+    for name, noisy, seed in [("exact", False, 982712), ("measured", True, 986655)]:
+        counts, events = Counter(), Counter()
+        rng = Random(seed)
+        for i in range(360):
+            rows = deals(rng, rng.randrange(1, 8), rng.randrange(2, 15), i % 3)
+            check_rows(rows)
+            full = [(len(r) - 1,) if len(r) > 1 else () for r in rows]
+            overlaps = [
+                tuple(sorted({len(r) - 1, rng.randrange(1, len(r))})) if len(r) > 1 else ()
+                for r in rows
+            ]
+            replay(rows, [full, overlaps], counts, events, noisy=i if noisy else None)
+        result[name] = [dict(counts), dict(events)]
+    # Two nested cancellations: first keep only the local physical
+    # coverage, then swallow that pending packet and a younger pool.
+    counts, events = Counter(), Counter()
+    for first in (9000, 100000):
+        rows = [(0, first), (0, first, 10000, first + 10000)]
+        rows.append(tuple(first * (m & 1) + 4000 * bool(m & 2) + bool(m & 4) for m in range(8)))
+        rows.append(tuple(min(100, rows[-1][m & 7]) + bool(m & 8) for m in range(16)))
+        rows.append(tuple(rows[-1][m & 15] + 1000000 * bool(m & 16) for m in range(32)))
+        check_rows(rows)
+        replay(rows, [[(len(row) - 1,) for row in rows]], counts, events)
+    assert events["subsumed"] and events["replace"] and events["retired_pools"]
+    result["nested"] = [dict(counts), dict(events)]
+    result["coefficients"] = list(map(str, model.coefficients(model.EPS)))
+    return result
+
+
+if __name__ == "__main__":
+    if not __debug__:
+        raise RuntimeError("enable assertions")
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--save", action="store_true")
+    path = Path(__file__).with_name("carry.json")
+    result = audit()
+    if parser.parse_args().save:
+        path.write_text(
+            json.dumps(result, sort_keys=True, indent=2) + "\n", encoding="utf8", newline="\n"
+        )
+    else:
+        assert result == json.loads(path.read_text(encoding="utf8"))
+    print(result)
