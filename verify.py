@@ -61,6 +61,54 @@ def source(name, expected):
     return body
 
 
+# The 325-module run sampled its Python driver at shutdown, after two edits.
+# Verify BOTH exact byte strings. No substitute is accepted for a fresh report.
+# See formal/REPORT_SOURCE.md. Bytes follow the same LF convention as source().
+REPORT_325 = "264eac79db485e14bee116830533a865553bfee4e46667447befbc822dd24295"
+LAUNCH_325 = "c965036518df5c9518763f54822435aded8e31dc6e86a0145babfdd252b8626d"
+END_325 = "0087439da02d9f30bd2d1669460ad6179be7e762979ae06738191587e681dbe1"
+
+
+def at_shutdown(driver):
+    """Reproduce the two additions present when the old run read its source."""
+    names = (
+        "at_start retained every_host coverage cost_union single_lift charge_images "
+        "transition host_path projected_mem projected_cover one_slot project_bill "
+        "project_path cheap_step sibling first_touch geometric_step geometric_end "
+        "rent_or_buy offline_error extract"
+    ).split()
+    reports = "".join('                 "Ticket.Short.' + name + '",\n' for name in names)
+    before = b'PivotDrift OverflowBound").split()'
+    after = b'PivotDrift OverflowBound TwoHost HostPath ShortBound").split()'
+    mark = b'                 "Ticket.Pivot.lower",'
+    if driver.count(before) != 1 or driver.count(mark) != 1:
+        raise ValueError("unexpected 325-module driver structure")
+    return driver.replace(before, after).replace(mark, reports.encode() + mark)
+
+
+def verify_checks(path, data):
+    """Return verified startup digests for comparison to a fresh execution."""
+    hashes = dict(data["check_sha256"])
+    driver = "formal/check.py"
+    archive = (ROOT / "formal/full.json").resolve()
+    if path.resolve() == archive:
+        source("formal/full.json", REPORT_325)
+        if hashes.get(driver) != END_325:
+            raise ValueError("unexpected archived driver digest")
+        launch = source(driver, LAUNCH_325)
+        if sha256(at_shutdown(launch)).hexdigest() != hashes[driver]:
+            raise ValueError("end-of-run source mismatch: " + driver)
+        if len(data["modules"]) != 325 or {"TwoHost", "HostPath", "ShortBound"} & set(data["modules"]):
+            raise ValueError("unexpected archive scope")
+        if any(key.startswith("Ticket.Short.") for key in data["axioms"]):
+            raise ValueError("unexpected short-instance report")
+        print("325-module archive: driver at launch and shutdown both verified (see formal/REPORT_SOURCE.md).")
+        hashes[driver] = LAUNCH_325
+    for filename, expected in hashes.items():
+        source(filename, expected)
+    return hashes
+
+
 def audit(path):
     data = json.loads(path.read_text(encoding="utf8"))
     assert "version 4.19.0," in data["version"]
@@ -74,8 +122,7 @@ def audit(path):
         raw = source(filename, expect)
         digest.update(Path(filename).name.encode() + b"\0" + raw)
     assert digest.hexdigest() == data["source_sha256"]
-    for filename, expected in data["check_sha256"].items():
-        source(filename, expected)
+    startup_checks = verify_checks(path, data)
     replay = data["replay"]
     source("formal/ReplayProofs.lean", replay["driver_sha256"])
     assert set(modules) == set(replay["modules"])
@@ -97,13 +144,13 @@ def audit(path):
         stamp = suite["actions_sha256" if key in ("heads", "cold", "packed") else "frames_sha256"]
         assert len(bytes.fromhex(stamp)) == 32
     print("Archived differential checks:", sum(frames), "frames", dict(zip(SUITES, frames)))
-    return data
+    return {**data, "startup_checks": startup_checks}
 
 
 def compare(archived, fresh):
     # The toolchain reports the local platform, and different build orders
     # may affect the names of compiler-generated implementation details.
-    for key in ("mathlib_commit", "modules", "source_sha256", "manifest", "check_sha256", *SUITES):
+    for key in ("mathlib_commit", "modules", "source_sha256", "manifest", "startup_checks", *SUITES):
         if archived[key] != fresh[key]:
             raise AssertionError("different field: " + key)
     for data in (archived, fresh):
@@ -124,6 +171,8 @@ def main():
     args = parser.parse_args()
     archived = audit(ROOT/"formal"/"full.json")
     if args.fresh is not None:
+        if args.fresh.resolve() == (ROOT / "formal/full.json").resolve():
+            raise ValueError("use a separate fresh report")
         compare(archived, audit(args.fresh))
     sys.stdout.flush()
     cmd = [sys.executable, "-B"]
@@ -134,7 +183,7 @@ def main():
                       "sim.check_equal_wait", "sim.check_reductions",
                       "sim.check_three_slots", "sim.check_reset", "sim.check_four_equal",
                       "sim.check_four_slots", "sim.check_five_slots", "sim.check_six_slots",
-                      "sim.check_spare_slot"):
+                      "sim.check_spare_slot", "sim.check_seven_slots"):
             subprocess.run(cmd + ["-m", suite], cwd=ROOT, check=True)
     if args.incremental:
         for suite in ("sim.check_incremental", "sim.check_buckets"):

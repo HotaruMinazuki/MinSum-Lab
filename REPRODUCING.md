@@ -10,6 +10,8 @@ Set-Location MinSum-Lab
 python -B verify.py --history
 ~~~
 
+关于旧版 `formal/check.py` 的指纹差异，见[325 模块归档说明](formal/REPORT_SOURCE.md)。当前入口分别检查启动与结束时的脚本，原报告保留原样。
+
 下载 ZIP 或浅克隆时去掉 `--history`。不需网络、第三方 Python 包、数据库、Lean 或 Go。[verify.py](verify.py) 逐个核对本地证明、重放器和检查脚本的 SHA-256，重新计算声明总数，检查入口和公理白名单，运行模拟器单元测试，再从原始回放报告重建统计。校验摘要与报告全在同一仓库，离线审计可发现档案不一致，无法独立证明 Lean 曾经运行过或测量的外部环境可信。
 
 ### 单独复核确定性三批和四批下界
@@ -202,7 +204,7 @@ python -B -m sim.check_spare_slot
 
 执行 `python -B verify.py --history --incremental --hard` 一并核对以上测试。前三组分别枚举逆重抽样的有理分支，核算按需推进的服务时钟和所有列区间，检查二项式总费、最小最大写入次数、切换与打包。第四组复核[分组下界](research/SHORT_LOWER.md)的宿主映射、短博弈、接手路径、补齐与有理参数证书。第五组复核[等正重下界](research/EQUAL_POSITIVE.md)的单位展开、临时件、两种零重叶段和重叠覆盖抽样。第六组精确积分[三件随机策略](research/THREE_SLOTS.md)的全部平移区间，逐切点核对点容量和每个子调用节省。第七组在四到八件上核对[多层增长费](research/RESET.md)。第八组核算[四件等正重](research/FOUR_EQUAL.md)证明的 321 个整数对。第九组核对[任意批重四件](research/FOUR_SLOTS.md)的有理数不等式、后缀分配和全部平移区间。第十组先核对[五件证明](research/FIVE_SLOTS.md)的三次多项式界，再按平移枚举核对每次节省。第十一组核对[六件证明](research/SIX_SLOTS.md)的子层费用曲线、增长损失和全部平移区间。第十二组实际生成[多一件的离线候选路径](research/SPARE_SLOT.md)并逐帧核验。支持 `--save` 的脚本省略该选项会对照已保存的结果。硬容量的审计会显式求解小规模离线问题，运行时间长于普通单元测试。理论范围见[论文问题清单](research/SECTION_51.md)。
 
-[七件证明](research/SEVEN_SLOTS.md)另需 C++17 编译器。下例用 GCC，运行时保留断言。第一条命令检查分数参数、子调用的增长费用和有限历史，最后一条命令验证七件主层不等式。
+`--hard` 还包括下方的七件 Python 检查。[七件证明](research/SEVEN_SLOTS.md)的主层另需 C++17 编译器。下例用 GCC，运行时保留断言。第一条命令检查分数参数、子调用的增长费用和有限历史，最后一条命令验证七件主层不等式。
 
 ~~~sh
 python -B -m sim.check_seven_slots

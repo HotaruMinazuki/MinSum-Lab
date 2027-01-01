@@ -102,6 +102,7 @@ python -B formal/check.py --all-local --replay --jobs 3 --threshold 1200 --measu
 
 * 校验器把清单里的源码复制到空临时目录，统一 LF，按导入关系编译，每个 Lean 子进程使用 -j1。--jobs 只改变可并行的进程数。校验器拒绝编译失败、警告和未完成项。绝大多数辅助模块仅使用 Std。--all-local 还纳入消融方案、示例及局部代数引理，目录名见 [check.py](check.py)。成功编译这些辅助材料不改变主定理的范围。
 * 收集 #print axioms 报告并强制核查指定入口存在，允许的依赖只有 propext、Classical.choice 和 Quot.sound 或其子集。额外的 [ReplayProofs](ReplayProofs.lean) 对每个模块启动独立进程，只预装它的直接导入及传递依赖，将本模块安全逻辑声明重新交给 [Lean 内核重放接口](https://lean-lang.org/doc/api/Lean/Replay.html)。拒绝本地逻辑公理、直接依赖 sorryAx 及被预装的目标声明。此处复用 Lean 4.19.0 内核，未使用第二种内核实现。编译器生成的 unsafe、partial 运行时代码只单列计数。
+* 复查既有存档时请用当前的 `verify.py`，它会核对[运行开始和结束时的两份检查脚本](REPORT_SOURCE.md)。
 * 读 [full.json](full.json) 时区分 modules 的文件数、replay.total 的安全声明与定理数、axioms 的报告数和动态测试的帧数。它们都不等于已解决的问题数。跨平台版本字符串可不同。优先比对源码指纹、定理名、公理集与输出摘要。
 * [ThresholdRunner](ThresholdRunner.lean) 以有理数输入运行单遍 3 倍程序。[check_three.py](check_three.py) 另用 Python 进行集合、费用和离线最优对照。报告中的 threshold 是这组数据，换分母和截断输入也分别计入。
 * [TrimRunner](TrimRunner.lean) 和 [HeadsRunner](HeadsRunner.lean) 分别配合 [check_measured](check_measured.py) 和 [check_heads](check_heads.py) 运行。前者核对真实费用和离线最优，后者检查下发的物理任务、当前报价数、复用、旧件读取与出生块数。使用零作为禁止询价的哨兵时，HeadsRunner 的有效报价必须加一传入。
