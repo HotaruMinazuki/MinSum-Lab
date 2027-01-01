@@ -287,11 +287,14 @@ python -B -m sim.check_reductions
 python -B -m sim.check_action_game
 python -B -m sim.check_batch_atoms
 python -B -m sim.check_full_quote
+python -B -m sim.check_five_frames
 ~~~
 
 分别核对 [17/11 的六种停机分支](research/EQUAL_WAIT.md)、[输入化简](research/NORMAL_FORMS.md)和[批重比递推](research/SPREAD.md)。两个入口也包含在 `--hard` 中。保留断言，省略 `--save` 即对照存档。
 
 [三帧策略](research/THREE_FRAMES.md)、[有界全量写价](research/FULL_PRICE.md)和[随机分段](research/RANDOM_RESTART.md)共用 `python -B -m sim.check_full_quote`。核对含重叠的离线动态规划、合成帧开支、超几何抽样和死亡取整。可选安装 `z3-solver` 后运行 `python -B -m sim.check_three_frame_z3`，查找 18 类实数代数反例。这两个脚本不执行通用的博弈消元。
+
+[五帧策略](research/FIVE_FRAMES.md)用 `python -B -m sim.check_five_frames` 核对 988 条轨迹和 8,616 个前缀。可选安装 `z3-solver` 后运行 `python -B -m sim.check_five_frame_z3`，检查 45 组不等式。
 
 [General 批内归约](research/GENERAL_PRODUCTS.md)使用 `python -B -m sim.check_general_products`，核对成员关系、离线与在线两向映射、冲突概率、输入与策略随机性的分离以及前缀代换。只需标准库。
 
