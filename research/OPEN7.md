@@ -4,13 +4,14 @@
 
 | 模型 | 确定性最优比 | 随机最优比，输入事先固定 |
 |---|---|---|
-| LSM，按件内各键的最新版本计价 | [大于 1.804101](../scheduling/patient.md)，[不超过 3.27](../scheduling/couple.md) | [大于 1.2867](../scheduling/rolling_anchor_lower.md)，不超过 3.27 |
+| LSM，按件内各键的最新版本计价 | [大于 1.804101](../scheduling/patient.md)，[不超过 3.27](../scheduling/couple.md) | [大于 1.30201713](../scheduling/survival_tree.md)，不超过 3.27 |
 | General，允许次可加的联合报价 | [至少 2](../scheduling/hidden_tree.md)，[小于 8.463144](../decline/general/THIN.md) | [至少 2](../scheduling/hidden_tree.md)，小于 8.463144 |
 
 每个数的比较对象都是同一输入上允许任意重叠、拆分和空步重建的最优离线覆盖。上界是有具体在线算法可以保证的费用倍数。最优比按上确界定义。下界 2 表示对每个小于 2 的保证都有反例，不要求存在单个输入取到 2。随机列以算法内部随机性取期望，直接使用确定性算法也给出这一列的上界。不能把上述最坏情况倍数读作某个数据库的平均提速。
 
 ## 不限批数的进展
 
+* LSM 的[随机等待下界](../scheduling/survival_tree.md)为 $1/c$，其中 $2(1-c)e^c=1$ 且 $0<c<1$。只用一种正权和零价覆盖，每键至多两版。若同时活跃的正键至多三个，另有[严格超过 1.2867 的下界](../scheduling/rolling_anchor_lower.md)。
 * General 的[多层隐藏选择](../scheduling/hidden_tree.md)对任意高度 $h$ 给出随机下界 $2h/(h+1)$。输入可全在运行前固定，已出现集合也可保持恒价。确定性下界 2 只需每批至多两条新记录。构造依赖联合折扣，普通 LSM 的下界没有随之改变。
 * 给定任意精度，可以为不限制价格、记录数和输入时长的 [LSM](RANDOM_RESTART.md) 和 [General](GENERAL_PRODUCTS.md) 构造逼近最优值的随机在线策略。算法根据已见输入决定下一段需求解的有限博弈，不需要事先知道最优常数。尚无从该构造算出最优常数的统一误差界。
 * 若每帧把全部历史写成一件的价格有已知有理上限 $W$，则 [LSM](FULL_PRICE.md) 和 [General](GENERAL_PRODUCTS.md) 的确定性和随机最优比均可计算到任意精度。只看 $H+1$ 帧造成的误差至多 $(W+1)^2/H$。这不要求限制单批大小。
