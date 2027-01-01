@@ -32,6 +32,8 @@
 
 复核 [General 的前缀扫描](decline/general/PREFIX.md)时，先检查临时包在接管后立即释放，再检查独立休眠池的接管顺序。对同一价格块的连续两次发放，跨辅助栈写入时按筛查后的活单位计费，否则用上一轮真实执行的读区间。执行 `python -B -m decline.general.check_prefix`。
 
+核验[大容量随机精确值](research/LARGE_SPREAD.md)时，注意切点末笔截断及重新计算的进度。移交点投影必须按后段新增文件的次数选旧记录。执行 `python -B sim/check_range128.py`。核验[等重四至六批](research/EQUAL_BURSTS.md)时，区分立即结算与等待分支的净差，执行 `python -B sim/check_equal_bursts.py`。
+
 ## 增量模型的独立复核
 
 [固定权构造](research/INCREMENTAL.md)的关键检查是同一批数据能否落入两个事件的同等级组前缀、合并堆首次读取是否计费、窗口临界时是否允许后继提前使用未完工的前驱。[覆盖写构造](research/BUCKETS.md)允许乱序完成，关键是按版本筛掉过时槽，回收必须保留原逻辑编号。常驻键目录和可分散存放的行是该构造的实际假设。两个实现的前缀检查可运行 python -B verify.py --incremental。

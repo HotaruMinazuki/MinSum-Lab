@@ -15,6 +15,7 @@
 | **PROVED · 手证和有理线性计算** | 任意批重、每次在线全并前至多三批，最优确定性比为四次方程给出的 $1.753269722\ldots$。允许第四批会再次严格提高 | [三批精确值](../scheduling/three_prices.md)，上界的四组区域使用 Z3，未做 Lean 形式化 |
 | **PROVED · 手证** | 固定权 Min-Sum，若每次在线全并前至多有两个非空到达，确定性最优比恰为 $1+1/\sqrt2$ | [受限对手](../scheduling/two_arrivals.md)，输入许可取决于在线输出 |
 | **PROVED · 手证与精确代数证书** | 正批等重时九次以内的插入迫使确定性比至少 $1.648101285\ldots$。这是每轮最多三次非空到达的精确值，最多两次时精确为 $17/11$ | [三批](THREE_EQUAL.md)、[两批](EQUAL_WAIT.md)、[权比界](SPREAD.md) |
+| **PROVED · 手证与有理证书** | 等重时第四批严格提高确定性最优比。每轮最多六批、至多十二次等重插入就能排除 1.6503 | [分支证书](EQUAL_BURSTS.md) |
 | **PROVED · 手证** | LSM 和 General 求最优值可限整数价格。随机 General 只需整数单调且单元素恒为 1，随机 LSM 只需二值初价、有理墓碑费 | [等价输入与有限博弈](NORMAL_FORMS.md) |
 | **PROVED · 手证** | 固定权 Min-Sum，每轮限制为一、二或三批时，每个固定有限正批重比均严格改善最优比，无需预知权比 | [显式差距](FINITE_SPREAD.md)，不限到达的情况仍未定 |
 | **PROVED · 手证** | LSM 和 General 的确定性最优比均严格超过 1.79214。最多 421 个非空批，每键至多两个版本。放宽批数有[严格超过 1.7925 的下界](../scheduling/branch_lower.md) | [覆盖对手与有理证书](../scheduling/carry_lower.md)。用到覆盖，未将这个改进计入固定权 |
@@ -29,6 +30,7 @@
 | **PROVED · 手证** | 固定权无记忆随机算法，预先固定的输入，期望不超过 $k$ 倍 | [证明](MEMORYLESS.md)、[一步期望](../real/PivotDrift.lean) |
 | **PROVED · 手证** | 从 $d$ 件到 $d+1$ 件时，离线重写费至少减少 $1/(\binom{d+1}{2}-1+(35-\sqrt5)/20)$ 的比例，常数最优 | [证明和紧例](SPARE_SLOT.md)、[构造](../sim/spare_slot.py) |
 | **PROVED · 手证** | 正批次重量比 $W$ 固定时确定性最优值恰为 $k$，随机最优值为 $\ln k+\ln\ln k+o(1)$。无零重非空批另有确定性 $2W$ | [等正重下界](EQUAL_POSITIVE.md)、[切换证明](BOUNDED_RATIO.md)、[最大写入次数](PASCAL.md) |
+| **PROVED · 手证** | 允许零重非空批时，每个固定 $W$ 和充分大的 $k$ 都有 $P_k(W)=d_k$，包括 $k\ge128,\ W\le1024$。任意权比的精确值未定 | [精确等式及范围](LARGE_SPREAD.md) |
 | **PROVED · 手证** | 固定权 $k=2$ 最优随机竞争比 $e/(e-1)$。下界允许在线任意覆盖。上界用新批与最近的若干件合并 | [一般下界](K_LOWER.md)、[算法与分数更新](K_UPPER.md) |
 | **PROVED · 手证** | $k\ge 2$ 均有严格小于 $k$ 的期望界，[子调用重量上限](HARD_BUDGET.md)给出 $\ln k+(1+o(1))\ln k/\ln\ln k$，与下界 $\ln k+\ln\ln k+o(1)$ 的主项相同 | [来源与范围](LITERATURE.md)、[逐层精确积分](../sim/check_hard_budget.py) |
 | **PROVED · 手证** | 固定权 $k=3$ 最优随机竞争比 $d_3=d_2/(1-\exp(-d_2))$，$d_2=e/(e-1)$。只许单条零或单位重到达时仍然相同 | [三件精确上界](THREE_SLOTS.md)、[等正重下界](EQUAL_POSITIVE.md) |
