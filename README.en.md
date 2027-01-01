@@ -16,7 +16,7 @@ At step $t$ an arbitrary finite batch of fresh IDs arrives. Maintain a family of
 |---|---:|---|
 | Nonnegative fixed real weights | 3 | [Measured.deterministic_fixed](real/MeterExact.lean) and [Pieces.fixed_three](real/MeterStream.lean) |
 | Exact rational weights, one observation at birth | 3 | [FractionThree.stream](real/FractionThree.lean) |
-| Nonincreasing prices and LSM, including current-head comparators | $(5+\sqrt3)/2$ | [Reserved read credit](scheduling/cushion.md), [exact quadratic-field audit](scheduling/check_cushion.py), [integer price samples](scheduling/check_measured_cushion.py) |
+| Nonincreasing prices and LSM, including current-head comparators | $133/40=3.325$ | [Refunding the reserve](scheduling/reclaim.md), [integer price samples](scheduling/check_measured_reclaim.py), [exact offline costs for long test cases](scheduling/scan_opt.md) |
 | Earlier relay algorithm for nonincreasing prices and LSM | $(5+\sqrt5)/2$ | [Hand proof](scheduling/relay.md), [finite-precision extension](scheduling/measured_relay.md) and [exact audit](scheduling/check_relay.py) |
 | Nonincreasing weights or the paper's LSM cost | $2+\sqrt3$ | [Measured.deterministic](real/MeterExact.lean) and [Pieces.effective](real/MeterStream.lean) |
 | Comparator need only cover current heads, including deletion markers | $2+\sqrt3$ | [Pieces.live_real](real/MeterDisk.lean) |

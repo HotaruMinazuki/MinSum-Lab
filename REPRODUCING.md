@@ -58,6 +58,18 @@ python -B scheduling/check_measured_relay.py
 
 [有限精度转交](scheduling/measured_relay.md)检查每步整数观测的两个极端和离线最优费用。[转交手证](scheduling/relay.md)配套程序会重算降权前缀、比较列、重叠覆盖最优值、连续转交轨迹和 LSM 查询，并与 [relay.json](scheduling/relay.json) 对照。这个命令不调用 Lean，独立于历史核验。
 
+[两件择一](scheduling/dual_owner.md)、[三次试算](scheduling/three_scans.md)和[退回预留](scheduling/reclaim.md)用以下命令核对常数、分支和整数询价。最后一项对照[长轨迹的精确离线费用](scheduling/scan_opt.md)与三套在线算法，覆盖 823 个前缀。
+
+~~~sh
+python -B scheduling/check_dual_owner.py
+python -B scheduling/check_measured_dual_owner.py
+python -B scheduling/check_three_scans.py
+python -B scheduling/check_measured_three_scans.py
+python -B scheduling/check_reclaim.py
+python -B scheduling/check_measured_reclaim.py
+python -B scheduling/check_scan_opt.py
+~~~
+
 ### 单独复核 General 的完整价表和区间询价算法
 
 ~~~powershell

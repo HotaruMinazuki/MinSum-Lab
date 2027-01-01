@@ -1,0 +1,274 @@
+{
+  "decreasing": {
+    "archived": 1097,
+    "bridge": 6,
+    "columns": 126826,
+    "defer": 23,
+    "delay": 6,
+    "discount": 1,
+    "discount_repaid": 1,
+    "edge": 1735,
+    "events": 12059,
+    "exact_cover": 402,
+    "fired_bridge": 4,
+    "fired_defer": 8,
+    "fired_edge": 562,
+    "fired_gap": 837,
+    "fired_solo": 2619,
+    "fired_spare": 40,
+    "forward": 85,
+    "forward_paid": 52,
+    "gap": 2820,
+    "kept": 2,
+    "normal_paid": 76,
+    "park": 747,
+    "park_early": 157,
+    "positive": 15576,
+    "prefixes": 16472,
+    "promoted": 2,
+    "solo": 6283,
+    "spare": 138,
+    "spare_released": 25,
+    "strict_excess": 57,
+    "swallowed_bridge": 2,
+    "swallowed_defer": 7,
+    "swallowed_edge": 659,
+    "swallowed_gap": 1029,
+    "swallowed_solo": 3197,
+    "swallowed_spare": 48,
+    "traces": 1505
+  },
+  "examples": {
+    "cancel": {
+      "cost": "231347707/70000",
+      "events": [
+        [
+          "delay",
+          "66",
+          "94/7",
+          "27",
+          "10",
+          "0",
+          "3/14",
+          "5/14",
+          "434909/35000",
+          "0"
+        ]
+      ],
+      "loss": "160/7",
+      "paid_spare": "0",
+      "strict_excess": 1
+    },
+    "cancel_live": {
+      "cost": "300275461/70000",
+      "events": [
+        [
+          "delay",
+          "73",
+          "94/7",
+          "269/10",
+          "10",
+          "1/10",
+          "4/35",
+          "11/28",
+          "883769/70000",
+          "33/500"
+        ]
+      ],
+      "loss": "8009/350",
+      "paid_spare": "0",
+      "strict_excess": 1
+    },
+    "chain": {
+      "cost": "143",
+      "events": [
+        [
+          "forward",
+          "313/14",
+          "205/14",
+          "16",
+          "1",
+          "0",
+          "0",
+          "1"
+        ],
+        [
+          "forward",
+          "31",
+          "6",
+          "121/14",
+          "19/14",
+          "0",
+          "0",
+          "19/14"
+        ]
+      ],
+      "loss": "33/14",
+      "paid_spare": "0",
+      "strict_excess": 0
+    },
+    "discount": {
+      "cost": "1270/7",
+      "events": [
+        [
+          "discount",
+          "37",
+          "94/7",
+          "27",
+          "10",
+          "0",
+          "3/14",
+          "5/14",
+          "0",
+          "0"
+        ],
+        [
+          "normal",
+          "353/7",
+          "0",
+          "0",
+          "10",
+          "0",
+          "0",
+          "5/14",
+          "5/14"
+        ]
+      ],
+      "loss": "2395/98",
+      "paid_spare": "0",
+      "strict_excess": 0
+    },
+    "excess": {
+      "cost": "106",
+      "events": [],
+      "loss": "25/7",
+      "paid_spare": "0",
+      "strict_excess": 1
+    },
+    "forward": {
+      "cost": "56",
+      "events": [
+        [
+          "normal",
+          "8",
+          "4",
+          "3",
+          "1",
+          "2",
+          "5/14",
+          "23/14",
+          "0"
+        ]
+      ],
+      "loss": "83/14",
+      "paid_spare": "5/14",
+      "strict_excess": 0
+    },
+    "kept": {
+      "cost": "113572331/35000",
+      "events": [
+        [
+          "delay",
+          "66",
+          "94/7",
+          "27",
+          "10",
+          "0",
+          "3/14",
+          "5/14",
+          "434909/35000",
+          "0"
+        ]
+      ],
+      "loss": "656021/28000",
+      "paid_spare": "0",
+      "strict_excess": 0
+    },
+    "kept_live": {
+      "cost": "294742759/70000",
+      "events": [
+        [
+          "delay",
+          "73",
+          "94/7",
+          "269/10",
+          "10",
+          "1/10",
+          "4/35",
+          "11/28",
+          "883769/70000",
+          "33/500"
+        ]
+      ],
+      "loss": "326341/14000",
+      "paid_spare": "0",
+      "strict_excess": 0
+    },
+    "normal": {
+      "cost": "56",
+      "events": [
+        [
+          "normal",
+          "8",
+          "4",
+          "5/2",
+          "1",
+          "5/2",
+          "5/14",
+          "8/7",
+          "0"
+        ]
+      ],
+      "loss": "38/7",
+      "paid_spare": "5/14",
+      "strict_excess": 0
+    },
+    "promoted": {
+      "cost": "22770609/7000",
+      "events": [
+        [
+          "delay",
+          "66",
+          "94/7",
+          "27",
+          "10",
+          "0",
+          "3/14",
+          "5/14",
+          "434909/35000",
+          "0"
+        ]
+      ],
+      "loss": "3877417/140000",
+      "paid_spare": "0",
+      "strict_excess": 0
+    },
+    "promoted_live": {
+      "cost": "74003341/17500",
+      "events": [
+        [
+          "delay",
+          "73",
+          "94/7",
+          "269/10",
+          "10",
+          "1/10",
+          "4/35",
+          "11/28",
+          "883769/70000",
+          "33/500"
+        ]
+      ],
+      "loss": "245197/8750",
+      "paid_spare": "0",
+      "strict_excess": 0
+    }
+  },
+  "lsm": {
+    "exact_cover": 128,
+    "gets": 10208,
+    "steps": 3985,
+    "traces": 365
+  },
+  "sigma": "5/14"
+}
