@@ -1,0 +1,119 @@
+{
+  "decreasing": {
+    "archived": 1097,
+    "columns": 108709,
+    "defer": 23,
+    "edge": 1724,
+    "events": 11839,
+    "exact_cover": 401,
+    "fired_defer": 8,
+    "fired_edge": 555,
+    "fired_gap": 838,
+    "fired_solo": 2619,
+    "fired_spare": 41,
+    "forward": 91,
+    "forward_live": 30,
+    "forward_paid": 61,
+    "gap": 2820,
+    "multi_stage": 1686,
+    "normal_paid": 70,
+    "park": 743,
+    "park_early": 158,
+    "partial": 2578,
+    "physical_packs": 1729,
+    "positive": 15317,
+    "prefixes": 15974,
+    "rescan": 148,
+    "solo": 6083,
+    "spare": 138,
+    "spare_released": 26,
+    "strict_excess": 55,
+    "swallowed_defer": 7,
+    "swallowed_edge": 658,
+    "swallowed_gap": 1030,
+    "swallowed_solo": 2997,
+    "swallowed_spare": 48,
+    "tie_admitted": 5,
+    "traces": 1498
+  },
+  "examples": {
+    "chain": {
+      "cost": "143",
+      "events": [
+        [
+          "forward",
+          "43/2+1/2*sqrt(3)",
+          "31/2-1/2*sqrt(3)",
+          "16",
+          "1",
+          "0",
+          "0",
+          "1"
+        ],
+        [
+          "forward",
+          "31",
+          "6",
+          "19/2-1/2*sqrt(3)",
+          "1/2+1/2*sqrt(3)",
+          "0",
+          "0",
+          "1/2+1/2*sqrt(3)"
+        ]
+      ],
+      "loss": "3/2+1/2*sqrt(3)",
+      "paid_spare": "0",
+      "strict_excess": 0
+    },
+    "excess": {
+      "cost": "106",
+      "events": [],
+      "loss": "-5+5*sqrt(3)",
+      "paid_spare": "0",
+      "strict_excess": 1
+    },
+    "forward": {
+      "cost": "48",
+      "events": [
+        [
+          "forward",
+          "8",
+          "4",
+          "3",
+          "1",
+          "2",
+          "-1/2+1/2*sqrt(3)",
+          "1"
+        ]
+      ],
+      "loss": "-7/2+9/2*sqrt(3)",
+      "paid_spare": "-1/2+1/2*sqrt(3)",
+      "strict_excess": 0
+    },
+    "normal": {
+      "cost": "56",
+      "events": [
+        [
+          "normal",
+          "8",
+          "4",
+          "5/2",
+          "1",
+          "5/2",
+          "-1/2+1/2*sqrt(3)",
+          "2-1/2*sqrt(3)"
+        ]
+      ],
+      "loss": "-4+11/2*sqrt(3)",
+      "paid_spare": "-1/2+1/2*sqrt(3)",
+      "strict_excess": 0
+    }
+  },
+  "lsm": {
+    "exact_cover": 128,
+    "gets": 10208,
+    "steps": 3985,
+    "traces": 365
+  },
+  "sigma": "-1/2+1/2*sqrt(3)"
+}

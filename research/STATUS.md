@@ -8,7 +8,8 @@
 |---|---|---|
 | **PROVED · Lean** | 定义 1.1 的一般覆盖，任意非负实数固定权，有前缀因果的确定性 3 竞争算法。允许空批重建。无加法项 | [阈值证明](BALANCE.md)、[数学定理](../real/MeterExact.lean)、[可执行版本](../real/MeterStream.lean) |
 | **PROVED · Lean** | 固定有理权可只在到达时读取一次精确值并达到 3。仅在出生时给一次有限精度近似有另一条 $3+3/d$ 上界。允许重复精化时达到 3 | [接口对照](THREE.md)、[有理数程序](../real/FractionThree.lean) |
-| **PROVED · 手证** | 精确的逐版本非增权、论文 LSM 及仅覆盖当前头的对手，确定性上界 $(5+\sqrt5)/2$ | [转交规则](../scheduling/relay.md)、[有限精度延伸](../scheduling/measured_relay.md)、[有理数核验](../scheduling/check_relay.py) |
+| **PROVED · 手证** | 逐版本非增权、论文 LSM 及仅覆盖当前头的对手，确定性上界 $(5+\sqrt3)/2$，兼容逐帧提高精度的整数观测 | [预留读取费](../scheduling/cushion.md) · [精确算术测试](../scheduling/check_cushion.py) · [观测误差复核](../scheduling/check_measured_cushion.py) |
+| **PROVED · 手证** | 上述模型早期算法的确定性上界 $(5+\sqrt5)/2$ | [转交规则](../scheduling/relay.md)、[有限精度延伸](../scheduling/measured_relay.md)、[有理数核验](../scheduling/check_relay.py) |
 | **PROVED · Lean** | 逐版本非负非增权、定义 1.2 的文件内去重 LSM 均有 $2+\sqrt3$ 上界。每次只给当前的有限精度近似即可 | [动态定价](BALANCE.md)、[实数及前缀因果](../real/MeterExact.lean) |
 | **PROVED · Lean** | 允许对手只覆盖全局当前版本、保留或抛弃过时行，同样达到 $2+\sqrt3$。删除与过期只保留必要标记，不能让旧值复活 | [比较路径](PHYSICAL.md)、[当前头](../real/MeterDisk.lean) |
 | **PROVED · 手证** | 确定性最优比严格超过 1.7754，每轮最多四次到达、总计至多 97 次正权插入就够。每个随机算法都存在预先固定的有限输入，使期望比严格大于 1.255。均允许任意覆盖和空步重建 | [确定性](../scheduling/burst_lower.md)、[随机化与有理证书](../scheduling/hazard_lower.md) |
@@ -20,7 +21,7 @@
 | **PROVED · 手证** | 固定权 Min-Sum，每轮限制为一、二或三批时，每个固定有限正批重比均严格改善最优比，无需预知权比 | [显式差距](FINITE_SPREAD.md)，不限到达的情况仍未定 |
 | **PROVED · 手证** | General 确定性最优比严格超过 1.8012。可取每批至多两条新记录且报价包含单调，或已出现集合报价恒定且每键至多两版 | [联合折扣及独立有理证书](../scheduling/discount_lower.md) · [恒定价表](../scheduling/discount_static.md)。都使用跨键联合折扣，未计入 LSM |
 | **PROVED · 手证** | LSM 和 General 的确定性最优比均严格超过 1.79214。最多 421 个非空批，每键至多两个版本。放宽批数有[严格超过 1.7925 的下界](../scheduling/branch_lower.md) | [覆盖对手与有理证书](../scheduling/carry_lower.md)。用到覆盖，未将这个改进计入固定权 |
-| **OPEN** | 一般固定权的最小确定性竞争比位于 $(1.7754,3]$。LSM 在精确报价下目前上界为 $(5+\sqrt5)/2$。随机化能否改善最好的确定性常数也未定 | 下界可选无重复键且不过期。调参最小化某组证明系数不能推出所有算法的最优性 |
+| **OPEN** | 一般固定权的最小确定性竞争比位于 $(1.7754,3]$。LSM 在精确报价下目前上界为 $(5+\sqrt3)/2$。随机化能否改善最好的确定性常数也未定 | 下界可选无重复键且不过期。调参最小化某组证明系数不能推出所有算法的最优性 |
 
 ## 硬容量，仅计建造，预先固定输入
 
