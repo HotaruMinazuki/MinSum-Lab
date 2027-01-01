@@ -1,0 +1,114 @@
+{
+  "bounds": [
+    {
+      "table": "four",
+      "target": "1.28",
+      "batches": 33,
+      "round_cap": 7,
+      "scale": 100000,
+      "cutoff": 24,
+      "online_1e9": 5571397214,
+      "offline_1e9": 4331465077,
+      "volume_1e9": 2477956371,
+      "normalized_gap_1e9": 2568280
+    },
+    {
+      "table": "four",
+      "target": "1.285",
+      "batches": 112,
+      "round_cap": 10,
+      "scale": 1000000,
+      "cutoff": 24,
+      "online_1e9": 5634916971,
+      "offline_1e9": 4379577664,
+      "volume_1e9": 2509716250,
+      "normalized_gap_1e9": 5160609
+    },
+    {
+      "table": "four",
+      "target": "1.286",
+      "batches": 256,
+      "round_cap": 13,
+      "scale": 1000000,
+      "cutoff": 24,
+      "online_1e9": 5644833685,
+      "offline_1e9": 4387089008,
+      "volume_1e9": 2514674606,
+      "normalized_gap_1e9": 5532991
+    },
+    {
+      "table": "four",
+      "target": "1.2865",
+      "batches": 850,
+      "round_cap": 17,
+      "scale": 2000000,
+      "cutoff": 24,
+      "online_1e9": 5646514078,
+      "offline_1e9": 4388361810,
+      "volume_1e9": 2515514803,
+      "normalized_gap_1e9": 3583646
+    },
+    {
+      "table": "four",
+      "target": "1.2867",
+      "batches": 60000,
+      "round_cap": 32,
+      "scale": 100000000,
+      "cutoff": 32,
+      "online_1e9": 5646668290,
+      "offline_1e9": 4388478617,
+      "volume_1e9": 2515591909,
+      "normalized_gap_1e9": 15032682
+    },
+    {
+      "table": "two",
+      "target": "1.28",
+      "batches": 38,
+      "round_cap": 7,
+      "scale": 100000,
+      "cutoff": 20,
+      "online_1e9": 5855955995,
+      "offline_1e9": 4555785222,
+      "volume_1e9": 2607977998,
+      "normalized_gap_1e9": 9265971
+    },
+    {
+      "table": "two",
+      "target": "1.285",
+      "batches": 200,
+      "round_cap": 13,
+      "scale": 1000000,
+      "cutoff": 24,
+      "online_1e9": 5957786614,
+      "offline_1e9": 4633105998,
+      "volume_1e9": 2658893308,
+      "normalized_gap_1e9": 12070674
+    },
+    {
+      "table": "two",
+      "target": "1.2859",
+      "batches": 6000,
+      "round_cap": 20,
+      "scale": 2000000,
+      "cutoff": 24,
+      "online_1e9": 5961057129,
+      "offline_1e9": 4635589325,
+      "volume_1e9": 2660528565,
+      "normalized_gap_1e9": 32375222
+    },
+    {
+      "table": "half",
+      "target": "1.28",
+      "batches": 52,
+      "round_cap": 8,
+      "scale": 100000,
+      "cutoff": 20,
+      "online_1e9": 4990237273,
+      "offline_1e9": 3887172879,
+      "volume_1e9": 2245118637,
+      "normalized_gap_1e9": 3595385
+    }
+  ],
+  "projection_classes": 8,
+  "projection_checks": 207034
+}
