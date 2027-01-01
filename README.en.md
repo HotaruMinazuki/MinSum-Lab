@@ -6,6 +6,8 @@
 
 **PROVED in Lean 4.19.0.** For the unrestricted fixed-weight Min-Sum Dynamization problem of [Mathieu, Rajaraman, Young and Yousefi](https://www.cs.ucr.edu/~neal/publication/Mathieu24Competitive.pdf#page=4), this repository gives a deterministic online algorithm with cost at most **3 OPT** on every finite prefix. It starts empty and has no additive term. This addresses the constant-competitiveness question in [Section 5.1](https://www.cs.ucr.edu/~neal/publication/Mathieu24Competitive.pdf#page=23). Optimal constants and priority remain unsettled. The work has not undergone external peer review.
 
+[RocksDB file picking](picking/README.md) is a separate question. The stable-range model gives an exact deterministic guarantee, an exact randomized value for a single conflict set, and a flow-based offline solver for equal-size slots. In eight controlled, fully drained RocksDB traces the online rule wrote fewer bytes than the default in four, tied in two and wrote more in two. No universal speedup is claimed.
+
 ## Scope
 
 At step $t$ an arbitrary finite batch of fresh IDs arrives. Maintain a family of immutable subsets whose union is exactly the set of IDs seen so far. Pay the weight of every newly displayed set relative to the preceding family, plus one per displayed set. The offline comparator can split, overlap, retain redundant copies, build multiple sets at once, and rebuild on empty batches. The input may have zero weights and arbitrarily long read-only tails.
