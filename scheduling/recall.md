@@ -412,8 +412,8 @@ $$
 $$
 由 $\rho\ge q\ge kv+hc-z-w$，
 $$
- N-\sigma p\le 2bv-(\sigma+2b)w-(h+\sigma)c+2z
- < -\sigma w+(2b\mu/k-k)c\le0 ,
+ N-\sigma p\le 2bv-(\sigma+b)w-(h+\sigma)c+2z
+ < -(\sigma-b)w+(2b\mu/k-k)c\le0 ,
 $$
 矛盾。若第二种留件两项均失败，则 $u>0$ 强制 $c>0$，本次已经实发了正量。无新损失时仍可能发生第二项转交，需单独计数。
 

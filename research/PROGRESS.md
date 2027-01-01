@@ -7,7 +7,7 @@
 | 研究问题 | 已有证明或实验 | 部分完成与待解 |
 |---|---|---|
 | OPEN 1　一般 Min-Sum | ✅ [常数存在，确定性 3 倍](BALANCE.md)　✅ [有限精度实现和 Lean](../real/MeterStream.lean) | ⬜ 最小确定性比在 [$(1.7906,3]$](../scheduling/fixed_prefix.md) 内。[两批](../scheduling/two_arrivals.md)、[三批](../scheduling/three_prices.md)已有精确值，[四批下界](../scheduling/burst_lower.md)又严格更高 |
-| OPEN 2　LSM | ✅ [覆盖、删除、过期降价](PHYSICAL.md)　✅ [精确或逐帧整数报价，$3.271$ 手证](../scheduling/recall.md)　✅ [有限精度，$2+\sqrt3$ 倍 Lean](../real/MeterDisk.lean) | ⬜ 最佳常数未知。当前墓碑仍要保存，旧值不能复活 |
+| OPEN 2　LSM | ✅ [覆盖、删除、过期降价](PHYSICAL.md)　✅ [精确或逐帧整数报价，$3.27$ 手证](../scheduling/couple.md)　✅ [有限精度，$2+\sqrt3$ 倍 Lean](../real/MeterDisk.lean) | ⬜ 最佳常数未知。当前墓碑仍要保存，旧值不能复活 |
 | OPEN 3　限制合并 | ✅ [禁止纯读重组的对数损失](../bounds/README.md)　✅ [限扇入的紧阶](LIMITS.md)　✅ [最轻优先上界](../decline/lightest/PROOF.md)　✅ [有界批重的增量搬运紧阶](INCREMENTAL.md) | 🟨 [部分移交的离线求解](OWNERS.md)已实现。[动态范围深度对全扫描的紧阶](RANGE_DEPTH.md)已得。点查询与一般部分移交的完整在线差距仍开放 |
 | OPEN 4　可实现性 | ✅ [标准整块计费，含输入 7 倍](FILE_COUNT.md)　✅ [每键一项和空间回收](PAGED.md)　✅ [三种成熟引擎实测](../evaluation/RESULTS.md)　✅ [覆盖写的限速调度与线性空间](BUCKETS.md) | 🟨 单行写最坏搬运已达紧阶。多行更新、低 CPU、低尾延迟和生产环境优势仍需研究 |
 | 后续　外存动态最优性 | ✅ [允许按未来顺序重排的下界](LAYOUT.md)　✅ [按阶段核对排序 I/O](../layout/README.md) | ⬜ 指定缓冲树及路由限制下，仍须另做比较 |

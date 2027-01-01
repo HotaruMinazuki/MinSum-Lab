@@ -61,7 +61,7 @@ python -B scheduling/check_measured_relay.py
 
 [有限精度转交](scheduling/measured_relay.md)检查每步整数观测的两个极端和离线最优费用。[转交手证](scheduling/relay.md)配套程序会重算降权前缀、比较列、重叠覆盖最优值、连续转交轨迹和 LSM 查询，并与 [relay.json](scheduling/relay.json) 对照。这个命令不调用 Lean，独立于历史核验。
 
-[两件择一](scheduling/dual_owner.md)、[三次试算](scheduling/three_scans.md)、[退回预留](scheduling/reclaim.md)、[联合转交](scheduling/joint_seed.md)、[预留余额](scheduling/pledge.md)、[留件结算](scheduling/sidepay.md)和[允许再试](scheduling/recall.md)用以下命令核对常数、分支和整数询价。最后一项对照[长轨迹的精确离线费用](scheduling/scan_opt.md)与七套在线算法，覆盖 823 个前缀。
+[两件择一](scheduling/dual_owner.md)、[三次试算](scheduling/three_scans.md)、[退回预留](scheduling/reclaim.md)、[联合转交](scheduling/joint_seed.md)、[预留余额](scheduling/pledge.md)、[留件结算](scheduling/sidepay.md)、[允许再试](scheduling/recall.md)和[两件联合结算](scheduling/couple.md)用以下命令核对常数、分支和整数询价。最后一项对照[长轨迹的精确离线费用](scheduling/scan_opt.md)与八套在线算法，覆盖 823 个前缀。联合转交的两项人工状态检查单列，未主张它们能够由空流到达。
 
 ~~~sh
 python -B scheduling/check_dual_owner.py
@@ -78,6 +78,9 @@ python -B scheduling/check_sidepay.py
 python -B scheduling/check_measured_sidepay.py
 python -B scheduling/check_recall.py
 python -B scheduling/check_measured_recall.py
+python -B scheduling/check_couple.py
+python -B scheduling/check_measured_couple.py
+python -B scheduling/check_couple_transition.py
 python -B -m scheduling.prelude_check
 python -B -m scheduling.prefix_price_check
 python -B -m scheduling.fixed_prefix_check
