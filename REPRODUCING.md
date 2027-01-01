@@ -279,6 +279,7 @@ python -B -m sim.check_biased
 python -B -m sim.check_equal_wait
 python -B -m sim.check_reductions
 python -B -m sim.check_action_game
+python -B -m sim.check_batch_atoms
 ~~~
 
 分别核对 [17/11 的六种停机分支](research/EQUAL_WAIT.md)、[输入化简](research/NORMAL_FORMS.md)和[批重比递推](research/SPREAD.md)。两个入口也包含在 `--hard` 中。保留断言，省略 `--save` 即对照存档。

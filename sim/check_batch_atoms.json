@@ -1,0 +1,12 @@
+{
+  "price_slices": 2145,
+  "group_updates": 18708,
+  "removed_files": 4946,
+  "small_groups": 3118,
+  "orphan_events": 10128,
+  "sample_updates": 18432,
+  "binomial_terms": 2520,
+  "death_schedules": 36,
+  "secret_samples": 9216,
+  "budgets": 16
+}
