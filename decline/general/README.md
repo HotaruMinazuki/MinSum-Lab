@@ -2,6 +2,8 @@
 
 [只撤销后缀的 LSM 归约](STACK_TAGS.md)适用于确定性和随机算法。执行 `python -B -m decline.general.check_stack_tags` 复查在线输出、离线比较和区间询价。
 
+[沿用原池文件](LAZY.md)让新暂存包先依靠已有覆盖，仅在必要时写额外文件。上界小于 9.51988。执行 `python -B -m decline.general.check_lazy` 和 `python -B -m decline.general.audit_lazy 2800` 复核。
+
 [合入边界件](ABSORB.md)把上界降到 10.1016 以下。使用 `from decline.general.absorb import Absorb, AbsorbIntervals`。执行 `python -B -m decline.general.check_absorb` 核对边界和接管情况。
 
 [按未完成量扫描](RESERVE.md)给出确定性竞争比小于 10.20 的手证。`from decline.general.reserve import Reserve, ReserveIntervals` 可导入两个版本。执行 `python -B -m decline.general.check_reserve` 核对预留额和比较路径。
@@ -14,6 +16,7 @@
 
 | 方案 | 询价保证 | 竞争比上界 |
 | --- | --- | --- |
+| [LazyIntervals 和 LazyMeasured](LAZY.md) | 累计 $O(m\log(m+1))$，精确或绝对误差至多 $2^{-17}$，空批零次 | $<9.51988$ |
 | [MeasuredIntervals](MEASURED.md) | 累计 $O(m\log(m+1))$，绝对误差至多 $2^{-17}$，空批零次，无已付价反馈 | $<10.1016$ |
 | [AbsorbIntervals](ABSORB.md) | 累计 $O(m\log(m+1))$，仅精确报价，空批零次，无已付价反馈 | $<10.1016$ |
 | [ReserveIntervals](RESERVE.md) | 累计 $O(m\log(m+1))$，仅精确报价，空批零次，无已付价反馈 | $<10.20$ |
