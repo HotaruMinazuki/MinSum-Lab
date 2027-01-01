@@ -1,0 +1,11 @@
+{
+  "target": "12779/10000",
+  "rounds": 262144,
+  "weight_scale": 100000000000,
+  "cutoff": 40,
+  "online_lower_trillionths": 4739838563743,
+  "offline_upper_trillionths": 3709082536009,
+  "ratio_lower_billionths": 1277900536,
+  "normalized_gap_lower_millionths": 243959,
+  "cover_checks": 82543
+}

@@ -13,6 +13,7 @@
 | **PROVED · 手证** | 上述模型早期算法的确定性上界 $(5+\sqrt5)/2$ | [转交规则](../scheduling/relay.md)、[有限精度延伸](../scheduling/measured_relay.md)、[有理数核验](../scheduling/check_relay.py) |
 | **PROVED · Lean** | 逐版本非负非增权、定义 1.2 的文件内去重 LSM 均有 $2+\sqrt3$ 上界。每次只给当前的有限精度近似即可 | [动态定价](BALANCE.md)、[实数及前缀因果](../real/MeterExact.lean) |
 | **PROVED · Lean** | 允许对手只覆盖全局当前版本、保留或抛弃过时行，同样达到 $2+\sqrt3$。删除与过期只保留必要标记，不能让旧值复活 | [比较路径](PHYSICAL.md)、[当前头](../real/MeterDisk.lean) |
+| **PROVED · 手证与有理核算** | 固定加性权确定性最优比严格超过 1.7906。至多 270,075 次单记录插入，永不降价 | [27 行归纳](../scheduling/fixed_prefix.md) |
 | **PROVED · 手证** | 确定性最优比严格超过 1.7754，每轮最多四次到达、总计至多 97 次正权插入就够。每个随机算法都存在预先固定的有限输入，使期望比严格大于 1.2647。均允许任意覆盖和空步重建 | [确定性](../scheduling/burst_lower.md)、[随机化与两组有理证书](../scheduling/frontier_lower.md) |
 | **PROVED · 手证和有理线性计算** | 任意批重、每次在线全并前至多三批，最优确定性比为四次方程给出的 $1.753269722\ldots$。允许第四批会再次严格提高 | [三批精确值](../scheduling/three_prices.md)，上界的四组区域使用 Z3，未做 Lean 形式化 |
 | **PROVED · 手证** | 固定权 Min-Sum，若每次在线全并前至多有两个非空到达，确定性最优比恰为 $1+1/\sqrt2$ | [受限对手](../scheduling/two_arrivals.md)，输入许可取决于在线输出 |
@@ -21,10 +22,11 @@
 | **PROVED · 手证与有理证书** | 等重时第四批严格提高确定性最优比。每轮最多六批、至多十二次等重插入就能排除 1.6503 | [分支证书](EQUAL_BURSTS.md) |
 | **PROVED · 手证** | LSM 和 General 求最优值可限整数价格。随机 General 只需整数单调且单元素恒为 1，随机 LSM 只需二值初价、有理墓碑费 | [等价输入与有限博弈](NORMAL_FORMS.md) |
 | **PROVED · 手证** | 固定权 Min-Sum，每轮限制为一、二或三批时，每个固定有限正批重比均严格改善最优比，无需预知权比 | [显式差距](FINITE_SPREAD.md)，不限到达的情况仍未定 |
-| **PROVED · 手证与代数核算** | LSM 的确定性最优比严格超过 1.80409，限定追加方式的单锚博弈的精确值 1.792511658875336… 更小 | [分日插入](../scheduling/prelude.md) · [保留幸存键](../scheduling/persistent.md) · [单锚博弈和七次方程](../scheduling/gate_lower.md) |
-| **PROVED · 手证** | General 确定性最优比严格超过 1.809832。可取每批至多三条新记录且报价包含单调，或已出现集合报价恒定且每键至多两版 | [分日插入与折扣](../scheduling/prelude.md) · [幸存的折扣键](../scheduling/surviving_discount.md) · [按时机调整的折扣](../scheduling/branch_discount.md) · [联合折扣及独立有理证书](../scheduling/discount_lower.md) · [恒定价表](../scheduling/discount_static.md)。都使用跨键联合折扣，未计入 LSM |
+| **PROVED · 手证与代数核算** | LSM 的确定性最优比严格超过 1.80409，限定追加方式的单锚博弈的精确值 1.792511658875336… 更小 | [五种正批重超过 1.8](../scheduling/compact_prefix.md) · [分日插入](../scheduling/prelude.md) · [保留幸存键](../scheduling/persistent.md) · [单锚博弈和七次方程](../scheduling/gate_lower.md) |
+| **PROVED · 手证与有理核算** | LSM 与 General 在事先固定的输入上，随机期望比严格超过 1.2779。每键至多两版，限两种正权时也严格超过 1.27759 | [每轮至多两批](../scheduling/anchor_lower.md) · [两种正权](../scheduling/binary_anchor_lower.md) · [四种正权](../scheduling/asymmetric_anchor_lower.md) |
+| **PROVED · 手证** | General 确定性最优比严格超过 1.81595。可取每批至多三条新记录且报价包含单调，或已出现集合报价恒定且每键至多两版 | [逐键计算](../scheduling/prefix_price.md) · [单记录仍超过 1.81](../scheduling/single_prefix.md) · [分日插入与折扣](../scheduling/prelude.md) · [幸存的折扣键](../scheduling/surviving_discount.md) · [按时机调整的折扣](../scheduling/branch_discount.md) · [联合折扣及独立有理证书](../scheduling/discount_lower.md) · [恒定价表](../scheduling/discount_static.md)。都使用跨键联合折扣，未计入 LSM |
 | **PROVED · 手证** | LSM 和 General 的确定性最优比均严格超过 1.79214。最多 421 个非空批，每键至多两个版本。放宽批数有[严格超过 1.7925 的下界](../scheduling/branch_lower.md) | [覆盖对手与有理证书](../scheduling/carry_lower.md)。用到覆盖，未将这个改进计入固定权 |
-| **OPEN** | 一般固定权的最小确定性竞争比位于 $(1.7754,3]$。LSM 在精确报价和逐帧整数观测下目前上界为 $3.28$。随机化能否改善最好的确定性常数也未定 | 下界可选无重复键且不过期。调参最小化某组证明系数不能推出所有算法的最优性 |
+| **OPEN** | 一般固定权的最小确定性竞争比位于 $(1.7906,3]$。LSM 在精确报价和逐帧整数观测下目前上界为 $3.28$。随机化能否改善最好的确定性常数也未定 | 下界可选无重复键且不过期。调参最小化某组证明系数不能推出所有算法的最优性 |
 
 ## 硬容量，仅计建造，预先固定输入
 
