@@ -8,6 +8,8 @@ from pathlib import Path
 
 
 def exp_minus(x):
+    assert isinstance(x, (F, int))
+    x = F(x)
     assert 0 <= x <= 2
     lo = sum((-x) ** k / factorial(k) for k in range(20))
     hi = lo + x**20 / factorial(20)
@@ -68,6 +70,7 @@ def bounds():
     VB = d + LB1 + MBh + MB1 + QC1 * (1 + LC + MC1 + 2 * MCh)
     U = d + LA0 + 1 + QB0 * UB
     V = d + LA1 + MA + QB1 * VB
+    assert isinstance(U, F) and isinstance(V, F)
     assert U > F(1277592149, 10**9) * V
     M, N, R = 65536, 10**10, 32
     C = F(127759, 100000)

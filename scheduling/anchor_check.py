@@ -7,6 +7,8 @@ from pathlib import Path
 
 
 def exp_minus(t):
+    assert isinstance(t, (F, int))
+    t = F(t)
     # Taylor remainder has the sign of the next term on [0,+infinity).
     assert 0 <= t <= 1
     lo = sum((-t) ** k / factorial(k) for k in range(16))
@@ -38,6 +40,7 @@ def bounds():
 
     online = w + 1 + avg_lo + prob_lo * (v + 2)
     offline = w + avg_hi + rent_hi + prob_hi * (v + 1 + second_hi(w) + second_hi(1))
+    assert isinstance(online, F) and isinstance(offline, F)
     assert online > F(38247222, 10**7)
     assert offline < F(29990211, 10**7)
     assert online > F(12753235, 10**7) * offline
