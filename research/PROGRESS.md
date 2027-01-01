@@ -1,6 +1,6 @@
 # 四个原题与后续外存目标
 
-[论文 §5.1 九问](SECTION_51.md) · [中文首页](../README.md) · [英文首页](../README.en.md) · [结论与反例](STATUS.md) · [复核指南](../REPRODUCING.md)
+[论文 §5.1 九问](SECTION_51.md) · [Open 7 区间和精确子问题](OPEN7.md) · [中文首页](../README.md) · [英文首页](../README.en.md) · [结论与反例](STATUS.md) · [复核指南](../REPRODUCING.md)
 
 **目标 A 已达到。** 对一般 Min-Sum，给出了确定性常数竞争算法、可执行实现及 Lean 证明。一般最优常数、所有工程约束和跨设备性能仍需分别判断。以下只标可核验的里程碑，不用百分比估计开放问题的剩余难度。
 

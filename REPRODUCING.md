@@ -93,6 +93,7 @@ python -B -m scheduling.asymmetric_anchor_check
 python -B -m scheduling.delayed_anchor_check
 python -B -m scheduling.rolling_anchor_check
 python -B -m scheduling.hidden_subset_check
+python -B -m scheduling.check_two_total
 python -B scheduling/branch_discount_check.py
 python -B -m scheduling.persistent_check
 python -B -m scheduling.surviving_discount_check

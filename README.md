@@ -2,7 +2,7 @@
 
 **[HotaruMinazuki](https://github.com/HotaruMinazuki)** · [研究快照 v2.0.0](https://github.com/HotaruMinazuki/MinSum-Lab/releases/tag/v2.0.0) · [首个核验版本 v1.0.0](https://github.com/HotaruMinazuki/MinSum-Lab/releases/tag/v1.0.0) · [引用与权利声明](NOTICE.md) · [CITATION.cff](CITATION.cff)
 
-[原论文九问逐项对照](research/SECTION_51.md) · [项目四项任务](research/PROGRESS.md) · [English guide](README.en.md) · [主证明](research/BALANCE.md) · [结论与边界](research/STATUS.md) · [Lean 复核](formal/README.md) · [运行指南](REPRODUCING.md) · [KV 实测](evaluation/RESULTS.md) · [RocksDB 选文件](picking/README.md)
+[原论文九问逐项对照](research/SECTION_51.md) · [Open 7 最优比](research/OPEN7.md) · [项目四项任务](research/PROGRESS.md) · [English guide](README.en.md) · [主证明](research/BALANCE.md) · [结论与边界](research/STATUS.md) · [Lean 复核](formal/README.md) · [运行指南](REPRODUCING.md) · [KV 实测](evaluation/RESULTS.md) · [RocksDB 选文件](picking/README.md)
 
 **在线算法不预知终点，仍能在每个前缀取得常数竞争比。** 对 [Mathieu、Rajaraman、Young、Yousefi 定义 1.1](https://www.cs.ucr.edu/~neal/publication/Mathieu24Competitive.pdf#page=4) 的一般 Min-Sum Dynamization，这里给出一个确定性算法和 Lean 4 证明。固定权时
 
