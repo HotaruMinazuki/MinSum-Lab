@@ -67,6 +67,9 @@ python -B scheduling/check_three_scans.py
 python -B scheduling/check_measured_three_scans.py
 python -B scheduling/check_reclaim.py
 python -B scheduling/check_measured_reclaim.py
+python -B scheduling/check_joint_seed.py
+python -B scheduling/check_measured_joint_seed.py
+python -B scheduling/branch_discount_check.py
 python -B scheduling/check_scan_opt.py
 ~~~
 
