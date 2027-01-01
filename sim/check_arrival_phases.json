@@ -1,0 +1,13 @@
+{
+  "tight_rate_endpoints": 44,
+  "single_prefixes": 46020,
+  "new_batches": 1032,
+  "raised": 34,
+  "triple": 3,
+  "circle_intervals": 4459,
+  "all_cover_prefixes": 2352,
+  "weighted_episodes": 1032,
+  "capped_traces": 336,
+  "four_record_prefixes": 28,
+  "streaming_frames": 6000
+}
