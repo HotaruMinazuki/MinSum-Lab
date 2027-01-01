@@ -1,0 +1,77 @@
+{
+  "cases": [
+    {
+      "width": 6,
+      "rounds": 25,
+      "factor": "1",
+      "strict": "13/10",
+      "nonempty_at_most": 51,
+      "subsets": 20,
+      "gross_floor_1e12": 12981444829,
+      "total_gap_floor_1e12": 24275820742
+    },
+    {
+      "width": 8,
+      "rounds": 240,
+      "factor": "1",
+      "strict": "131/100",
+      "nonempty_at_most": 481,
+      "subsets": 70,
+      "gross_floor_1e12": 1393500421,
+      "total_gap_floor_1e12": 24188550139
+    },
+    {
+      "width": 18,
+      "rounds": 3000,
+      "factor": "1",
+      "strict": "13127/10000",
+      "nonempty_at_most": 6001,
+      "subsets": 48620,
+      "gross_floor_1e12": 117915288,
+      "total_gap_floor_1e12": 40730815741
+    },
+    {
+      "width": 10,
+      "rounds": 8,
+      "factor": "17/16",
+      "strict": "13/10",
+      "nonempty_at_most": 17,
+      "subsets": 252,
+      "gross_floor_1e12": 32620365269,
+      "total_gap_floor_1e12": 25687003809
+    },
+    {
+      "width": 12,
+      "rounds": 22,
+      "factor": "17/16",
+      "strict": "131/100",
+      "nonempty_at_most": 45,
+      "subsets": 924,
+      "gross_floor_1e12": 7244797978,
+      "total_gap_floor_1e12": 13989472245
+    },
+    {
+      "width": 20,
+      "rounds": 130,
+      "factor": "17/16",
+      "strict": "131289/100000",
+      "nonempty_at_most": 261,
+      "subsets": 184756,
+      "gross_floor_1e12": 16478068,
+      "total_gap_floor_1e12": 384724853479
+    },
+    {
+      "width": 28,
+      "rounds": 220,
+      "factor": "17/16",
+      "strict": "1312897/1000000",
+      "nonempty_at_most": 441,
+      "subsets": 40116600,
+      "gross_floor_1e12": 176677,
+      "total_gap_floor_1e12": 1439643412824
+    }
+  ],
+  "price_pairs": 166432,
+  "projected": 1526,
+  "guesses": 173098
+}

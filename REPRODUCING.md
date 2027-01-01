@@ -28,7 +28,7 @@ python -B -m scheduling.branch_check
 
 [两版覆盖下界](scheduling/overwrite_lower.md)复算 59 行，预期得到 1.7898、1,631 个行不等式、668 个延迟端点和 2,358 条离线见证。结果见[分数摘要](scheduling/overwrite_result.json)。
 
-[固定权序段](scheduling/fixed_prefix.md)复算 27 行共 270 项。[随机覆盖下界](scheduling/delayed_anchor_lower.md)的四种构造分别核对 49,060、128,323、82,543 和 131,593 个投影覆盖条件。各自的整数与分数界写在同名 JSON 中。[轮流替换](scheduling/rolling_anchor_lower.md)另核对九组严格下界与 207,034 个投影覆盖条件，见[有理数复算结果](scheduling/rolling_anchor_check.json)。
+[固定权序段](scheduling/fixed_prefix.md)复算 27 行共 270 项。[随机覆盖下界](scheduling/delayed_anchor_lower.md)的四种构造分别核对 49,060、128,323、82,543 和 131,593 个投影覆盖条件。各自的整数与分数界写在同名 JSON 中。[轮流替换](scheduling/rolling_anchor_lower.md)另核对九组严格下界与 207,034 个投影覆盖条件，见[有理数复算结果](scheduling/rolling_anchor_check.json)。[General 隐藏子集](scheduling/hidden_subset.md)的七组证书及两种价表检查见[分数结果](scheduling/hidden_subset_check.json)。
 
 [连续到达证明](scheduling/burst_lower.md)的两张整数表共 41 行。预期得到 1.75326 和 1.7754，分别最多 51 和 97 次正权插入。检查器只用标准库分数运算，显示小数时才转浮点。
 
@@ -92,6 +92,7 @@ python -B -m scheduling.binary_anchor_check
 python -B -m scheduling.asymmetric_anchor_check
 python -B -m scheduling.delayed_anchor_check
 python -B -m scheduling.rolling_anchor_check
+python -B -m scheduling.hidden_subset_check
 python -B scheduling/branch_discount_check.py
 python -B -m scheduling.persistent_check
 python -B -m scheduling.surviving_discount_check
