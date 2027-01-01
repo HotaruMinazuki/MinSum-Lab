@@ -18,7 +18,7 @@ $$
 | 状态 | 模型及观察条件 | 确定性上界 | 核验入口 |
 |---|---|---:|---|
 | **PROVED · Lean** | 固定权。精确分数到达时只读一次，或对实价重复给出有限精度近似 | 3 | [FractionThree](real/FractionThree.lean)、[MeterExact](real/MeterExact.lean) |
-| **PROVED · 手证** | 逐版本非增权和 LSM，含只覆盖当前头的对手 | $33/10=3.30$ | [为未完成的服务预留余额](scheduling/pledge.md)、[逐帧整数报价](scheduling/check_measured_pledge.py)、[长轨迹精确离线对照](scheduling/scan_opt.md) |
+| **PROVED · 手证** | 逐版本非增权和 LSM，含只覆盖当前头的对手 | $82/25=3.28$ | [把到期留件的存活量和降价分开结算](scheduling/sidepay.md)、[逐帧整数报价](scheduling/check_measured_sidepay.py)、[长轨迹精确离线对照](scheduling/scan_opt.md) |
 | **PROVED · 手证** | 逐版本非增权和 LSM 的早期转交规则 | $(5+\sqrt5)/2$ | [精确价转交](scheduling/relay.md)、[有限精度转交](scheduling/measured_relay.md)、[有理数复核](scheduling/check_relay.py) |
 | **PROVED · Lean** | 逐版本非增权。也适用于文件内按键只计最新版本的论文 LSM | $2+\sqrt{3}$ | [MeterStream](real/MeterStream.lean) |
 | **PROVED · Lean** | 对手只须覆盖全局最新版本。当前墓碑仍需表示，允许过期降价 | $2+\sqrt{3}$ | [MeterDisk](real/MeterDisk.lean) |

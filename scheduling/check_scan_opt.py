@@ -17,6 +17,7 @@ from check_reclaim import renewal
 from reclaim import run as refund
 from joint_seed import run as joint
 from pledge import run as pledge
+from sidepay import run as sidepay
 
 
 def families():
@@ -107,7 +108,7 @@ def audit():
     for name, rows in families():
         n, cancel = shape(rows)
         xs = as_batches(rows, False)
-        candidates = [alg(rows)[1] for alg in (two, three, refund, joint, pledge)]
+        candidates = [alg(rows)[1] for alg in (two, three, refund, joint, pledge, sidepay)]
         cert = []
         for N in range(1, len(rows) + 1):
             opt, witness = optimal(rows, n, cancel, N)
@@ -120,12 +121,13 @@ def audit():
             assert opt <= costs[2] <= Q(133, 40) * opt
             assert opt <= costs[3] <= Q(83, 25) * opt
             assert opt <= costs[4] <= Q(33, 10) * opt
+            assert opt <= costs[5] <= Q(82, 25) * opt
             cert.append((opt, *costs))
         out[name] = dict(
             prefixes=len(cert),
             records=len(rows[-1]),
             finish=[str(x) for x in cert[-1]],
-            worst=[str(max(Q(t[j], t[0]) for t in cert)) for j in (1, 2, 3, 4, 5)],
+            worst=[str(max(Q(t[j], t[0]) for t in cert)) for j in (1, 2, 3, 4, 5, 6)],
         )
     return out
 
@@ -144,5 +146,5 @@ if __name__ == "__main__":
     else:
         assert data == json.loads(path.read_text(encoding="utf8"))
     print("prefixes", sum(t["prefixes"] for t in data.values()))
-    for i in range(5):
+    for i in range(6):
         print(max((Q(t["worst"][i]), name) for name, t in data.items()))
