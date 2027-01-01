@@ -1,0 +1,42 @@
+{
+  "bound": "29600935086569555865051/10000000000000000000000",
+  "counts": {
+    "active_cuts": 1031,
+    "curve_steps": 12372,
+    "history_terms": 4137,
+    "inputs": 1302,
+    "mixed_batches": 24,
+    "overlap_dp": 39,
+    "positive_pairs": 4825,
+    "positive_tail_terms": 873,
+    "shift_intervals": 12449,
+    "strict_curves": 2053,
+    "suffix_inequalities": 9408
+  },
+  "envelopes": {
+    "3": {
+      "m": 2860,
+      "max_m": 9,
+      "max_r": 0,
+      "r": 0
+    },
+    "4": {
+      "m": 2110,
+      "max_m": 9,
+      "max_r": 10,
+      "r": 20528
+    },
+    "5": {
+      "m": 1812,
+      "max_m": 10,
+      "max_r": 11,
+      "r": 20541
+    },
+    "6": {
+      "m": 1575,
+      "max_m": 9,
+      "max_r": 4,
+      "r": 10747
+    }
+  }
+}

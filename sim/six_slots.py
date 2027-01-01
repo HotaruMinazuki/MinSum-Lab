@@ -41,18 +41,19 @@ def cap(j, b, mass, w):
 @dataclass(frozen=True)
 class Curved(HistoryReset):
     k: int
+    charge_limit = staticmethod(cap)
 
     def saving(self, prefix, progress, t, z):
         K = prefix[t]
         w = prefix[t+1]-K
-        budget = cap(self.k, self.birth, K, w)
+        budget = self.charge_limit(self.k, self.birth, K, w)
         # Refined adds q*w back. This adjustment can have either sign.
         if K*(1-z) <= budget:
             return budget-self.growth*w
         b = self.birth-self.growth
 
         def charge(a):
-            return cap(self.k-1, b, K-prefix[a+1], w) if a < t else F(0)
+            return self.charge_limit(self.k-1, b, K-prefix[a+1], w) if a < t else F(0)
 
         last = charge(0)
         intercept = K*z+budget-last

@@ -13,7 +13,7 @@ $$
 $$
 [第 7 节](#explicit)还给出明确范围 **$k\ge128,\ W\le1024$**，不需要用未知的渐近起点。另有[指数范围证明](EXPONENTIAL_SPREAD.md)，给出 $k\ge4096,\ W\le e^{k/512}$。
 
-特别地，每个固定有限 $W$ 都有**最终精确等式**，把[原有界比例上界](BOUNDED_RATIO.md)的误差项降到了零。**没有**给出 $P_k(\infty)=d_k$ 的证明，也没有证明放开权比后一定变大。这里的“充分大”没有覆盖从第七件起的所有容量。与[六件及更小容量](SIX_SLOTS.md)的量词不同。本文不收 Min-Sum 的读取费。
+特别地，每个固定有限 $W$ 都有**最终精确等式**，把[原有界比例上界](BOUNDED_RATIO.md)的误差项降到了零。**没有**给出 $P_k(\infty)=d_k$ 的证明，也没有证明放开权比后一定变大。这里的“充分大”没有覆盖从第八件起的所有容量。与[七件及更小容量](SEVEN_SLOTS.md)的量词不同。本文不收 Min-Sum 的读取费。
 
 下界沿用[等正重且允许零批的构造](EQUAL_POSITIVE.md)。上界用到 [SciDis 稿 §4](https://github.com/OleSpjeldnas/scidis-discoveries/blob/8c189fd0b65ea12c058050cc675c7ad297bac36b/discoveries/randomized-k-component-dynamization-k-over-log-k/paper.md#4-method-construction-and-evidence)的点对、独立平移和递归框架，具体使用本项目[分开计价](K_UPPER.md)、[降序处理与切点势](FOUR_SLOTS.md)及[二项式体积](PASCAL.md)。新步骤是只在每次调用的有限初段用高增长率。后段用极低的增长率和远左端点的额外势降。每个子调用的固定额外费靠重启次数的次线性界向上递推。最外层只切换一次，切换时把整个旧前缀压成根，比较方按最少重写的旧记录移交，从而消去所有加法项。
 

@@ -9,7 +9,7 @@ $$
  d_K&\le P_K(1)\le P_K(W).
  \end{aligned} \tag{1}
 $$
-下界只用每批一条记录，重量为 0 或 1。确定性上界来自 [Mathieu 等定理 3.2](https://www.cs.ucr.edu/~neal/publication/Mathieu24Competitive.pdf#page=16)。$K=1$ 只能逐次全并，$K=2$ 时[随机上界](K_UPPER.md)与 (1) 相等，为 $\exp(1)/(\exp(1)-1)$。$K=3$ 时也有[精确上界](THREE_SLOTS.md) $d_3$。先由[整数分配证明](FOUR_EQUAL.md)得到 $P_4(1)=d_4$，再由[任意批重证明](FOUR_SLOTS.md)得到 $P_4(W)=d_4$，包括 $W=\infty$。[五件证明](FIVE_SLOTS.md)与[六件证明](SIX_SLOTS.md)进一步得到 $P_5(W)=d_5$ 和 $P_6(W)=d_6$。对每个 $K\ge3$，[正批重比切换算法](BOUNDED_RATIO.md)给出
+下界只用每批一条记录，重量为 0 或 1。确定性上界来自 [Mathieu 等定理 3.2](https://www.cs.ucr.edu/~neal/publication/Mathieu24Competitive.pdf#page=16)。$K=1$ 只能逐次全并，$K=2$ 时[随机上界](K_UPPER.md)与 (1) 相等，为 $\exp(1)/(\exp(1)-1)$。$K=3$ 时也有[精确上界](THREE_SLOTS.md) $d_3$。先由[整数分配证明](FOUR_EQUAL.md)得到 $P_4(1)=d_4$，再由[任意批重证明](FOUR_SLOTS.md)得到 $P_4(W)=d_4$，包括 $W=\infty$。[五件证明](FIVE_SLOTS.md)与[六件证明](SIX_SLOTS.md)进一步得到 $P_5(W)=d_5$ 和 $P_6(W)=d_6$。[七件证明](SEVEN_SLOTS.md)得到 $P_7(W)=d_7$，同样包含 $W=\infty$。对每个 $K\ge3$，[正批重比切换算法](BOUNDED_RATIO.md)给出
 $$
  P_K(W)\le \max\{16W,C_K\}+34W/K,\qquad C_K\le d_K+2(K-1)/K^3 .
 $$

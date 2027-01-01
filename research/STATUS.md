@@ -41,7 +41,8 @@
 | **PROVED · 手证** | 固定权四件的最优随机竞争比为 $d_4$。允许零重非空批时，对正批重量比加限制不改变此值 | [四件证明](FOUR_SLOTS.md)、[有限核算](../sim/check_four_slots.py) |
 | **PROVED · 手证** | 固定权五件的最优随机竞争比为 $d_5$，允许零重非空批时也由正批全等重的下界达到 | [五件证明](FIVE_SLOTS.md)、[有理计算](../sim/five_inequalities.py) |
 | **PROVED · 手证** | 固定权六件精确值 $d_6$，包含零重非空批，允许任意重叠离线覆盖 | [六件证明](SIX_SLOTS.md)、[子层区间](../sim/curve_inequalities.py)与[主层区间](../sim/six_inequalities.py) |
-| **OPEN** | 一般 $k\ge7$ 的最优随机竞争比、对逐版本降权和文件内去重的同阶推广 | 模型的容量逐路径保证。期望不针对能观察随机选择后再发输入的对手 |
+| **PROVED · 手证与整数证书** | 固定权七件精确值 $d_7$，不限制正批重量比，保留零重非空批 | [七件证明](SEVEN_SLOTS.md)、[子层证明](SEVEN_ENVELOPES.md)、[整数计算](../sim/seven_certificate/seven_certificate.cpp)与[算法核验](../sim/check_seven_slots.py) |
+| **OPEN** | 一般 $k\ge8$ 的最优随机竞争比、对逐版本降权和文件内去重的同阶推广 | 模型的容量逐路径保证。期望不针对能观察随机选择后再发输入的对手 |
 
 ## 限制改变了什么
 

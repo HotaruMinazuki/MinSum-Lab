@@ -18,9 +18,17 @@ from .three_slots import Refined, ThreeSlots
 
 
 def audit():
-    stats, rng, lv = Counter(), Random(621541), parameters()
+    lv = parameters()
     assert parameters(9)[6].cost < F("2.775654")
     assert lv[6].bound == lv[6].cost < F("2.775654")
+
+    stats = audit_layers(lv, cap, SixSlots)
+    return dict(counts=stats, bound=str(lv[6].cost), curves=curves(), losses=losses())
+
+
+def audit_layers(lv, cap, policy):
+    top = len(lv)-1
+    stats, rng = Counter(), Random(621541)
 
     @lru_cache(None)
     def visit(ws, k):
@@ -86,7 +94,7 @@ def audit():
         assert cost <= lv[k].bound*opt
         return cost, tuple(growth)
 
-    def trial(values, k=6, brute=False):
+    def trial(values, k=top, brute=False):
         ws = tuple(map(F, values))
         visit(ws, k)
         if brute:
@@ -101,7 +109,7 @@ def audit():
     for n in range(1, 7):
         for values in product((0, 1, 37), repeat=n):
             trial(values, brute=n <= 3)
-    for k in range(3, 7):
+    for k in range(3, top+1):
         for _ in range(36):
             trial([rng.choice((0, 1, 1, 4, F(1, 83), 100, 10000))
                    for _ in range(rng.randrange(k+2, k+8))], k)
@@ -110,10 +118,10 @@ def audit():
             trial([v**3, v**2, v**2, v**2, v, v, 1, 1, 1, 1, 0, 0, 0], k)
     for _ in range(24):
         ws = [None, (0, 0), (3, 9), (1, 0, 8), 1, None, 0, 1, 0, 0, 0, 100, 8]
-        assert run(ws, SixSlots(rng)).max_components <= 6
+        assert run(ws, policy(rng)).max_components <= top
         stats["mixed_batches"] += 1
     assert stats["strict_curves"] and stats["positive_tail_terms"] and stats["history_terms"]
-    return dict(counts=dict(stats), bound=str(lv[6].cost), curves=curves(), losses=losses())
+    return dict(stats)
 
 
 if __name__ == "__main__":
