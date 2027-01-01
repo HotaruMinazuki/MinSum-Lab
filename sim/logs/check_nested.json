@@ -1,0 +1,18 @@
+{
+  "discount": {
+    "bridges": 139859,
+    "cuts": 32586,
+    "exhaustive_cases": 4374,
+    "positive_differences": 6362,
+    "seeded_cases": 125
+  },
+  "projection": {
+    "bad_block_counts": 584227,
+    "exhaustive_cases": 61760,
+    "multiframe_samples": 28880,
+    "nonempty_interiors": 400658,
+    "parity_samples": 318017,
+    "seeded_cases": 500,
+    "unsafe_adjacent_samples_without_parity": 74855
+  }
+}

@@ -4,7 +4,7 @@
 
 [后续证明](FINITE_SPREAD.md)得到每轮一至三批时**每个固定有限 $W$** 都有严格改进，并给出正的差距下界。下文的缩放仍可在小权比时给出更强的定量保证。
 
-[等重分支下界](EQUAL_BURSTS.md)进一步给出不限到达时 $r_D(1)>1.6503$。若每轮至多四、五、六批，[动作树上界](EQUAL_TREE.md)分别为 1.75、1.76、1.775，等重及其邻域内均有严格收益。在只付写费的硬容量模型，[指定正批重比的精确等式](LARGE_SPREAD.md)适用于每个固定有限 $W$ 和充分大的 $k$。[扩展证明](EXPONENTIAL_SPREAD.md)给出显式范围 $k\ge4096,\ W\le e^{k/512}$。[临时借槽](SUPEREXPONENTIAL_SPREAD.md)进一步给出渐近范围 $W\le(\ln k)^{k/6}$。[按序号分流](RANK_ROUTING.md)配合[相对重量门槛](RELATIVE_RESTART.md)，把指数从 $k/6$ 扩大到任意固定 $0<c<1$ 的 $ck$。
+[等重分支下界](EQUAL_BURSTS.md)进一步给出不限到达时 $r_D(1)>1.6503$。若每轮至多四、五、六批，[动作树上界](EQUAL_TREE.md)分别为 1.75、1.76、1.775，等重及其邻域内均有严格收益。在只付写费的硬容量模型，[指定正批重比的精确等式](LARGE_SPREAD.md)适用于每个固定有限 $W$ 和充分大的 $k$。[扩展证明](EXPONENTIAL_SPREAD.md)给出显式范围 $k\ge4096,\ W\le e^{k/512}$。[临时借槽](SUPEREXPONENTIAL_SPREAD.md)进一步给出渐近范围 $W\le(\ln k)^{k/6}$。[按序号分流](RANK_ROUTING.md)配合[相对重量门槛](RELATIVE_RESTART.md)，把指数从 $k/6$ 扩大到任意固定 $0<c<1$ 的 $ck$。[多层分块](MULTILEVEL.md)和[翻倍衔接](DOUBLING_DISCOUNT.md)允许任意固定 $c>0$。进一步的[偏向递归参考的切换](GROWING_SPREAD.md)使 $c$ 可取 $\ln\ln\ln k-64$，仍只对充分大的 $k$ 断言。
 
 还有相反方向的限制。若正批总重两两至少相差 $1+(e^{d_{k-1}}-1)/d_{k-1}$ 倍，整体最大最小比可以任意大，最优期望比也[恰为 $d_k$](SEPARATION_LINEAR.md)。[下界构造](SEPARATED_SPREAD.md)可让相邻量级离得任意远。这两类结论不覆盖所有无界输入。
 

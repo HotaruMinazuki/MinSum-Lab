@@ -224,6 +224,13 @@ g++ -std=c++17 -O3 -ftrapv sim/seven_certificate/seven_certificate.cpp -o seven_
 ./seven_certificate
 ~~~
 
+[多层分块](research/MULTILEVEL.md)、[按重量翻倍重启](research/DOUBLING_DISCOUNT.md)和[增长系数](research/GROWING_SPREAD.md)另有以下有限核对。渐近量词由手证给出。
+
+~~~sh
+python -B -m sim.check_nested
+python -B -m sim.check_biased
+~~~
+
 单独执行 `python -B -m sim.check_hard_entropy` 可复查[随机对数上界](research/HARD_ENTROPY.md)。脚本对两套有理参数分别积分，核对各后缀的剩余重量、每步势函数下降及总增长费。[日志](sim/logs/hard_entropy.json)中的比值按百万分之一向上取整。此脚本独立于上面的历史测试集。
 
 用 `python -B -m sim.check_hard_budget` 复查[主项为 1 的证明](research/HARD_BUDGET.md)。脚本枚举平移区间，分别累加期望费用和所有分支的最大增长费，并用独立的几何网格扫描核对传给子段的上限。[结果记录](sim/logs/hard_budget.json)含恰好到达门槛及一次跳过多个门槛的次数。
