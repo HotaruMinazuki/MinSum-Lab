@@ -21,8 +21,8 @@
 | **PROVED · 手证与有理证书** | 等重时第四批严格提高确定性最优比。每轮最多六批、至多十二次等重插入就能排除 1.6503 | [分支证书](EQUAL_BURSTS.md) |
 | **PROVED · 手证** | LSM 和 General 求最优值可限整数价格。随机 General 只需整数单调且单元素恒为 1，随机 LSM 只需二值初价、有理墓碑费 | [等价输入与有限博弈](NORMAL_FORMS.md) |
 | **PROVED · 手证** | 固定权 Min-Sum，每轮限制为一、二或三批时，每个固定有限正批重比均严格改善最优比，无需预知权比 | [显式差距](FINITE_SPREAD.md)，不限到达的情况仍未定 |
-| **PROVED · 手证与代数核算** | LSM 的确定性最优比至少为 1.792511658875336…，在一个限定追加时机的博弈中上下界相遇 | [单锚博弈和七次方程](../scheduling/gate_lower.md) |
-| **PROVED · 手证** | General 确定性最优比严格超过 1.80141。可取每批至多两条新记录且报价包含单调，或已出现集合报价恒定且每键至多两版 | [按时机调整的折扣](../scheduling/branch_discount.md) · [联合折扣及独立有理证书](../scheduling/discount_lower.md) · [恒定价表](../scheduling/discount_static.md)。都使用跨键联合折扣，未计入 LSM |
+| **PROVED · 手证与代数核算** | LSM 的确定性最优比严格超过 1.7925188，限定追加方式的单锚博弈的精确值 1.792511658875336… 更小 | [保留幸存键](../scheduling/persistent.md) · [单锚博弈和七次方程](../scheduling/gate_lower.md) |
+| **PROVED · 手证** | General 确定性最优比严格超过 1.8015846。可取每批至多三条新记录且报价包含单调，或已出现集合报价恒定且每键至多两版 | [幸存的折扣键](../scheduling/surviving_discount.md) · [按时机调整的折扣](../scheduling/branch_discount.md) · [联合折扣及独立有理证书](../scheduling/discount_lower.md) · [恒定价表](../scheduling/discount_static.md)。都使用跨键联合折扣，未计入 LSM |
 | **PROVED · 手证** | LSM 和 General 的确定性最优比均严格超过 1.79214。最多 421 个非空批，每键至多两个版本。放宽批数有[严格超过 1.7925 的下界](../scheduling/branch_lower.md) | [覆盖对手与有理证书](../scheduling/carry_lower.md)。用到覆盖，未将这个改进计入固定权 |
 | **OPEN** | 一般固定权的最小确定性竞争比位于 $(1.7754,3]$。LSM 在精确报价和逐帧整数观测下目前上界为 $3.32$。随机化能否改善最好的确定性常数也未定 | 下界可选无重复键且不过期。调参最小化某组证明系数不能推出所有算法的最优性 |
 
