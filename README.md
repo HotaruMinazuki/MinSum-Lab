@@ -91,6 +91,8 @@ python -B verify.py --history
 
 ## 实际 KV 系统
 
+[RocksDB 自动选文件实验](picking/engine/README.md)在固定上游提交上比较八条路径。自适应规则在另留的 20 条合成输入上合计少写 14.68%，其中 6 条多写。[相对参照策略的精确保证](picking/GUARD.md)限于稳定区间固定费用，不能直接作为真实 SST 字节上限。
+
 [Go 原型](engine/README.md)提供 WAL、批写、TTL、点查、范围和前缀扫描、并发访问、崩溃恢复与可取消的分块归并。[回放客户端](bench/README.md)在同一二进制内接入 RocksDB、Pebble 和 LMDB。共保留 577 次引擎运行、另 18 次补做归并，其中 222 次为共用 Go 客户端的主对照。
 
 **CONDITIONAL · 有限实测**　热点轮换时，延迟重写策略每秒约 5,412 条命令，RocksDB 约 5,138，Pebble 约 4,520。三次运行的范围重叠。原型的分配空间约为活数据的 1.59 倍，RocksDB 约为 1.03 倍。原型批写 P99.9 约 18.9 毫秒，RocksDB 约 6.8 毫秒。更长的混合回放中原型写放大更高。见[完整表格及限制](evaluation/RESULTS.md)。

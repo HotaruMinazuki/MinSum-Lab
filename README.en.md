@@ -6,7 +6,7 @@
 
 **PROVED in Lean 4.19.0.** For the unrestricted fixed-weight Min-Sum Dynamization problem of [Mathieu, Rajaraman, Young and Yousefi](https://www.cs.ucr.edu/~neal/publication/Mathieu24Competitive.pdf#page=4), this repository gives a deterministic online algorithm with cost at most **3 OPT** on every finite prefix. It starts empty and has no additive term. This addresses the constant-competitiveness question in [Section 5.1](https://www.cs.ucr.edu/~neal/publication/Mathieu24Competitive.pdf#page=23). Optimal constants and priority remain unsettled. The work has not undergone external peer review.
 
-[RocksDB file picking](picking/README.md) is a separate question. The stable-range model gives an exact deterministic guarantee, an exact randomized value for a single conflict set, and a flow-based offline solver for equal-size slots. In eight controlled, fully drained RocksDB traces the online rule wrote fewer bytes than the default in four, tied in two and wrote more in two. No universal speedup is claimed.
+[RocksDB file picking](picking/README.md) is a separate question. The stable-range model gives an exact deterministic guarantee, an exact randomized value for a single conflict set, and a flow-based offline solver for equal-size slots. In eight controlled, fully drained RocksDB traces the online rule wrote fewer bytes than the default in four, tied in two and wrote more in two. In a separate [experiment with the automatic picker](picking/engine/README.md), an adaptive rule reduced aggregate SST write bytes by 14.68% across 20 held-out synthetic traces. It increased writes on six of them. No universal speedup is claimed.
 
 ## Scope
 
