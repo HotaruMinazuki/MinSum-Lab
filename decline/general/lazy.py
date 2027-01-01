@@ -30,6 +30,8 @@ class LazyIntervals(AbsorbIntervals):
     rate, fund, extra = RATE, FUND, M-1
     kappa, floor, grant, factor = KAPPA, FLOOR, L, A
 
+    packet_factor = Q(0)
+
     def __init__(self, *, eps=EPS, jumps=True, audit=False):
         super().__init__(eps=eps, jumps=jumps, audit=audit)
         self.dead = self.remote = self.packet_write = Q(0)
@@ -54,6 +56,8 @@ class LazyIntervals(AbsorbIntervals):
         for p in by_cap:
             duties = sorted(self.local(p), key=lambda z: z & -z)
             ordered.extend(duties)
+            if self.packet_factor and p.packet:
+                ordered.append(p.packet)
             for z in duties + ([p.packet] if p.packet else []):
                 assert not seen & z and z > 0
                 seen |= z
@@ -63,20 +67,28 @@ class LazyIntervals(AbsorbIntervals):
         assert seen == self.universe
         return ordered
 
+    def snapshot(self, ordered):
+        return {x: self.c[x] for x in ordered}
+
+    def mark(self, target, young, removed, suffix, price):
+        """Optional accounting for service intervals deleted by this cut."""
+
     def cancel(self, suffix, removed, price):
         # Pending tails to the right of the cut, including the old local
         # packet. They all disappear, without counting as first issues.
-        target = max((p for p in self.pools if self.local(p) & removed),
+        target = max((p for p in self.pools if self.local(p) & removed or p.packet in removed),
                      key=lambda p: p.cap)
         young = [p for p in self.pools if p.cap < target.cap]
         old_packets = [p.packet for p in [target]+young if p.packet]
+        removed = removed.difference(old_packets)
         outside = [b for p in young for b in self.local(p)]
         assert set(outside) <= removed
         assert (union(old_packets) | union(removed)) == suffix
-        retire = sum(self.c[b] for b in removed)
-        assert retire > self.kappa*price
+        retire = sum((self.c[b] for b in removed), Q(0))
         y = sum(self.c[b] for b in outside)
         z = sum(self.c[b] for b in old_packets)
+        assert retire + self.packet_factor*z > self.kappa*price
+        self.mark(target, young, removed, suffix, price)
         self.remote += y
         self.dead += z
         self.retired += retire
@@ -135,7 +147,9 @@ class LazyIntervals(AbsorbIntervals):
         self.c[batch] = min(base, full)
         self.image[batch] = batch if base <= full else batch | self.universe
         ordered = self.ordered()
-        prices = suffix_sums([self.c[b] for b in ordered])
+        pending = {p.packet for p in self.pools if p.packet}
+        prices = suffix_sums([self.c[b]*(self.packet_factor if b in pending else 1)
+                              for b in ordered])
         assert not prices or prices[0] <= self.B0
         budget = self.eps*(self.B0+self.c[batch])/(i*(i+1))
 
@@ -148,10 +162,10 @@ class LazyIntervals(AbsorbIntervals):
             cut, price = hit
             suffix = (1 << m)-(1 << first(cut))
             self.cancel(suffix, set(ordered[cut:]), price)
-            ordered = ordered[:cut]
+            ordered = ordered[:cut] + ([suffix] if self.packet_factor else [])
             assert ordered == self.ordered()
         if self.audit_cuts:
-            self.snapshots.append({x: self.c[x] for x in ordered})
+            self.snapshots.append(self.snapshot(ordered))
             self.budgets.append(budget)
         self.m = i
         return tuple(sorted(self.finish_frame(batch)))

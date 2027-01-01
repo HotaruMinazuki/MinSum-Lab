@@ -76,6 +76,8 @@ python -B scheduling/check_scan_opt.py
 ### 单独复核 General 的完整价表和区间询价算法
 
 ~~~powershell
+python -B -m decline.general.check_carry --marks
+python -B -m decline.general.audit_lazy 2800 --marks
 python -B -m decline.general.check_boundary
 python -B -m decline.general.check_reserve
 python -B -m decline.general.check_absorb

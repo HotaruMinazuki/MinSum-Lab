@@ -10,8 +10,15 @@ from random import Random
 import sys
 from sim.model import union
 
-carry = __name__ == "__main__" and "--carry" in sys.argv
-if carry:
+marked = __name__ == "__main__" and "--marks" in sys.argv
+carry = marked or (__name__ == "__main__" and "--carry" in sys.argv)
+if marked:
+    from .marks import (
+        MarkIntervals as LazyIntervals,
+        MarkMeasured as LazyMeasured,
+        RATE, EPS, L, coefficients,
+    )
+elif carry:
     from .carry import (
         CarryIntervals as LazyIntervals,
         CarryMeasured as LazyMeasured,
@@ -91,7 +98,8 @@ class Track:
 
     def interests(self, birth):
         queue = []
-        for block, first, second, lo, hi in sorted(self.receipts, key=lambda p: (p[3], p[4])):
+        receipts = self.with_transfers().receipts if marked else self.receipts
+        for block, first, second, lo, hi in sorted(receipts, key=lambda p: (p[3], p[4])):
             born = birth[(block & -block).bit_length() - 1]
             assert born <= first <= second and first <= lo < hi <= second + 1
             queue = [x for x in queue if x[2] > lo]
@@ -99,7 +107,7 @@ class Track:
                 assert f < born or first < b
                 stats["concurrent_receipt_pairs"] += 1
             queue.append((born, first, hi))
-        stats["receipts"] += len(self.receipts)
+        stats["receipts"] += len(receipts)
 
 
 class Exact(Track, LazyIntervals):
@@ -182,6 +190,7 @@ def run(tid):
             "remote",
             "P",
             "packet_write",
+            *(("matched",) if marked else ()),
         ):
             assert getattr(a, field) == getattr(b, field)
         if add:

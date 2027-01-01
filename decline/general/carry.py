@@ -38,8 +38,8 @@ class LedgerPool(Pool):
     debt: Q = Q(0)
 
 
-def reserve(f, now):
-    return remaining_reserve(f, now, M - 1)
+def reserve(f, now, extra=M - 1):
+    return remaining_reserve(f, now, extra)
 
 
 class CarryIntervals(LazyIntervals):
@@ -47,11 +47,12 @@ class CarryIntervals(LazyIntervals):
     kappa, floor, grant, factor = KAPPA, FLOOR, L, A
 
     def check_bank(self):
+        M = 1 + self.extra
         phi = Q(0)
         for p in self.pools:
             phi += p.potential(self.now)
             for f in p.files:
-                z = reserve(f, self.now)
+                z = reserve(f, self.now, self.extra)
                 if f is p.root:
                     assert p.held >= z
                     z = p.held
@@ -60,15 +61,16 @@ class CarryIntervals(LazyIntervals):
                 phi += z
         lost = self.loss + self.boundary_loss
         assert self.late + self.boundary <= self.H1
-        assert self.built + self.area + phi <= L * (self.H0 + self.H1) + RATE * lost
+        assert self.built + self.area + phi <= self.grant * (self.H0 + self.H1) + self.rate * lost
         assert self.packet_write <= self.remote + self.dead
         assert self.paid == self.built + self.packet_write
-        assert RATE * lost + self.remote <= self.retired
-        assert KAPPA * self.P <= self.retired <= self.B0 + self.P - self.dead
-        assert RATE * self.H0 <= self.B0 + self.P - self.dead
+        assert self.rate * lost + self.remote <= self.retired
+        assert self.kappa * self.P <= self.retired + self.packet_factor * self.dead
+        assert self.retired <= self.B0 + self.P - self.dead
+        assert self.rate * self.H0 <= self.B0 + self.P - self.dead
 
     def physical(self, parts, end):
-        limit = RATE * size(parts)
+        limit = self.rate * size(parts)
         self.built += limit
         file = ProfileFile(self.write((x.block for x in parts), limit), end, parts)
         file.check(self.now)
@@ -81,9 +83,10 @@ class CarryIntervals(LazyIntervals):
     def absorb_edge(self, gap, span, pending):
         # Also used by Prefix.jump_cycle. Disable the cycle shortcut if there
         # could be any debt; an ordinary debt-free crossing is unchanged.
-        return gap > a * span + max(Q(0), M * pending - span)
+        return gap > a * span + max(Q(0), (1 + self.extra) * pending - span)
 
     def arrange(self, base, rem, packets, debt=Q(0)):
+        M = 1 + self.extra
         s, e = self.now, base.end
         D = e - s
         assert D > 0 and 0 <= debt <= a * D
@@ -114,7 +117,7 @@ class CarryIntervals(LazyIntervals):
             nonlocal A0, U, E, locked
             for file in rem[:count]:
                 done, unpaid = split(file.parts, s)
-                A0 += file.end - s + reserve(file, s)
+                A0 += file.end - s + reserve(file, s, self.extra)
                 U += size(unpaid)
                 plan, E = self.issue(done, E)
                 waiting.extend(unpaid)
@@ -157,7 +160,7 @@ class CarryIntervals(LazyIntervals):
                     assert 0 < gap <= M * edge
                     if b * (M * edge - gap) <= a * (f - s):
                         mode = "absorb"
-                        rho = max(Q(0), reserve(rem[j], s) - gap)
+                        rho = max(Q(0), reserve(rem[j], s, self.extra) - gap)
                         j += 1
                 lock(j)
                 clear([])
@@ -177,8 +180,8 @@ class CarryIntervals(LazyIntervals):
         if locked:
             root = self.physical(waiting + fresh, E)
             held = (M - 1) * c + debt + rho
-            assert reserve(root, s) <= held
-            bank = FUND * D - debt + A0 + L * c - RATE * (U + c) - held
+            assert reserve(root, s, self.extra) <= held
+            bank = FUND * D - debt + A0 + self.grant * c - self.rate * (U + c) - held
             assert bank >= D + c + ell
             if mode == "cross":
                 assert rem and rem[0].end == f
@@ -197,6 +200,7 @@ class CarryIntervals(LazyIntervals):
         )
 
     def settle(self, pool):
+        M = 1 + self.extra
         f = self.now
         assert pool.wake == f and pool.mode != "sleep"
         self.pools.remove(pool)
@@ -223,8 +227,8 @@ class CarryIntervals(LazyIntervals):
                 (1 + FUND) * (pool.cap - f + w)
                 + (M - 1) * (pool.cap - base.end + w)
                 - funds
-                - L * w
-                - RATE * d,
+                - self.grant * w
+                - self.rate * d,
             )
             assert missing <= C * pool.crossing
             assert missing <= a * (pool.cap - f + w)
@@ -232,7 +236,7 @@ class CarryIntervals(LazyIntervals):
                 assert pool.mode == "cross" and missing <= a * gap
                 self.stats["needed"] += 1
             debt = min(missing, C * due)
-            assert missing - debt <= RATE * (pool.crossing - due)
+            assert missing - debt <= self.rate * (pool.crossing - due)
             self.stats["next"] += int(debt > 0)
             self.stats["chain"] += int(debt > 0 and pool.debt > 0)
             self.stats["paid_loss"] += int(debt < missing)
