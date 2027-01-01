@@ -45,6 +45,7 @@ class SalvageIntervals(RestoreIntervals):
         assert self.built + self.area + self.calendar_balance() + self.returned <= income
 
     def mark(self, target, young, removed, suffix, price):
+        RATE, M, KAPPA, TAG = self.rate, 1 + self.extra, self.kappa, self.packet_factor
         local = sum(self.c[b] for b in self.local(target) & removed)
         prior = sum(x.load for x in self.marked.get(target.packet, ()))
         dropped = sum(x.load for p in young for x in self.marked.get(p.packet, ()))
@@ -82,6 +83,10 @@ class SalvageIntervals(RestoreIntervals):
         slack = y + z - (min(price, y + z) if young else 0)
         assert w + dropped + slack + y / FUND >= TAG * price
         self.stats["used_refund"] += int(w + dropped + slack < TAG * price)
+        self.note_discount(w, dropped, slack, y, price)
+
+    def note_discount(self, w, dropped, slack, y, price):
+        """Hook for discounted pressure on pending parts."""
 
     def check_discounts(self):
         live = sum(self.c[z] for z in self.marked)

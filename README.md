@@ -26,7 +26,7 @@ $$
 | **PROVED · Lean** | 对任意整数块费 $z\le b(z)\le z+1$，另选参数 | 输出与探测 5，含合并源 $(11+\sqrt{17})/2$ | [宽泛块费](real/FilePhysical.lean) |
 | **PROVED · 手证** | 当步公布查询费，允许零查询的纯写阶段 | 5 | [变读价与分区](research/LIMITS.md) |
 
-各行是预先选定模型后的保证。固定权与允许未来变价的算法有不同的内部价格。冷探测要求载荷 $z$ 的写块数介于 $z$ 和 $z+1$。真实缓存、路由、WAL、CPU 和尾延迟没有包含在该比值内。大写 **General** 允许非加性集合费用。[确定性上界小于 8.52](decline/general/SALVAGE.md)（手证）。完整精确价表只需 R1、R3。论文 R1–R3 下只问连续区间，共 $O(m\log(m+1))$ 次，$m$ 是非空批数，空步零次。允许[区间报价有 $2^{-17}$ 的绝对误差](decline/general/SALVAGE.md)。[其他询价模型](decline/INDEX.md)另列。[只删除后缀的 LSM 归约](decline/general/STACK_TAGS.md)证明，General 最佳比至多是该受限 LSM 最佳比的 4 倍。确定性和固定输入随机化分别成立。
+各行是预先选定模型后的保证。固定权与允许未来变价的算法有不同的内部价格。冷探测要求载荷 $z$ 的写块数介于 $z$ 和 $z+1$。真实缓存、路由、WAL、CPU 和尾延迟没有包含在该比值内。大写 **General** 允许非加性集合费用。[确定性上界小于 8.463144](decline/general/THIN.md)（手证）。完整精确价表只需 R1、R3。论文 R1–R3 下只问连续区间，共 $O(m\log(m+1))$ 次，$m$ 是非空批数，空步零次。允许[区间报价有 $2^{-17}$ 的绝对误差](decline/general/THIN.md)。[其他询价模型](decline/INDEX.md)另列。[只删除后缀的 LSM 归约](decline/general/STACK_TAGS.md)证明，General 最佳比至多是该受限 LSM 最佳比的 4 倍。确定性和固定输入随机化分别成立。
 
 ## 不能一口气写完一个大文件时
 

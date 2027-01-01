@@ -10,11 +10,18 @@ from random import Random
 import sys
 from sim.model import union
 
-salvage = __name__ == "__main__" and "--salvage" in sys.argv
+thin = __name__ == "__main__" and "--thin" in sys.argv
+salvage = thin or __name__ == "__main__" and "--salvage" in sys.argv
 restore = salvage or __name__ == "__main__" and "--restore" in sys.argv
 marked = restore or (__name__ == "__main__" and "--marks" in sys.argv)
 carry = marked or (__name__ == "__main__" and "--carry" in sys.argv)
-if salvage:
+if thin:
+    from .thin import (
+        ThinIntervals as LazyIntervals,
+        ThinMeasured as LazyMeasured,
+        RATE, EPS, L, coefficients,
+    )
+elif salvage:
     from .salvage import (
         SalvageIntervals as LazyIntervals,
         SalvageMeasured as LazyMeasured,

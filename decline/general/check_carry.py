@@ -15,10 +15,15 @@ from sim.model import union, members
 from sim.oracle12_audit import check_rows, deals
 from sim.setopt import evaluate, set_dp
 
-salvage = __name__ == "__main__" and "--salvage" in sys.argv
+thin = __name__ == "__main__" and "--thin" in sys.argv
+salvage = thin or __name__ == "__main__" and "--salvage" in sys.argv
 restore = salvage or __name__ == "__main__" and "--restore" in sys.argv
 marked = restore or (__name__ == "__main__" and "--marks" in sys.argv)
-if salvage:
+if thin:
+    from . import thin as model
+
+    exact, measured = model.ThinIntervals, model.ThinMeasured
+elif salvage:
     from . import salvage as model
 
     exact, measured = model.SalvageIntervals, model.SalvageMeasured
@@ -175,12 +180,45 @@ def restore_case():
     assert policy.restored == 7 * model.RATE
     assert events["repeat"] == events["interior_cut"] == events["restored_blocks"] == 1
     assert events["limited"] == 1
-    assert policy.snapshots[2] == {1: 7 * model.RATE, 2: model.TAG * model.RATE / 2}
+    scale = model.WEIGHT if thin else 1
+    assert policy.snapshots[2] == {
+        1: scale * 7 * model.RATE,
+        2: scale * model.TAG * model.RATE / 2,
+    }
     if salvage:
         assert policy.transfers == [(4, 2, 2, 2, 3), (8, 3, 3, 3, 4), (1, 0, 14, 1, Q(9, 4))]
         assert policy.earned == 2 * model.RATE and policy.returned == Q(5, 4) * model.M
     else:
         assert policy.transfers == [(1, 0, 13, Q(1), Q(9, 4))]
+    return [dict(counts), dict(events)]
+
+
+def restored_payment():
+    from fractions import Fraction as Q
+
+    weights = [
+        [7],
+        [7, 24],
+        [7, Q("0.5"), Q("1.5")],
+    ]
+    weights.extend([weights[-1]] * 15)
+    rows = [
+        tuple(
+            model.RATE * sum(v[i] for i in range(len(v)) if mask & (1 << i))
+            for mask in range(1 << len(v))
+        )
+        for v in weights
+    ]
+    check_rows(rows)
+    path = [(1,), (1, 2)] + [(7,)] * 16
+    counts, events = Counter(), Counter()
+    policy = replay(rows, [path], counts, events)
+    assert policy.restored == 7 * model.RATE and policy.shrink == 1
+    assert [x for x in policy.receipts if policy.owes(x)] == [(1, 0, 14, 1, 7)]
+    view = policy.with_transfers()
+    assert (1, 0, 14, 1, 6) in view.receipts
+    assert model.RATE * 5 <= policy.snapshots[2][1] < model.RATE * 6
+    assert events["discounted_receipt"] == 1 and counts["through_write"] > 0
     return [dict(counts), dict(events)]
 
 
@@ -234,6 +272,8 @@ def audit():
         replay(rows, [[(len(row) - 1,) for row in rows]], counts, events)
     assert events["subsumed"] and events["replace"] and events["retired_pools"]
     result["nested"] = [dict(counts), dict(events)]
+    if thin:
+        result["restored_payment"] = restored_payment()
     if salvage:
         result["retirement"] = retirement_case()
     if restore:
@@ -252,8 +292,11 @@ if __name__ == "__main__":
     parser.add_argument("--marks", action="store_true")
     parser.add_argument("--restore", action="store_true")
     parser.add_argument("--salvage", action="store_true")
+    parser.add_argument("--thin", action="store_true")
     path = Path(__file__).with_name(
-        "salvage.json"
+        "thin.json"
+        if thin
+        else "salvage.json"
         if salvage
         else "restore.json"
         if restore

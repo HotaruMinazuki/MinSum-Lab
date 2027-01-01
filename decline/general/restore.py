@@ -65,6 +65,7 @@ def prefix(available, limit):
 class RestoreIntervals(CarryIntervals):
     rate, extra, kappa, grant, factor = RATE, M - 1, KAPPA, L, A
     packet_factor = TAG
+    mark_weight = Q(1)
 
     def __init__(self, *, eps=EPS, jumps=True, audit=False):
         super().__init__(eps=eps, jumps=jumps, audit=audit)
@@ -126,6 +127,7 @@ class RestoreIntervals(CarryIntervals):
                 self.expired -= e.price / self.rate
                 self.restored += e.price
                 self.stats["restored_blocks"] += 1
+                self.note_restoration(e)
             # An internal name for the residual immediately before it is
             # replaced. Its witness can still cover the whole old packet.
             tail = old & suffix
@@ -137,6 +139,9 @@ class RestoreIntervals(CarryIntervals):
             self.stats["interior_cut"] += 1
             break
         super().cancel(suffix, removed, price)
+
+    def note_restoration(self, entry):
+        """Hook for policies metering a restored prefix separately."""
 
     def new(self, block):
         if block in self.marked:
@@ -208,7 +213,8 @@ class RestoreIntervals(CarryIntervals):
             assert list(new) == ids[: len(new)]
             assert all(v <= entries[x] for x, v in new.items())
             assert (
-                sum(list(new.values())[pos:]) <= vals[pos] - vals[end] + self.packet_factor * q
+                sum(list(new.values())[pos:])
+                <= vals[pos] - vals[end] + self.mark_weight * self.packet_factor * q
             )
             entries = new
         self.stats["repeat"] += int(count > 1)
