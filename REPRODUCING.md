@@ -82,6 +82,7 @@ python -B scheduling/check_couple.py
 python -B scheduling/check_measured_couple.py
 python -B scheduling/check_couple_transition.py
 python -B -m scheduling.prelude_check
+python -B -m scheduling.patient_check
 python -B -m scheduling.prefix_price_check
 python -B -m scheduling.fixed_prefix_check
 python -B -m scheduling.compact_prefix_check
