@@ -15,8 +15,13 @@ from sim.model import union, members
 from sim.oracle12_audit import check_rows, deals
 from sim.setopt import evaluate, set_dp
 
-marked = __name__ == "__main__" and "--marks" in sys.argv
-if marked:
+restore = __name__ == "__main__" and "--restore" in sys.argv
+marked = restore or (__name__ == "__main__" and "--marks" in sys.argv)
+if restore:
+    from . import restore as model
+
+    exact, measured = model.RestoreIntervals, model.RestoreMeasured
+elif marked:
     from . import marks as model
 
     exact, measured = model.MarkIntervals, model.MarkMeasured
@@ -140,6 +145,36 @@ def partial_cut():
     return [dict(counts), dict(events)]
 
 
+def restore_case():
+    from fractions import Fraction as Q
+
+    weights = [
+        [7],
+        [7, 24],
+        [7, Q("0.5"), Q("1.5")],
+        [2, Q("0.5"), Q("1.5"), Q("1.75")],
+        [1, Q("0.25"), 0, 0, 1],
+    ]
+    weights.extend([weights[-1]] * 15)
+    rows = [
+        tuple(
+            model.RATE * sum(v[i] for i in range(len(v)) if mask & (1 << i))
+            for mask in range(1 << len(v))
+        )
+        for v in weights
+    ]
+    check_rows(rows)
+    path = [(1,), (1, 2), (1, 2, 4), (1, 14)] + [(1, 14, 16)] * 16
+    counts, events = Counter(), Counter()
+    policy = replay(rows, [path], counts, events)
+    assert policy.restored == 7 * model.RATE
+    assert events["repeat"] == events["interior_cut"] == events["restored_blocks"] == 1
+    assert events["limited"] == 1
+    assert policy.snapshots[2] == {1: 7 * model.RATE, 2: model.TAG * model.RATE / 2}
+    assert policy.transfers == [(1, 0, 13, Q(1), Q(9, 4))]
+    return [dict(counts), dict(events)]
+
+
 def audit():
     audit_release()
     result = {}
@@ -172,7 +207,9 @@ def audit():
         replay(rows, [[(len(row) - 1,) for row in rows]], counts, events)
     assert events["subsumed"] and events["replace"] and events["retired_pools"]
     result["nested"] = [dict(counts), dict(events)]
-    if marked:
+    if restore:
+        result["interior"] = restore_case()
+    elif marked:
         result["partial"] = partial_cut()
     result["coefficients"] = list(map(str, model.coefficients(model.EPS)))
     return result
@@ -184,7 +221,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--save", action="store_true")
     parser.add_argument("--marks", action="store_true")
-    path = Path(__file__).with_name("marks.json" if marked else "carry.json")
+    parser.add_argument("--restore", action="store_true")
+    path = Path(__file__).with_name(
+        "restore.json" if restore else "marks.json" if marked else "carry.json"
+    )
     result = audit()
     if parser.parse_args().save:
         path.write_text(

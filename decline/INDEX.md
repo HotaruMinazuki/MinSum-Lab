@@ -8,8 +8,8 @@
 | --- | --- |
 | 降权加性，允许重叠覆盖 | [五倍证明和对偶复核](PROOF.md)，同期保留整件 $239/35$ 版本。主项目另有[整件五倍](../research/FIVE_WHOLE.md) |
 | 固定加性，最轻优先 | [在线转换与两种定义](lightest/PROOF.md) 给出 6 倍保证，允许空步归并 |
-| 一般次可加且时间非增的完整价表 | [保留已取消的服务](general/MARKS.md) 竞争比小于 8.9694，价表可能指数大。旧版 [Prefix](general/PREFIX.md) 小于 10.62 |
-| 论文 General 的 R1、R2、R3 | [MarkIntervals 和 MarkMeasured](general/MARKS.md) 小于 8.9694，累计 $O(m\log(m+1))$ 次精确区间询价，空步零次 |
+| 一般次可加且时间非增的完整价表 | [从包内恢复原表](general/RESTORE.md) 竞争比小于 8.720086，价表可能指数大。旧版 [Prefix](general/PREFIX.md) 小于 10.62 |
+| 论文 General 的 R1、R2、R3 | [RestoreIntervals 和 RestoreMeasured](general/RESTORE.md) 小于 8.720086，累计 $O(m\log(m+1))$ 次精确区间询价，空步零次 |
 | R1、R2、R3，要求线性询价 | [Representative](general/REPRESENTATIVE.md) 竞争比至多 11.997，任意前缀询价不超过 $1777m$，允许空步询价 |
 | 无已付价反馈 | [Blind](general/BLIND.md) 每个非空批恰问一次，空批零次，竞争比小于 2000 |
 | 值查询下界 | [总次数](general/TWO.md) 至少 $m-O(1)$，无反馈时另有[大集合宽度下界](general/WIDTH.md)。去掉 R2 后存在[指数级询价下界](general/ORACLE_LOWER.md) |

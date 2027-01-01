@@ -10,9 +10,16 @@ from random import Random
 import sys
 from sim.model import union
 
-marked = __name__ == "__main__" and "--marks" in sys.argv
+restore = __name__ == "__main__" and "--restore" in sys.argv
+marked = restore or (__name__ == "__main__" and "--marks" in sys.argv)
 carry = marked or (__name__ == "__main__" and "--carry" in sys.argv)
-if marked:
+if restore:
+    from .restore import (
+        RestoreIntervals as LazyIntervals,
+        RestoreMeasured as LazyMeasured,
+        RATE, EPS, L, coefficients,
+    )
+elif marked:
     from .marks import (
         MarkIntervals as LazyIntervals,
         MarkMeasured as LazyMeasured,
