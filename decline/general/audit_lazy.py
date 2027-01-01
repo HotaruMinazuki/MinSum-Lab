@@ -10,10 +10,17 @@ from random import Random
 import sys
 from sim.model import union
 
-restore = __name__ == "__main__" and "--restore" in sys.argv
+salvage = __name__ == "__main__" and "--salvage" in sys.argv
+restore = salvage or __name__ == "__main__" and "--restore" in sys.argv
 marked = restore or (__name__ == "__main__" and "--marks" in sys.argv)
 carry = marked or (__name__ == "__main__" and "--carry" in sys.argv)
-if restore:
+if salvage:
+    from .salvage import (
+        SalvageIntervals as LazyIntervals,
+        SalvageMeasured as LazyMeasured,
+        RATE, EPS, L, coefficients,
+    )
+elif restore:
     from .restore import (
         RestoreIntervals as LazyIntervals,
         RestoreMeasured as LazyMeasured,
@@ -198,6 +205,7 @@ def run(tid):
             "P",
             "packet_write",
             *(("matched",) if marked else ()),
+            *(("earned", "returned") if salvage else ()),
         ):
             assert getattr(a, field) == getattr(b, field)
         if add:

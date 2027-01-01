@@ -43,10 +43,11 @@ class Saved:
     parts: tuple
     price: Q
     witness: int
+    rate: Q = RATE
 
     @property
     def load(self):
-        return RATE * size(self.parts)
+        return self.rate * size(self.parts)
 
 
 def prefix(available, limit):
@@ -55,7 +56,7 @@ def prefix(available, limit):
         if not limit:
             break
         if entry.load > limit:
-            entry = replace(entry, parts=tuple(beginning(entry.parts, limit / RATE)))
+            entry = replace(entry, parts=tuple(beginning(entry.parts, limit / entry.rate)))
         kept.append(entry)
         limit -= entry.load
     return kept
@@ -79,7 +80,9 @@ class RestoreIntervals(CarryIntervals):
                 if x.block in blocks:
                     group.setdefault(x.block, []).append(x)
             for key, parts in group.items():
-                saved.append(Saved(file, key, tuple(parts), self.c[key], self.image[key]))
+                saved.append(
+                    Saved(file, key, tuple(parts), self.c[key], self.image[key], self.rate)
+                )
                 assert saved[-1].load == saved[-1].price
         return sorted(saved, key=lambda ent: ent.block & -ent.block)
 
@@ -91,6 +94,7 @@ class RestoreIntervals(CarryIntervals):
         for p in young:
             if p.packet:
                 del self.marked[p.packet]
+        TAG = self.packet_factor
         keep = prefix(local + prev, TAG * price)
         W = sum(entry.load for entry in keep)
         assert W <= TAG * price
@@ -119,7 +123,7 @@ class RestoreIntervals(CarryIntervals):
                 self.image[e.block] = e.witness
                 self.c[e.block] = e.price
                 self.retired -= e.price
-                self.expired -= e.price / RATE
+                self.expired -= e.price / self.rate
                 self.restored += e.price
                 self.stats["restored_blocks"] += 1
             # An internal name for the residual immediately before it is
@@ -138,8 +142,8 @@ class RestoreIntervals(CarryIntervals):
         if block in self.marked:
             marks = self.marked.pop(block)
             ready, _ = split([x for e in marks for x in e.parts], self.now)
-            paid = list(beginning(ready, self.c[block] / RATE))
-            self.matched += RATE * size(paid)
+            paid = list(beginning(ready, self.c[block] / self.rate))
+            self.matched += self.rate * size(paid)
             self.stats["matched_packet"] += bool(paid)
             self.stats["matched_pieces"] += len(paid)
             self.stats["limited"] += int(size(ready) > size(paid))
@@ -194,7 +198,7 @@ class RestoreIntervals(CarryIntervals):
                 end += 1
             first = (ids[end] & -ids[end]).bit_length() - 1
             q = ask(first, m)
-            if vals[end] <= KAPPA * q:
+            if vals[end] <= self.kappa * q:
                 pos = end + 1
                 continue
             suffix = (1 << m) - (1 << first)
@@ -203,7 +207,9 @@ class RestoreIntervals(CarryIntervals):
             new = self.snapshot(self.ordered())
             assert list(new) == ids[: len(new)]
             assert all(v <= entries[x] for x, v in new.items())
-            assert sum(list(new.values())[pos:]) <= vals[pos] - vals[end] + TAG * q
+            assert (
+                sum(list(new.values())[pos:]) <= vals[pos] - vals[end] + self.packet_factor * q
+            )
             entries = new
         self.stats["repeat"] += int(count > 1)
         if self.audit_cuts:
@@ -214,6 +220,10 @@ class RestoreIntervals(CarryIntervals):
 
     def finish_frame(self, batch):
         cover = super().finish_frame(batch)
+        self.check_discounts()
+        return cover
+
+    def check_discounts(self):
         live = sum(self.c[z] for z in self.marked)
         assert set(self.marked) == {p.packet for p in self.pools if p.packet}
         assert RATE * self.H0 == self.B0 + self.P - self.dead - live
@@ -229,11 +239,10 @@ class RestoreIntervals(CarryIntervals):
             <= (1 + A) * self.B0 + (1 + A - TAG) * self.P - (A - TAG) * self.dead + L * h
             <= (cb - A * (self.kappa * (1 + self.eps) + self.eps)) * self.B0 + L * h
         )
-        return cover
 
     def with_transfers(self):
         view = copy(self)
-        view.H1 += self.matched / RATE
+        view.H1 += self.matched / self.rate
         view.receipts = self.receipts + self.transfers
         return view
 

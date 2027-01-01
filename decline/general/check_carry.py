@@ -15,9 +15,14 @@ from sim.model import union, members
 from sim.oracle12_audit import check_rows, deals
 from sim.setopt import evaluate, set_dp
 
-restore = __name__ == "__main__" and "--restore" in sys.argv
+salvage = __name__ == "__main__" and "--salvage" in sys.argv
+restore = salvage or __name__ == "__main__" and "--restore" in sys.argv
 marked = restore or (__name__ == "__main__" and "--marks" in sys.argv)
-if restore:
+if salvage:
+    from . import salvage as model
+
+    exact, measured = model.SalvageIntervals, model.SalvageMeasured
+elif restore:
     from . import restore as model
 
     exact, measured = model.RestoreIntervals, model.RestoreMeasured
@@ -171,7 +176,29 @@ def restore_case():
     assert events["repeat"] == events["interior_cut"] == events["restored_blocks"] == 1
     assert events["limited"] == 1
     assert policy.snapshots[2] == {1: 7 * model.RATE, 2: model.TAG * model.RATE / 2}
-    assert policy.transfers == [(1, 0, 13, Q(1), Q(9, 4))]
+    if salvage:
+        assert policy.transfers == [(4, 2, 2, 2, 3), (8, 3, 3, 3, 4), (1, 0, 14, 1, Q(9, 4))]
+        assert policy.earned == 2 * model.RATE and policy.returned == Q(5, 4) * model.M
+    else:
+        assert policy.transfers == [(1, 0, 13, Q(1), Q(9, 4))]
+    return [dict(counts), dict(events)]
+
+
+def retirement_case():
+    counts, events = Counter(), Counter()
+    weights = [[12], [12, 10], [0, 10, 2]]
+    rows = [
+        tuple(
+            model.RATE * sum(v[i] for i in range(len(v)) if mask & (1 << i))
+            for mask in range(1 << len(v))
+        )
+        for v in weights
+    ]
+    check_rows(rows)
+    policy = replay(rows, [[(1,), (1, 2), (1, 2, 4)]], counts, events)
+    assert events["used_refund"] == 1
+    assert policy.transfers == [(2, 1, 1, 1, 2)]
+    assert policy.earned == model.RATE and policy.returned == 9 * model.M
     return [dict(counts), dict(events)]
 
 
@@ -207,6 +234,8 @@ def audit():
         replay(rows, [[(len(row) - 1,) for row in rows]], counts, events)
     assert events["subsumed"] and events["replace"] and events["retired_pools"]
     result["nested"] = [dict(counts), dict(events)]
+    if salvage:
+        result["retirement"] = retirement_case()
     if restore:
         result["interior"] = restore_case()
     elif marked:
@@ -222,8 +251,15 @@ if __name__ == "__main__":
     parser.add_argument("--save", action="store_true")
     parser.add_argument("--marks", action="store_true")
     parser.add_argument("--restore", action="store_true")
+    parser.add_argument("--salvage", action="store_true")
     path = Path(__file__).with_name(
-        "restore.json" if restore else "marks.json" if marked else "carry.json"
+        "salvage.json"
+        if salvage
+        else "restore.json"
+        if restore
+        else "marks.json"
+        if marked
+        else "carry.json"
     )
     result = audit()
     if parser.parse_args().save:

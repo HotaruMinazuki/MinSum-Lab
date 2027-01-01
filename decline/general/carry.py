@@ -46,7 +46,7 @@ class CarryIntervals(LazyIntervals):
     rate, fund, extra = RATE, FUND, M - 1
     kappa, floor, grant, factor = KAPPA, FLOOR, L, A
 
-    def check_bank(self):
+    def calendar_balance(self):
         M = 1 + self.extra
         phi = Q(0)
         for p in self.pools:
@@ -59,6 +59,10 @@ class CarryIntervals(LazyIntervals):
                 elif p.crossing and f is p.rest[0]:
                     z = max(z, M * p.crossing - (p.wake - p.start))
                 phi += z
+        return phi
+
+    def check_bank(self):
+        phi = self.calendar_balance()
         lost = self.loss + self.boundary_loss
         assert self.late + self.boundary <= self.H1
         assert self.built + self.area + phi <= self.grant * (self.H0 + self.H1) + self.rate * lost
