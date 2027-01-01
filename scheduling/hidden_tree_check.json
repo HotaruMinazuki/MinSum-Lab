@@ -1,0 +1,80 @@
+{
+  "checks": {
+    "static_suffix": 6032,
+    "price_pairs": 148544,
+    "offline_frames": 4409,
+    "online_frames": 16672,
+    "individual_reads": 5940,
+    "online_paths": 616,
+    "single_hit": 348,
+    "late_parent": 779,
+    "duplicate_parent": 181,
+    "upgrade": 568,
+    "between_subtrees": 376,
+    "separate_on_arrival": 568,
+    "separate_after_reveal": 568,
+    "finite_inputs": 64
+  },
+  "certificates": [
+    {
+      "height": 4,
+      "k": 10,
+      "F": 20,
+      "deterministic": false,
+      "ratio": "172/105",
+      "nodes_bits": 48,
+      "leaf_bits": 100,
+      "root_bits": 148
+    },
+    {
+      "height": 10,
+      "k": 20,
+      "F": 80,
+      "deterministic": false,
+      "ratio": "1640/891",
+      "nodes_bits": 359,
+      "leaf_bits": 724,
+      "root_bits": 1082
+    },
+    {
+      "height": 25,
+      "k": 50,
+      "F": 100,
+      "deterministic": false,
+      "ratio": "25/13",
+      "nodes_bits": 2189,
+      "leaf_bits": 4384,
+      "root_bits": 6573
+    },
+    {
+      "height": 64,
+      "k": 128,
+      "F": 256,
+      "deterministic": false,
+      "ratio": "128/65",
+      "nodes_bits": 16716,
+      "leaf_bits": 33439,
+      "root_bits": 50155
+    },
+    {
+      "height": 250,
+      "k": 500,
+      "F": 1000,
+      "deterministic": false,
+      "ratio": "500/251",
+      "nodes_bits": 312972,
+      "leaf_bits": 625953,
+      "root_bits": 938925
+    },
+    {
+      "height": 10,
+      "k": 2,
+      "F": 80,
+      "deterministic": true,
+      "ratio": "560/297",
+      "nodes_bits": 359,
+      "leaf_bits": 724,
+      "root_bits": 1082
+    }
+  ]
+}
