@@ -1,0 +1,12 @@
+{
+  "frozen_memberships": 34248,
+  "new_types": 2189,
+  "offline_cover_tests": 768,
+  "online_cover_tests": 2080,
+  "fixed_realizations": 10,
+  "collision_bounds": 438,
+  "oblivious_draws": 640,
+  "fallback_examples": 76,
+  "prefix_substitutions": 800,
+  "size_checks": 27
+}

@@ -59,9 +59,9 @@ $$
 
 对于随机策略，存在[事先固定的有限输入](scheduling/frontier_lower.md)，使期望读写总费严格超过离线最优的 1.2647 倍。限制为至多 1,025 条正权记录时仍可严格超过 1.263，[至多 321 条](scheduling/hazard_lower.md)时严格超过 1.255。每批一条，允许纯查询。对允许覆盖的 LSM 和 General，[轮流替换旧键](scheduling/rolling_anchor_lower.md)可使随机下界严格超过 1.2867。限两种正权仍超过 1.2859，限 33 个非空批次则超过 1.28。General 另有[隐藏子集](scheduling/hidden_subset.md)下界，严格超过 1.312897。
 
-[固定记录数的最优比](research/FINITE_ACTIONS.md)允许价格和时间无上限。确定性 LSM 的值可精确表示为代数数，General 和随机情形可按给定精度计算。对 LSM，[只限制非空批数](research/BATCH_SIZE.md)也能按给定精度计算，每个批次的大小可以无界。若全量写价上限已知，[不限批数也可逼近最优值](research/FULL_PRICE.md)。
+[固定记录数的最优比](research/FINITE_ACTIONS.md)允许价格和时间无上限。确定性 LSM 的值可精确表示为代数数，General 和随机情形可按给定精度计算。只限制非空批数时，[LSM](research/BATCH_SIZE.md) 和 [General](research/GENERAL_PRODUCTS.md) 都能按给定精度计算，每个批次的大小可以无界。若全量写价上限已知，[不限批数也可逼近最优值](research/FULL_PRICE.md)。
 
-[全量写价不超过约 3.876 次单件读取](research/THREE_FRAMES.md)时，LSM 和 General 已有确定性最优比的精确公式。全量写价不超过 2 时，两个模型的[随机最优比](research/RANDOM_TWO.md)也已确定。若每次非空到达后仍需付费的旧记录至多来自一个历史批次，LSM 的[确定性与随机精确值](research/ONE_COHORT.md)不需要限价。去掉以上限制后，LSM 仍有[能逼近未知最优值的随机策略构造](research/RANDOM_RESTART.md)，一般最优常数仍然开放。
+[全量写价不超过约 3.876 次单件读取](research/THREE_FRAMES.md)时，LSM 和 General 已有确定性最优比的精确公式。全量写价不超过 2 时，两个模型的[随机最优比](research/RANDOM_TWO.md)也已确定。若每次非空到达后仍需付费的旧记录至多来自一个历史批次，LSM 的[确定性与随机精确值](research/ONE_COHORT.md)不需要限价。去掉以上限制后，[LSM](research/RANDOM_RESTART.md) 和 [General](research/GENERAL_PRODUCTS.md) 仍能构造任意逼近最优值的随机策略，一般最优常数仍然开放。
 
 ## 为什么一次读费不会被重复花掉
 

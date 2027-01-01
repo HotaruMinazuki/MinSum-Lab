@@ -24,6 +24,7 @@
 | **PROVED · 手证** | 全量写价不超过两次读取时，LSM 和 General 不限批数的随机精确值。上限恰为 2 时约为 1.145497 | [共用圆弧的随机策略](RANDOM_TWO.md) · [任意覆盖核查](../sim/check_arrival_phases.json) |
 | **PROVED · 手证** | 每次非空到达时，剩余的旧正价头来自至多一批。不限价格的 LSM 确定性、随机精确值约为 1.707107、1.259257。多允许一个旧批时两者都严格上升 | [单旧批与两旧批](ONE_COHORT.md) |
 | **PROVED · 手证** | LSM 和 General 的全量写价上限不超过约 3.876 次单件读取时，不限长度的确定性精确比。任意有限有理上限下，LSM 的确定性和随机值均可按任意精度计算 | [三帧算法与匹配下界](THREE_FRAMES.md) · [时间和批大小截断](FULL_PRICE.md) · [运行记录](../sim/check_full_quote.json) |
+| **PROVED · 手证** | General 限非空批数或限全量写价均可计算到任意给定精度。解除两种限制后，仍可构造任意逼近最优值的随机策略 | [按记录成员关系建立的坐标](GENERAL_PRODUCTS.md) · [分配与转移核查](../sim/check_general_products.json) |
 | **PROVED · 手证** | 不限批数、大小和价格的 LSM 可构造任意逼近最优的随机策略，针对预定输入。不需要预知最优值，未算出该值 | [随机分段](RANDOM_RESTART.md) |
 | **PROVED · 手证** | LSM 的最优比可限每键至多两版，第二版必为零价。固定非空批数时，批大小、时间、价格无界，确定性和随机最优比都可作任意精度计算 | [代理记录与误差](BATCH_SIZE.md) · [分组和抽样检查](../sim/check_batch_atoms.json) |
 | **PROVED · 手证** | 固定记录总数，时间与价格无界。确定性 LSM 最优比为可计算的实代数数，General 及两者随机比可计算到任意指定误差。记录总数无界时仍有 $2m-1$ 次建造的等价策略（$m>0$） | [有限动作归约](FINITE_ACTIONS.md) · [分数复核](../sim/check_action_game.json) |
