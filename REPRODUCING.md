@@ -45,9 +45,10 @@ python -B -m scheduling.price_regions
 
 ~~~powershell
 python -B scheduling/hazard_check.py
+python -B scheduling/frontier_check.py
 ~~~
 
-[随机下界](scheduling/hazard_lower.md)的程序用有理数核对 [19 个状态](scheduling/hazard.json)，并枚举小规模覆盖及离线分块。预期输出见[核对记录](scheduling/hazard_check.log)。不需要运行浮点搜索。
+[随机下界的两张新表](scheduling/frontier_lower.md)分别有 23 和 38 个状态。用标准库验证全部积分、末势和有限净余量，再与[复算记录](scheduling/frontier_check.log)对照。[早期下界](scheduling/hazard_lower.md)的程序用有理数核对 [19 个状态](scheduling/hazard.json)，并枚举小规模覆盖及离线分块。预期输出见[核对记录](scheduling/hazard_check.log)。不需要运行浮点搜索。
 
 ### 单独复核精确报价的 LSM 转交规则
 

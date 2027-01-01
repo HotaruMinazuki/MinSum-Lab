@@ -1,0 +1,22 @@
+{
+  "short": {
+    "target": "1263/1000",
+    "segments": 1024,
+    "states": 23,
+    "pieces": 306,
+    "floor_nano": 517057,
+    "terminal_upper_nano": 192151176,
+    "finite_margin": "29252287847/400000000000"
+  },
+  "long": {
+    "target": "12647/10000",
+    "segments": 32768,
+    "states": 38,
+    "pieces": 498,
+    "floor_nano": 18315,
+    "terminal_upper_nano": 194160194,
+    "finite_margin": "121244734601/1000000000000"
+  },
+  "cover_checks": 735750,
+  "witness_checks": 250000
+}

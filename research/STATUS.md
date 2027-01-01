@@ -13,7 +13,7 @@
 | **PROVED · 手证** | 上述模型早期算法的确定性上界 $(5+\sqrt5)/2$ | [转交规则](../scheduling/relay.md)、[有限精度延伸](../scheduling/measured_relay.md)、[有理数核验](../scheduling/check_relay.py) |
 | **PROVED · Lean** | 逐版本非负非增权、定义 1.2 的文件内去重 LSM 均有 $2+\sqrt3$ 上界。每次只给当前的有限精度近似即可 | [动态定价](BALANCE.md)、[实数及前缀因果](../real/MeterExact.lean) |
 | **PROVED · Lean** | 允许对手只覆盖全局当前版本、保留或抛弃过时行，同样达到 $2+\sqrt3$。删除与过期只保留必要标记，不能让旧值复活 | [比较路径](PHYSICAL.md)、[当前头](../real/MeterDisk.lean) |
-| **PROVED · 手证** | 确定性最优比严格超过 1.7754，每轮最多四次到达、总计至多 97 次正权插入就够。每个随机算法都存在预先固定的有限输入，使期望比严格大于 1.255。均允许任意覆盖和空步重建 | [确定性](../scheduling/burst_lower.md)、[随机化与有理证书](../scheduling/hazard_lower.md) |
+| **PROVED · 手证** | 确定性最优比严格超过 1.7754，每轮最多四次到达、总计至多 97 次正权插入就够。每个随机算法都存在预先固定的有限输入，使期望比严格大于 1.2647。均允许任意覆盖和空步重建 | [确定性](../scheduling/burst_lower.md)、[随机化与两组有理证书](../scheduling/frontier_lower.md) |
 | **PROVED · 手证和有理线性计算** | 任意批重、每次在线全并前至多三批，最优确定性比为四次方程给出的 $1.753269722\ldots$。允许第四批会再次严格提高 | [三批精确值](../scheduling/three_prices.md)，上界的四组区域使用 Z3，未做 Lean 形式化 |
 | **PROVED · 手证** | 固定权 Min-Sum，若每次在线全并前至多有两个非空到达，确定性最优比恰为 $1+1/\sqrt2$ | [受限对手](../scheduling/two_arrivals.md)，输入许可取决于在线输出 |
 | **PROVED · 手证与精确代数证书** | 正批等重时九次以内的插入迫使确定性比至少 $1.648101285\ldots$。这是每轮最多三次非空到达的精确值，最多两次时精确为 $17/11$ | [三批](THREE_EQUAL.md)、[两批](EQUAL_WAIT.md)、[权比界](SPREAD.md) |

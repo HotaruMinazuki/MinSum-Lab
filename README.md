@@ -57,7 +57,7 @@ $$
 
 回到读写总费，对手若在在线全并前最多给两批，则最优确定性常数恰为 $1+1/\sqrt2$。对[同一受限对手](scheduling/two_arrivals.md)，若正批等重，最优比严格降到 [17/11](research/EQUAL_WAIT.md)。若允许[每轮第三批](research/THREE_EQUAL.md)，等正重最优比严格提高到 1.648101285…，仍比[三批任意权重的精确值 1.753269722…](scheduling/three_prices.md)小。允许四批给出[超过 1.7754 的下界](scheduling/burst_lower.md)，适用于不限制到达的固定权、LSM 和 General。若允许每键再写一个零价版本，LSM 和 General 的[确定性下界进一步超过 1.79214](scheduling/carry_lower.md)，每批至多两个新正价键。放宽批数可得[严格超过 1.7925，正批总重比小于 6.31](scheduling/branch_lower.md)。[限定追加时机的单锚博弈](scheduling/gate_lower.md)给出精确值 1.792511658875336…。[持续保留同一批键](scheduling/persistent.md)使普通 LSM 的确定性下界严格超过 1.7925188。在 General 中，[跨批保留折扣键](scheduling/surviving_discount.md)使下界严格超过 1.8015846，另有[已出现集合报价不变的版本](scheduling/discount_static.md)。九次以内的等重插入给出的约 1.648101285 下界也适用于任意到达。在每轮一至三批的各个博弈中，[每个固定的有限正批重比都有严格收益](research/FINITE_SPREAD.md)，算法无须预知这个比值。[四至六批的等重下界](research/EQUAL_BURSTS.md)表明第四次到达严格提高等重最优比。最多十二条等重记录就能迫使确定性比超过 1.6503。每轮上限为四、五、六批时，[等正重上界分别为 1.75、1.76、1.775](research/EQUAL_TREE.md)，均严格低于四批任意权重的下界。另见[批重比的连续性和收敛界](research/SPREAD.md)、[LSM 与 General 最优比的等价输入类](research/NORMAL_FORMS.md)。
 
-对于随机策略，存在[事先固定的有限输入](scheduling/hazard_lower.md)，使期望读写总费严格超过离线最优的 1.255 倍。只需至多 321 次正权单条插入，期间允许任意多的纯查询。下界也适用于 LSM 和 General。
+对于随机策略，存在[事先固定的有限输入](scheduling/frontier_lower.md)，使期望读写总费严格超过离线最优的 1.2647 倍。限制为至多 1,025 条正权记录时仍可严格超过 1.263，[至多 321 条](scheduling/hazard_lower.md)时严格超过 1.255。每批一条，允许纯查询。下界也适用于 LSM 和 General。
 
 ## 为什么一次读费不会被重复花掉
 
