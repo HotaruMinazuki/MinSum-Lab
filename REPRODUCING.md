@@ -30,7 +30,7 @@ python -B -m scheduling.branch_check
 
 [固定权序段](scheduling/fixed_prefix.md)复算 27 行共 270 项。[随机覆盖下界](scheduling/delayed_anchor_lower.md)的四种构造分别核对 49,060、128,323、82,543 和 131,593 个投影覆盖条件。各自的整数与分数界写在同名 JSON 中。[轮流替换](scheduling/rolling_anchor_lower.md)另核对九组严格下界与 207,034 个投影覆盖条件，见[有理数复算结果](scheduling/rolling_anchor_check.json)。[General 隐藏子集](scheduling/hidden_subset.md)的七组证书及两种价表检查见[分数结果](scheduling/hidden_subset_check.json)。
 
-[LSM 的单正权随机下界](scheduling/survival_tree.md)以有理数复算五组参数，枚举小例的等待时长，对照[两种更新、800 条在线执行](scheduling/survival_tree_check.json)。
+[LSM 的单正权随机下界](scheduling/survival_tree.md)以有理数复算五组参数，枚举小例的等待时长，对照[两种更新、800 条在线执行](scheduling/survival_tree_check.json)。[分组等待的匹配策略](scheduling/survival_policy.md)核对 23,000 个门槛及 [779,833 个模拟帧](scheduling/survival_policy_check.json)。
 
 [General 的下界 2](scheduling/hidden_tree.md)按文件与时刻核查写费和读费，并对照[616 条路径和六组参数](scheduling/hidden_tree_check.json)。大树仅用分数计算理论保证。
 
@@ -97,6 +97,7 @@ python -B -m scheduling.asymmetric_anchor_check
 python -B -m scheduling.delayed_anchor_check
 python -B -m scheduling.rolling_anchor_check
 python -B -m scheduling.survival_tree_check
+python -B -m scheduling.survival_policy_check
 python -B -m scheduling.hidden_subset_check
 python -B -m scheduling.hidden_tree_check
 python -B -m scheduling.check_two_total

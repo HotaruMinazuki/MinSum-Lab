@@ -1,0 +1,13 @@
+{
+  "rate": "1302017135573/1000000000000",
+  "checks": {
+    "thresholds": 23000,
+    "physical_frames": 779833,
+    "merges": 660,
+    "paths": 456,
+    "integrated_traces": 12,
+    "upper_skipped": 18,
+    "chain_traces": 30,
+    "upper_seen": 72
+  }
+}
